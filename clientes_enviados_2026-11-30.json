@@ -1,0 +1,256 @@
+{
+  "fecha": "2026-11-30",
+  "tarjetas_clientes": [
+    {
+      "tipo_tarjeta": "VIP",
+      "id_partido": "401885391",
+      "hora": "21:15",
+      "partido": "Casa Pia vs Braga (Portugal (Primeira Liga))",
+      "selecciones": [
+        {
+          "mercado": "Victoria Braga",
+          "prob": 70.0,
+          "cuota": 1.44
+        },
+        {
+          "mercado": "Faltas Totales > 23.5",
+          "prob": 71.5,
+          "cuota": 1.41
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "VIP",
+      "id_partido": "401885386",
+      "hora": "21:15",
+      "partido": "Benfica vs FC Famalicao (Portugal (Primeira Liga))",
+      "selecciones": [
+        {
+          "mercado": "Combo 1X + O1.5",
+          "prob": 68.9,
+          "cuota": 1.47
+        },
+        {
+          "mercado": "Córners > 8.5",
+          "prob": 77.5,
+          "cuota": 1.42
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "VIP",
+      "id_partido": "401883303",
+      "hora": "20:30",
+      "partido": "Real Oviedo vs RC Celta Fortuna (España (Segunda))",
+      "selecciones": [
+        {
+          "mercado": "Gol en 1T",
+          "prob": 73.2,
+          "cuota": 1.38
+        },
+        {
+          "mercado": "Tarjetas > 3.5",
+          "prob": 66.1,
+          "cuota": 1.53
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "FREE",
+      "id_partido": "401875019",
+      "hora": "20:45",
+      "partido": "Cagliari vs AC Milan (Italia (Serie A))",
+      "selecciones": [
+        {
+          "mercado": "Doble Oport. X2",
+          "prob": 80.0,
+          "cuota": 1.17
+        },
+        {
+          "mercado": "Gol en 1T",
+          "prob": 67.9,
+          "cuota": 1.38
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "FREE",
+      "id_partido": "401875095",
+      "hora": "18:30",
+      "partido": "Lecce vs Atalanta (Italia (Serie A))",
+      "selecciones": [
+        {
+          "mercado": "Doble Oport. X2",
+          "prob": 73.8,
+          "cuota": 1.23
+        },
+        {
+          "mercado": "Remates Puerta > 5.5",
+          "prob": 72.6,
+          "cuota": 1.35
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "FREE",
+      "id_partido": "401882792",
+      "hora": "21:00",
+      "partido": "Espanyol vs Getafe (España (Laliga))",
+      "selecciones": [
+        {
+          "mercado": "Total Menos de 3.5 (Under)",
+          "prob": 79.8,
+          "cuota": 1.28
+        },
+        {
+          "mercado": "Faltas Totales > 22.5",
+          "prob": 78.9,
+          "cuota": 1.28
+        }
+      ]
+    }
+  ],
+  "combinada_doble": {
+    "selecciones": [
+      {
+        "partido": "Benfica vs FC Famalicao",
+        "hora": "21:15",
+        "mercado": "Doble Oport. 1X",
+        "prob": 85.15185459543439,
+        "cuota": 1.36,
+        "score_elite": 28
+      },
+      {
+        "partido": "Casa Pia vs Braga",
+        "hora": "21:15",
+        "mercado": "Doble Oport. X2",
+        "prob": 80.24226951666755,
+        "cuota": 1.36,
+        "score_elite": 8
+      }
+    ],
+    "cuota_total": 1.85,
+    "prob_directa": 68.3,
+    "prob_protegida": 82.8
+  },
+  "combinada_sniper": {
+    "selecciones": [
+      {
+        "partido": "Casa Pia vs Braga",
+        "hora": "21:15",
+        "mercado": "Doble Oport. X2",
+        "prob": 80.24226951666755,
+        "cuota": 1.44,
+        "score_elite": 8
+      },
+      {
+        "partido": "Cagliari vs AC Milan",
+        "hora": "20:45",
+        "mercado": "Doble Oport. X2",
+        "prob": 79.97043535454345,
+        "cuota": 1.44,
+        "score_elite": 53
+      },
+      {
+        "partido": "Lecce vs Atalanta",
+        "hora": "18:30",
+        "mercado": "Gol en 2do Tiempo",
+        "prob": 79.92911643533199,
+        "cuota": 1.44,
+        "score_elite": 18
+      }
+    ],
+    "cuota_total": 2.99,
+    "prob_directa": 51.3,
+    "prob_protegida": 75.3
+  },
+  "combinadas_exclusivas_pro": [
+    {
+      "clave": "cuadruple_elite_pro",
+      "titulo": "CUÁDRUPLE ÉLITE PRO",
+      "subtitulo": "EXCLUSIVO PRO: 4 PARTIDOS DE ALTA CONFLUENCIA",
+      "sufijo": "CUADRUPLE_ELITE_PRO",
+      "stake": "Invertir el 1% de tu capital (Alto Retorno)",
+      "selecciones": [
+        {
+          "partido": "Benfica vs FC Famalicao",
+          "hora": "21:15",
+          "mercado": "Córners Benfica > 4.5",
+          "prob": 92.0,
+          "cuota": 1.38,
+          "score_elite": 28,
+          "nuevo": true
+        },
+        {
+          "partido": "Lecce vs Atalanta",
+          "hora": "18:30",
+          "mercado": "Over 1.5 Goles",
+          "prob": 76.2830435372114,
+          "cuota": 1.48,
+          "score_elite": 18,
+          "nuevo": true
+        },
+        {
+          "partido": "Real Oviedo vs RC Celta Fortuna",
+          "hora": "20:30",
+          "mercado": "Over 1.5 Goles",
+          "prob": 66.5,
+          "cuota": 1.7,
+          "score_elite": 0,
+          "nuevo": true
+        },
+        {
+          "partido": "Casa Pia vs Braga",
+          "hora": "21:15",
+          "mercado": "Doble Oport. X2",
+          "prob": 80.24226951666755,
+          "cuota": 1.4,
+          "score_elite": 8,
+          "nuevo": false
+        }
+      ],
+      "cuota_total": 4.86,
+      "prob_directa": 37.4,
+      "prob_protegida": 63.4
+    },
+    {
+      "clave": "especial_valor_pro",
+      "titulo": "ESPECIAL VALOR PRO",
+      "subtitulo": "EXCLUSIVO PRO: TÁCTICA, FRICCIÓN Y EV+ (3 PARTIDOS)",
+      "sufijo": "VALOR_TACTICO_PRO",
+      "stake": "Invertir del 1% al 2% de tu capital (Valor EV+)",
+      "selecciones": [
+        {
+          "partido": "Lecce vs Atalanta",
+          "hora": "18:30",
+          "mercado": "Over 1.5 Goles",
+          "prob": 76.2830435372114,
+          "cuota": 1.48,
+          "score_elite": 18,
+          "nuevo": true
+        },
+        {
+          "partido": "Casa Pia vs Braga",
+          "hora": "21:15",
+          "mercado": "Faltas Totales > 23.5",
+          "prob": 71.52,
+          "cuota": 1.58,
+          "score_elite": 8,
+          "nuevo": true
+        },
+        {
+          "partido": "Benfica vs FC Famalicao",
+          "hora": "21:15",
+          "mercado": "Goles Benfica > 1.5",
+          "prob": 66.2062584050006,
+          "cuota": 1.7,
+          "score_elite": 28,
+          "nuevo": true
+        }
+      ],
+      "cuota_total": 3.98,
+      "prob_directa": 36.1,
+      "prob_protegida": 60.1
+    }
+  ]
+}
