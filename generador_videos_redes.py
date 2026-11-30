@@ -276,28 +276,46 @@ LIGAS_OFICIALES_IDS = {
     88, 90, 144, 197, 179, 2, 3, 848, 13, 11
 }
 
-GIGANTES_TIER_1_MUNDIAL = [
+# Bloque 1 (v26.13): Separación limpia de Tiers Europa vs Sudamérica para que un cruce medio LATAM
+# (ej. Bucaramanga vs Deportivo Cali) nunca supere a un gigante europeo (ej. Bayern vs Hertha / Inter vs Genoa).
+GIGANTES_TIER_1_EUROPA = [
     "real madrid", "barcelona", "atletico madrid", "manchester city", "manchester united",
     "liverpool", "arsenal", "chelsea", "tottenham", "bayern", "dortmund", "borussia dortmund",
     "inter", "fc internazionale", "milan", "ac milan", "juventus", "napoli", "paris saint germain", "paris sg", "psg",
-    "boca juniors", "river plate", "flamengo", "palmeiras", "millonarios", "atletico nacional",
-    "españa", "spain", "argentina", "brasil", "brazil", "francia", "france", "inglaterra", "england", "alemania", "germany", "portugal", "italia", "italy", "colombia", "uruguay", "paises bajos", "netherlands"
+    "españa", "spain", "argentina", "brasil", "brazil", "francia", "france", "inglaterra", "england",
+    "alemania", "germany", "portugal", "italia", "italy", "colombia", "uruguay", "paises bajos", "netherlands"
 ]
 
-GIGANTES_TIER_2_SECUNDARIO = [
+GIGANTES_TIER_1_SUDAMERICA = [
+    "boca juniors", "river plate", "flamengo", "palmeiras", "millonarios", "atletico nacional"
+]
+
+GIGANTES_TIER_2_EUROPA = [
     "roma", "lazio", "atalanta", "fiorentina", "bologna", "torino",
     "leverkusen", "leipzig", "stuttgart", "frankfurt", "aston villa", "newcastle",
     "everton", "west ham", "brighton", "fulham", "bournemouth", "sevilla", "real betis", "betis",
     "athletic", "real sociedad", "villarreal", "valencia", "girona", "celta", "osasuna",
     "benfica", "sporting", "porto", "ajax", "psv", "feyenoord",
     "monaco", "marseille", "lyon", "lille",
-    "america de cali", "santa fe", "junior", "independiente medellin", "deportivo cali",
-    "corinthians", "sao paulo", "racing", "independiente", "gremio", "internacional", "botafogo", "fluminense",
-    "cruzeiro", "vasco", "san lorenzo", "velez", "estudiantes", "peñarol", "colo colo",
-    "ldu quito", "independiente del valle", "olimpia", "tolima", "once caldas", "bucaramanga",
-    "belgica", "belgium", "croacia", "croatia", "marruecos", "morocco", "mexico", "usa", "ecuador", "paraguay", "chile", "suiza", "switzerland", "dinamarca", "denmark", "noruega", "norway", "suecia", "sweden",
+    "belgica", "belgium", "croacia", "croatia", "marruecos", "morocco", "mexico", "usa", "ecuador",
+    "paraguay", "chile", "suiza", "switzerland", "dinamarca", "denmark", "noruega", "norway", "suecia", "sweden",
     "japon", "japan", "serbia", "grecia", "greece", "austria", "polonia", "poland", "escocia", "scotland", "ucrania", "ukraine"
 ]
+
+CLUBES_TIER_2_LATAM = [
+    "america de cali", "santa fe", "junior", "independiente medellin",
+    "corinthians", "sao paulo", "racing", "independiente", "gremio", "internacional",
+    "botafogo", "fluminense", "cruzeiro", "estudiantes", "peñarol", "colo colo", "olimpia"
+]
+
+CLUBES_TIER_3_LATAM = [
+    "deportivo cali", "bucaramanga", "tolima", "once caldas",
+    "vasco", "san lorenzo", "velez", "ldu quito", "independiente del valle"
+]
+
+# Compatibilidad retroactiva para módulos externos que importen estas listas
+GIGANTES_TIER_1_MUNDIAL = GIGANTES_TIER_1_EUROPA + GIGANTES_TIER_1_SUDAMERICA
+GIGANTES_TIER_2_SECUNDARIO = GIGANTES_TIER_2_EUROPA + CLUBES_TIER_2_LATAM + CLUBES_TIER_3_LATAM
 
 EQUIPOS_DESCONOCIDOS_PENALIZADOS = [
     "llaneros", "mirassol", "boyaca chico", "envigado", "patriotas", "jaguares",
@@ -333,6 +351,11 @@ def _es_filial_video(nombre_eq):
 
 
 def puntaje_cartelera_video(p):
+    """Bloque 1 (v26.13) — Ranking de cartelera equilibrado:
+    - Mantiene prioridad explícita a Real Madrid, Barcelona y Millonarios.
+    - Separa Tiers Europa vs LATAM para que gigantes europeos (Bayern, Inter, Premier, Serie A, Bundesliga)
+      y sus copas oficiales (DFB Pokal, Coppa Italia, Copa del Rey, FA Cup, Coupe de France) superen
+      siempre a cruces medios sudamericanos (ej. Bucaramanga vs Deportivo Cali)."""
     loc = str(p.get("local", "")).lower()
     vis = str(p.get("visitante", "")).lower()
     liga = str(p.get("liga_visual", "")).upper()
@@ -340,7 +363,7 @@ def puntaje_cartelera_video(p):
     vis_fil = _es_filial_video(vis)
 
     pts = 0.0
-    # PRIORIDAD #1 ABSOLUTA EN VÍDEOS: Real Madrid, Barcelona y Millonarios (excluyendo filiales y Barcelona SC de Ecuador)
+    # PRIORIDAD #1 ABSOLUTA EN VÍDEOS/FREE: Real Madrid, Barcelona y Millonarios (excluyendo filiales y Barcelona SC de Ecuador)
     es_rm = ("real madrid" in loc and not loc_fil) or ("real madrid" in vis and not vis_fil)
     es_fcb = (
         ("barcelona" in loc and not loc_fil and "guayaquil" not in loc and "barcelona sc" not in loc and "ECUADOR" not in liga)
@@ -355,40 +378,68 @@ def puntaje_cartelera_video(p):
     if es_millos:
         pts += 9000
 
-    loc_t1 = (not loc_fil) and _es_club_lista(loc, GIGANTES_TIER_1_MUNDIAL)
-    vis_t1 = (not vis_fil) and _es_club_lista(vis, GIGANTES_TIER_1_MUNDIAL)
-    loc_t2 = (not loc_fil) and _es_club_lista(loc, GIGANTES_TIER_2_SECUNDARIO)
-    vis_t2 = (not vis_fil) and _es_club_lista(vis, GIGANTES_TIER_2_SECUNDARIO)
+    es_latam_liga = any(lg in liga for lg in ["COLOMBIA", "ARGENTINA", "BRASIL", "LIBERTADORES", "SUDAMERICANA", "MÉXICO", "MLS", "USA"])
+    loc_t1_eu = (not loc_fil) and (not es_latam_liga) and _es_club_lista(loc, GIGANTES_TIER_1_EUROPA)
+    vis_t1_eu = (not vis_fil) and (not es_latam_liga) and _es_club_lista(vis, GIGANTES_TIER_1_EUROPA)
+    loc_t2_eu = (not loc_fil) and (not es_latam_liga) and _es_club_lista(loc, GIGANTES_TIER_2_EUROPA)
+    vis_t2_eu = (not vis_fil) and (not es_latam_liga) and _es_club_lista(vis, GIGANTES_TIER_2_EUROPA)
+
+    loc_t1_sa = (not loc_fil) and _es_club_lista(loc, GIGANTES_TIER_1_SUDAMERICA)
+    vis_t1_sa = (not vis_fil) and _es_club_lista(vis, GIGANTES_TIER_1_SUDAMERICA)
+    loc_t2_sa = (not loc_fil) and _es_club_lista(loc, CLUBES_TIER_2_LATAM)
+    vis_t2_sa = (not vis_fil) and _es_club_lista(vis, CLUBES_TIER_2_LATAM)
+    loc_t3_sa = (not loc_fil) and _es_club_lista(loc, CLUBES_TIER_3_LATAM)
+    vis_t3_sa = (not vis_fil) and _es_club_lista(vis, CLUBES_TIER_3_LATAM)
+
     tiene_desconocido = any(d in loc or d in vis for d in EQUIPOS_DESCONOCIDOS_PENALIZADOS)
 
-    if loc_t1 and vis_t1:
-        pts += 260
-    elif (loc_t1 and vis_t2) or (vis_t1 and loc_t2):
-        pts += 175
-    elif loc_t2 and vis_t2:
-        pts += 120
-    elif loc_t1 or vis_t1:
-        pts += 85
-    elif loc_t2 or vis_t2:
-        pts += 40
+    # Jerarquía de clubes: Gigantes Europa > Clásicos Europa/Top Sudamérica > Clubes medios LATAM
+    if loc_t1_eu and vis_t1_eu:
+        pts += 280
+    elif (loc_t1_eu and vis_t2_eu) or (vis_t1_eu and loc_t2_eu):
+        pts += 210
+    elif loc_t1_eu or vis_t1_eu:
+        pts += 140
+    elif loc_t2_eu and vis_t2_eu:
+        pts += 135
+    elif loc_t1_sa and vis_t1_sa:
+        pts += 140
+    elif (loc_t1_sa and vis_t2_sa) or (vis_t1_sa and loc_t2_sa):
+        pts += 95
+    elif loc_t2_eu or vis_t2_eu:
+        pts += 65
+    elif loc_t1_sa or vis_t1_sa:
+        pts += 65
+    elif loc_t2_sa and vis_t2_sa:
+        pts += 55
+    elif (loc_t2_sa and vis_t3_sa) or (vis_t2_sa and loc_t3_sa):
+        pts += 35
+    elif loc_t2_sa or vis_t2_sa:
+        pts += 25
+    elif loc_t3_sa and vis_t3_sa:
+        pts += 22
+    elif loc_t3_sa or vis_t3_sa:
+        pts += 10
 
     if p.get("es_derbi", False):
-        pts += 100
+        pts += 45 if es_latam_liga else 85
 
     if tiene_desconocido:
         pts -= 65
 
-    # Peso real de cartelera por competición (Europa Top 5 / Champions siempre por encima de Liga MX / MLS / Segunda)
+    # Peso real de cartelera por competición (incluye DFB Pokal, Coppa Italia, Coupe de France y EFL Cup)
     if any(lg in liga for lg in ["UEFA CHAMPIONS", "MUNDIAL", "EUROCOPA", "COPA AMÉRICA"]):
-        pts += 120
-    elif any(lg in liga for lg in ["LALIGA", "PREMIER", "SERIE A", "BUNDESLIGA", "LIGUE 1"]) and "BRASIL" not in liga:
-        pts += 95
+        pts += 125
     elif "EUROPA LEAGUE" in liga:
         pts += 105
+    elif any(lg in liga for lg in ["LALIGA", "PREMIER", "SERIE A", "BUNDESLIGA", "LIGUE 1"]) and "BRASIL" not in liga and "SEGUNDA" not in liga:
+        pts += 95
     elif any(lg in liga for lg in ["LIBERTADORES", "NATIONS LEAGUE", "ELIMINATORIAS"]):
         pts += 75
-    elif any(lg in liga for lg in ["COLOMBIA (PRIMERA A)", "ARGENTINA (LIGA", "BRASIL (SERIE A)", "COPA DEL REY", "FA CUP"]):
-        pts += 45
+    elif any(lg in liga for lg in ["COPA DEL REY", "FA CUP", "EFL CUP", "DFB POKAL", "COPPA ITALIA", "COUPE DE FRANCE"]):
+        pts += 65
+    elif any(lg in liga for lg in ["COLOMBIA (PRIMERA A)", "ARGENTINA (LIGA", "BRASIL (SERIE A)"]):
+        pts += 35
     elif any(lg in liga for lg in ["CONFERENCE", "SUDAMERICANA", "PRIMEIRA LIGA", "EREDIVISIE"]):
         pts += 25
     elif any(lg in liga for lg in ["MÉXICO", "LIGA MX", "MLS", "USA", "SEGUNDA", "TORNEO BETPLAY"]):
@@ -1737,6 +1788,8 @@ def generar_diccionario_copys_por_red(tipo_video, p_data, tasa_acierto="91.1%"):
     liga = p_data.get("liga_visual", "Fútbol Profesional")
     fecha_p = str(p_data.get("fecha", "")).strip()
     goles = float(p_data.get("tot_goles", 2.65) or 2.65)
+    corn = float(p_data.get("tot_corn", 8.5) or 8.5)
+    tiros = float(p_data.get("tot_tiros", 7.5) or 7.5)
 
     tag_loc = limpiar_hashtag(loc)
     tag_vis = limpiar_hashtag(vis)
@@ -1745,103 +1798,59 @@ def generar_diccionario_copys_por_red(tipo_video, p_data, tasa_acierto="91.1%"):
     s = chr(10)
     ds = s + s
 
-    # Semilla determinista por partido y fecha: evita repetir el mismo título/apertura en vídeos seguidos (anti-revisión TikTok)
     seed_i = int(_hl_cp.md5(f"{loc}_{vis}_{fecha_p}_{tipo_video}".encode("utf-8")).hexdigest()[:8], 16)
 
     aperturas = [
-        f"Radiografía estadística de {loc} vs {vis} ({liga}): el modelo estima {goles:.2f} goles esperados.",
-        f"Lo que marcan los datos antes de {loc} vs {vis}: {goles:.2f} goles proyectados con Poisson y Dixon-Coles.",
-        f"Previa matemática en {liga}: {loc} frente a {vis} con una línea base de {goles:.2f} goles esperados.",
-        f"Así llegan {loc} y {vis} según la simulación en Python: ritmo proyectado de {goles:.2f} goles.",
-        f"Claves numéricas del cruce {loc} vs {vis} ({liga}): {goles:.2f} goles esperados en el modelo.",
-        f"Números previos al partido entre {loc} y {vis}: proyección estadística de {goles:.2f} goles en {liga}.",
-        f"Lectura táctica con datos para {loc} vs {vis}: el modelo de Poisson marca {goles:.2f} goles esperados.",
-        f"Estudio previo de esta jornada en {liga}: {loc} vs {vis} arroja {goles:.2f} goles esperados.",
+        f"Previa estadística de {loc} vs {vis} ({liga}): proyección de {goles:.2f} goles esperados y {corn:.1f} córners.",
+        f"Claves numéricas antes de {loc} vs {vis}: ritmo estimado de {goles:.2f} goles y {tiros:.1f} remates a puerta.",
+        f"Radiografía táctica en {liga}: {loc} frente a {vis} llega con {goles:.2f} goles esperados en los datos.",
+        f"Así se perfila {loc} vs {vis} según el estudio de jornada: {goles:.2f} goles proyectados y {corn:.1f} saques de esquina.",
+        f"Números previos al cruce {loc} vs {vis} ({liga}): {goles:.2f} goles esperados y {tiros:.1f} disparos al arco.",
+        f"Lectura táctica con datos para {loc} vs {vis}: el ritmo del duelo apunta a {goles:.2f} goles esperados.",
     ]
     preguntas_cierre = [
-        f"¿Cómo ves este {loc} vs {vis}? Déjalo en los comentarios ⚽",
-        f"¿Quién crees que impone el ritmo en los 90 minutos? Te leo abajo ⚽",
-        f"¿Partido abierto o cerrado? Deja tu marcador para {loc} vs {vis} ⚽",
-        f"¿Cuál es tu lectura táctica para este {loc} vs {vis}? ⚽",
+        f"¿Quién se lleva los tres puntos en {loc} vs {vis}? Te leo en comentarios ⚽",
+        f"¿Cómo ves este {loc} vs {vis}? Deja tu marcador abajo ⚽",
+        f"¿Partido abierto o duelo táctico cerrado? Cuéntame tu lectura de {loc} vs {vis} ⚽",
+        f"¿Cuál es tu pronóstico del marcador para {loc} vs {vis}? ⚽",
     ]
     titulos_yt = [
-        f"{loc} vs {vis} | Radiografía estadística en Python {tag_loc} {tag_vis} #shorts",
-        f"{loc} vs {vis} | Datos previos del modelo Poisson {tag_loc} {tag_vis} #shorts",
-        f"{loc} vs {vis} | Claves tácticas y goles esperados {tag_loc} {tag_vis} #shorts",
-        f"{loc} vs {vis} | Lo que muestran los números ({parte_liga}) {tag_loc} #shorts",
+        f"{loc} vs {vis} | Previa estadística y claves tácticas {tag_loc} {tag_vis} #shorts",
+        f"{loc} vs {vis} | Radiografía de datos ({parte_liga}) {tag_loc} {tag_vis} #shorts",
+        f"{loc} vs {vis} | Análisis previo con números reales {tag_loc} {tag_vis} #shorts",
+        f"{loc} vs {vis} | Goles esperados y ritmo de juego {tag_loc} #shorts",
     ]
 
     apertura = aperturas[seed_i % len(aperturas)]
     pregunta_final = preguntas_cierre[(seed_i // 7) % len(preguntas_cierre)]
     yt_titulo = titulos_yt[(seed_i // 13) % len(titulos_yt)][:98]
+    tags_base = f"{tag_loc} {tag_vis} {tag_liga} #futbol #analisistactico #estadisticas"
 
-    etq_jornada = f"la jornada del {fecha_p}" if fecha_p else "esta jornada"
-    cta_limpio = (
-        f"La 2ª lectura clave, el radar de córners y remates, y el resto de partidos de {etq_jornada} "
-        "ya están publicados en nuestro panel diario y comunidad (enlace en el perfil)."
+    resumen_datos = (
+        f"📊 Datos proyectados ({liga}):" + s +
+        f"• Goles esperados (xG): {goles:.2f}" + s +
+        f"• Saques de esquina: ~{corn:.1f} | Remates a puerta: ~{tiros:.1f}"
     )
-    tags_base = f"{tag_loc} {tag_vis} {tag_liga} #futbol #estadisticas #analisistactico"
 
     if tipo_video == "1_ESTRELLA_10AM":
         return {
             "horario": "14:00 (España) - PREVIA ESTADÍSTICA #2",
             "titulo_interno": f"VIDEO 2 (14:00) - {loc.upper()} VS {vis.upper()} ({p_data.get('hora', '')})",
-            "tiktok": (
-                f"{apertura} {pregunta_final}" + ds +
-                f"{cta_limpio}" + ds +
-                f"{tags_base} #cienciadedatos"
-            ),
-            "instagram": (
-                f"{apertura}" + ds +
-                f"📊 Resumen del modelo ({liga}):" + s +
-                f"• Goles esperados (xG): {goles:.2f} | Córners, remates y 2ª lectura disponibles en el panel diario." + ds +
-                f"{cta_limpio}" + s +
-                f"{pregunta_final}" + ds +
-                f"{tags_base} #reels"
-            ),
+            "tiktok": f"{apertura}" + ds + f"{pregunta_final}" + ds + tags_base,
+            "instagram": f"{apertura}" + ds + resumen_datos + ds + f"{pregunta_final}" + ds + f"{tags_base} #reels",
             "youtube_titulo": yt_titulo,
-            "youtube_descripcion": (
-                f"{apertura}" + ds +
-                f"{cta_limpio}" + s +
-                f"{pregunta_final}" + ds +
-                f"{tags_base} #shorts"
-            ),
-            "facebook": (
-                f"{apertura}" + ds +
-                f"{cta_limpio} {pregunta_final}" + ds +
-                f"{tags_base} #reels"
-            ),
+            "youtube_descripcion": f"{apertura}" + ds + resumen_datos + ds + f"{pregunta_final}" + ds + f"{tags_base} #shorts",
+            "facebook": f"{apertura}" + ds + f"{pregunta_final}" + ds + f"{tags_base} #reels",
         }
-
     else:
         return {
             "horario": "21:30 (España) - PREVIA ESTADÍSTICA #1",
             "titulo_interno": f"VIDEO 1 (21:30) - {loc.upper()} VS {vis.upper()} ({p_data.get('hora', '')})",
-            "tiktok": (
-                f"{apertura} {pregunta_final}" + ds +
-                f"{cta_limpio}" + ds +
-                f"{tags_base} #cienciadedatos"
-            ),
-            "instagram": (
-                f"{apertura}" + ds +
-                f"📈 Estudio matemático ({liga}):" + s +
-                f"• Goles esperados (xG): {goles:.2f} | Matriz completa y 2ª lectura disponibles en el panel diario." + ds +
-                f"{cta_limpio}" + s +
-                f"{pregunta_final}" + ds +
-                f"{tags_base} #reels"
-            ),
+            "tiktok": f"{apertura}" + ds + f"{pregunta_final}" + ds + tags_base,
+            "instagram": f"{apertura}" + ds + resumen_datos + ds + f"{pregunta_final}" + ds + f"{tags_base} #reels",
             "youtube_titulo": yt_titulo,
-            "youtube_descripcion": (
-                f"{apertura}" + ds +
-                f"{cta_limpio}" + s +
-                f"{pregunta_final}" + ds +
-                f"{tags_base} #shorts"
-            ),
-            "facebook": (
-                f"{apertura}" + ds +
-                f"{cta_limpio} {pregunta_final}" + ds +
-                f"{tags_base} #reels"
-            ),
+            "youtube_descripcion": f"{apertura}" + ds + resumen_datos + ds + f"{pregunta_final}" + ds + f"{tags_base} #shorts",
+            "facebook": f"{apertura}" + ds + f"{pregunta_final}" + ds + f"{tags_base} #reels",
         }
 
 
@@ -1975,11 +1984,7 @@ def calcular_horarios_fijos_2_videos(p1, p2, fecha_jornada, ahora_ref=None):
 
 
 def guardar_archivos_individuales_y_json(carpeta_videos, prefijo_num, ruta_mp4, dict_copys, cola_json, fecha_jornada, dt_pub_fijo=None, fecha_partido="", hora_partido="", ruta_miniatura=""):
-    s = chr(10)
-    aviso_18 = s + "📊 Ciencia de Datos y Modelos Matemáticos aplicados al Fútbol Profesional."
-    for k_red in ["tiktok", "instagram", "youtube_descripcion", "facebook"]:
-        if "+18" not in dict_copys.get(k_red, ""):
-            dict_copys[k_red] = dict_copys.get(k_red, "") + aviso_18
+    # Copys limpios y variados por partido (sin coletillas repetitivas ni redirecciones externas)
 
     dir_txts = os.path.join(carpeta_videos, f"TEXTOS_SEPARADOS_VIDEO_{prefijo_num}")
     os.makedirs(dir_txts, exist_ok=True)
@@ -2090,13 +2095,117 @@ _C_PANEL_ALT = (19, 29, 46, 240)
 _C_BORDE_PRO = (54, 78, 108, 175)
 
 TITULARES_GANCHO_PRO = [
-    "LO QUE DICEN LOS DATOS",
-    "DATO OCULTO DEL DÍA",
+    "PREVIA ESTADÍSTICA",
     "RADIOGRAFÍA DEL PARTIDO",
-    "NADIE ESTÁ VIENDO ESTO",
-    "MODELO POISSON AL DETALLE",
-    "CLAVE TÁCTICA EN PYTHON",
+    "CLAVES TÁCTICAS EN DATOS",
+    "ANÁLISIS PREVIO AL DUELO",
+    "LO QUE MARCAN LOS NÚMEROS",
+    "ESTUDIO TÁCTICO DE JORNADA",
 ]
+
+PALETAS_BROADCAST_PRO = {
+    "ITALIA": ((0, 224, 134), (64, 174, 255)),
+    "ESPAÑA": ((255, 196, 0), (56, 168, 255)),
+    "INGLATERRA": ((56, 189, 248), (168, 85, 247)),
+    "ALEMANIA": ((248, 113, 113), (251, 191, 36)),
+    "FRANCIA": ((59, 130, 246), (34, 211, 238)),
+    "CHAMPIONS": ((37, 99, 235), (56, 189, 248)),
+    "EUROPA": ((249, 115, 22), (250, 204, 21)),
+    "LIBERTADORES": ((234, 179, 8), (16, 185, 129)),
+    "COLOMBIA": ((250, 204, 21), (59, 130, 246)),
+    "ARGENTINA": ((56, 189, 248), (248, 250, 252)),
+    "BRASIL": ((34, 197, 94), (250, 204, 21)),
+}
+
+
+def _paleta_editorial_por_liga(liga_txt):
+    lu = str(liga_txt or "").upper()
+    for k, par in PALETAS_BROADCAST_PRO.items():
+        if k in lu:
+            return par
+    return ((0, 224, 134), (64, 174, 255))
+
+
+def _traducir_lectura_editorial_segura(datos):
+    """Convierte cualquier lectura interna del modelo en análisis periodístico/táctico 100% limpio
+    (CERO líneas .5, CERO 1X/X2/1X2, CERO Over/Under/BTTS/Sin Empate/Cuota para evitar restricciones
+    automáticas por políticas de apuestas en TikTok, Instagram Reels, YouTube Shorts y Facebook)."""
+    raw = str(datos.get("pick_abierto") or "").lower()
+    loc = str(datos.get("local") or "Local").strip()
+    vis = str(datos.get("visitante") or "Visitante").strip()
+    tot_g = float(datos.get("tot_goles") or 2.5)
+    tot_c = float(datos.get("tot_corn") or 8.5)
+    tot_r = float(datos.get("tot_tiros") or 7.5)
+    tot_f = float(datos.get("tot_faltas") or 21.0)
+    p_h = float(datos.get("p_h") or 42.0)
+    p_a = float(datos.get("p_a") or 30.0)
+
+    if "1t" in raw or "1er tiempo" in raw:
+        return (
+            "ARRANQUE INTENSO EN EL PRIMER TIEMPO",
+            "Ritmo inicial alto con opciones claras antes del descanso",
+            "un arranque intenso con ocasiones claras ya en la primera mitad",
+        )
+    if "2do tiempo" in raw or "2t" in raw:
+        return (
+            "MAYOR DESGASTE Y ESPACIOS EN LA SEGUNDA MITAD",
+            "El tramo final concentra el mayor volumen ofensivo del partido",
+            "un segundo tiempo con más espacios y ocasiones claras tras el descanso",
+        )
+    if "menos de" in raw or "under" in raw:
+        return (
+            "DUELO TÁCTICO CERRADO Y DE CONTROL",
+            "Bloques ordenados que reducen espacios en el último tercio",
+            "un partido cerrado y muy táctico con poco margen para los errores",
+        )
+    if "btts" in raw or "ambos marcan" in raw:
+        return (
+            "INTERCAMBIO OFENSIVO EN AMBAS ÁREAS",
+            f"Tanto {loc} como {vis} muestran volumen real para generar peligro",
+            f"un cruce abierto donde tanto {loc} como {vis} tienen argumentos para llegar con peligro",
+        )
+    if "córners" in raw or "corners" in raw:
+        return (
+            "PRESIÓN CONSTANTE POR LAS BANDAS",
+            f"El modelo proyecta cerca de {tot_c:.1f} saques de esquina en el duelo",
+            f"un partido con mucho peso por los costados y alrededor de {tot_c:.0f} saques de esquina",
+        )
+    if "remates" in raw:
+        return (
+            "ALTO VOLUMEN DE DISPAROS AL ARCO",
+            f"La proyección apunta a unos {tot_r:.1f} remates entre los tres palos",
+            f"un encuentro con llegadas frecuentes y cerca de {tot_r:.0f} remates a puerta",
+        )
+    if "faltas" in raw or "tarjetas" in raw:
+        return (
+            "DUELO FÍSICO DE ALTA INTENSIDAD",
+            f"Se estiman alrededor de {tot_f:.0f} infracciones y disputa fuerte en mediocampo",
+            f"un duelo muy físico en mediocampo con alta intensidad en cada dividida",
+        )
+    if "1x" in raw or ("local" in raw and ("victoria" in raw or "sin empate" in raw)) or (loc[:6].lower() in raw and ("victoria" in raw or "sin empate" in raw or "goles" in raw)):
+        return (
+            f"SOLIDEZ Y CONTROL DE {loc.upper()}",
+            f"{loc} presenta mejores métricas de ritmo y solidez jugando en casa",
+            f"una ventaja estructural para {loc} en el control del partido",
+        )
+    if "x2" in raw or ("visita" in raw and ("victoria" in raw or "sin empate" in raw)) or (vis[:6].lower() in raw and ("victoria" in raw or "sin empate" in raw or "goles" in raw)):
+        return (
+            f"SOLIDEZ VISITANTE DE {vis.upper()}",
+            f"{vis} llega con mejor balance táctico y pegada pese a jugar fuera",
+            f"un buen panorama táctico para {vis} pese a jugar como visitante",
+        )
+    if tot_g >= 2.55:
+        return (
+            "RITMO OFENSIVO ABIERTO EN EL PARTIDO",
+            f"La simulación proyecta una media de {tot_g:.2f} goles esperados",
+            "un partido con ritmo ofensivo alto y varias ocasiones en ambas porterías",
+        )
+    fav_n = loc if p_h >= p_a else vis
+    return (
+        f"INICIATIVA TÁCTICA PARA {fav_n.upper()}",
+        "El balance histórico y el momento actual inclinan la posesión a su favor",
+        f"una ligera iniciativa táctica a favor de {fav_n} durante los noventa minutos",
+    )
 
 
 def _fuente_pro(preferencia, tam):
@@ -2459,26 +2568,50 @@ def _crear_fondo_broadcast_pro(acento_izq=(0, 232, 118), acento_der=(255, 204, 0
     return Image.alpha_composite(base, grid)
 
 
-def _pegar_medallon_pro(lienzo, escudo, cx, cy, radio=168, color_aro=_C_VERDE_PRO):
+def _pegar_medallon_pro(lienzo, escudo, cx, cy, radio=168, color_aro=_C_VERDE_PRO, fondo_luminoso=True):
+    """Dibuja un medallón broadcast con halo exterior y plato interior luminoso de alto contraste
+    para que tanto escudos oscuros (Milan, Juventus, Inter) como claros (Real Madrid) destaquen al 100%."""
     halo = Image.new("RGBA", lienzo.size, (0, 0, 0, 0))
     dh = ImageDraw.Draw(halo, "RGBA")
-    dh.ellipse([(cx - radio - 22, cy - radio - 22), (cx + radio + 22, cy + radio + 22)], fill=(color_aro[0], color_aro[1], color_aro[2], 50))
-    halo = halo.filter(ImageFilter.GaussianBlur(radius=24))
+    dh.ellipse([(cx - radio - 28, cy - radio - 28), (cx + radio + 28, cy + radio + 28)], fill=(color_aro[0], color_aro[1], color_aro[2], 68))
+    halo = halo.filter(ImageFilter.GaussianBlur(radius=28))
     lienzo.alpha_composite(halo)
 
     draw = ImageDraw.Draw(lienzo, "RGBA")
-    draw.ellipse([(cx - radio, cy - radio), (cx + radio, cy + radio)], fill=(14, 22, 36, 248), outline=color_aro, width=4)
-    draw.ellipse([(cx - radio + 10, cy - radio + 10), (cx + radio - 10, cy + radio - 10)], outline=(255, 255, 255, 36), width=2)
+    # Aro exterior + cuerpo oscuro de marco
+    draw.ellipse([(cx - radio, cy - radio), (cx + radio, cy + radio)], fill=(14, 22, 36, 252), outline=color_aro, width=5)
 
-    tam_in = int(radio * 1.38)
-    esc_r = escudo.copy()
-    esc_r.thumbnail((tam_in, tam_in), Image.Resampling.LANCZOS)
-    lienzo.paste(esc_r, (cx - esc_r.width // 2, cy - esc_r.height // 2), esc_r)
+    # Plato interior luminoso radial (garantiza máxima visibilidad de cualquier escudo en miniaturas pequeñas)
+    if fondo_luminoso:
+        r_in = radio - 12
+        draw.ellipse([(cx - r_in, cy - r_in), (cx + r_in, cy + r_in)], fill=(236, 242, 249, 252), outline=(255, 255, 255, 190), width=2)
+        r_core = int(r_in * 0.86)
+        draw.ellipse([(cx - r_core, cy - r_core), (cx + r_core, cy + r_core)], fill=(248, 250, 253, 255))
+    else:
+        draw.ellipse([(cx - radio + 10, cy - radio + 10), (cx + radio - 10, cy + radio - 10)], outline=(255, 255, 255, 36), width=2)
+
+    # Escudo recortado al bounding box real (elimina bordes transparentes vacíos para que se vea GRANDE)
+    esc_c = escudo.convert("RGBA")
+    bbox_esc = esc_c.getbbox()
+    if bbox_esc:
+        esc_c = esc_c.crop(bbox_esc)
+
+    tam_in = int(radio * 1.42)
+    esc_c.thumbnail((tam_in, tam_in), Image.Resampling.LANCZOS)
+
+    # Sombra suave bajo el escudo para efecto 3D TV deportiva
+    alpha_ch = esc_c.getchannel("A")
+    sombra = Image.new("RGBA", (esc_c.width + 16, esc_c.height + 16), (0, 0, 0, 0))
+    sombra_neg = Image.new("RGBA", esc_c.size, (8, 14, 24, 95))
+    sombra.paste(sombra_neg, (8, 11), alpha_ch)
+    sombra = sombra.filter(ImageFilter.GaussianBlur(radius=5))
+    lienzo.alpha_composite(sombra, (cx - sombra.width // 2, cy - sombra.height // 2))
+    lienzo.paste(esc_c, (cx - esc_c.width // 2, cy - esc_c.height // 2), esc_c)
 
 
 def _dibujar_marca_sup_pro(lienzo, y=106):
     draw = ImageDraw.Draw(lienzo, "RGBA")
-    txt = "Q22 DATA LAB   •   ANALÍTICA DE FÚTBOL EN PYTHON"
+    txt = "Q22 DATA LAB   •   PERIODISMO DE DATOS EN FÚTBOL"
     f_m = _fuente_pro("bold", 21)
     draw.text((_centrar_x_pro(draw, txt, f_m), y), txt, font=f_m, fill=(195, 212, 232, 215))
 
@@ -2539,34 +2672,36 @@ def _limpiar_pick_voz_pro(pick_txt, local="", visitante=""):
 
 
 def _crear_escena_1_portada_pro(datos, esc_l, esc_v, titular_gancho, ruta_out):
-    """Portada Matchday centrada y equilibrada (y=120..1290 + subtítulos en y=1345..1495)."""
-    lienzo = _crear_fondo_broadcast_pro()
+    """Escena 1 Broadcast Pro v4: Portada editorial de TV deportiva (paleta por liga, cero jerga de apuestas/clickbait)."""
+    ac_l, ac_d = _paleta_editorial_por_liga(datos.get("liga", ""))
+    lienzo = _crear_fondo_broadcast_pro(acento_izq=ac_l, acento_der=ac_d)
     _dibujar_marca_sup_pro(lienzo, y=118)
     draw = ImageDraw.Draw(lienzo, "RGBA")
 
-    tag_sup = f"MODELO QUANT PYTHON   •   {datos['liga'].upper()}"
-    draw.rounded_rectangle([(72, 166), (1008, 232)], radius=32, fill=(12, 34, 26, 240), outline=_C_VERDE_PRO, width=2)
+    c_ac_l = (*ac_l, 255)
+    c_ac_d = (*ac_d, 255)
+    tag_sup = f"ANÁLISIS ESTADÍSTICO   •   {datos['liga'].upper()}"
+    draw.rounded_rectangle([(72, 166), (1008, 232)], radius=32, fill=(12, 28, 34, 240), outline=c_ac_l, width=2)
     f_tag = _fuente_pro_ajustada(draw, tag_sup, "bold", 24, 880, 16)
-    draw.text((_centrar_x_pro(draw, tag_sup, f_tag), 184), tag_sup, font=f_tag, fill=_C_VERDE_PRO)
+    draw.text((_centrar_x_pro(draw, tag_sup, f_tag), 184), tag_sup, font=f_tag, fill=c_ac_l)
 
-    f_hook = _fuente_pro_ajustada(draw, titular_gancho.upper(), "bold", 64, 940, 34)
-    draw.text((_centrar_x_pro(draw, titular_gancho.upper(), f_hook), 286), titular_gancho.upper(), font=f_hook, fill=_C_ORO_PRO)
+    f_hook = _fuente_pro_ajustada(draw, titular_gancho.upper(), "bold", 62, 940, 34)
+    draw.text((_centrar_x_pro(draw, titular_gancho.upper(), f_hook), 286), titular_gancho.upper(), font=f_hook, fill=_C_BLANCO_PRO)
 
-    sub_hook = "MODELO ESTADÍSTICO POISSON + DIXON-COLES"
-    f_sh = _fuente_pro_ajustada(draw, sub_hook, "mono", 25, 920, 17)
-    draw.text((_centrar_x_pro(draw, sub_hook, f_sh), 380), sub_hook, font=f_sh, fill=_C_GRIS_PRO)
+    sub_hook = "PROYECCIÓN TÁCTICA BASADA EN DATOS HISTÓRICOS"
+    f_sh = _fuente_pro_ajustada(draw, sub_hook, "mono", 24, 920, 16)
+    draw.text((_centrar_x_pro(draw, sub_hook, f_sh), 380), sub_hook, font=f_sh, fill=c_ac_d)
 
-    # Línea de acento elegante
-    draw.line([(240, 444), (840, 444)], fill=(0, 232, 118, 95), width=2)
+    draw.line([(240, 444), (840, 444)], fill=(*ac_l, 110), width=2)
 
     cy_esc = 690
-    _pegar_medallon_pro(lienzo, esc_l, 270, cy_esc, radio=172, color_aro=_C_VERDE_PRO)
-    _pegar_medallon_pro(lienzo, esc_v, 810, cy_esc, radio=172, color_aro=_C_ORO_PRO)
+    _pegar_medallon_pro(lienzo, esc_l, 266, cy_esc, radio=186, color_aro=c_ac_l, fondo_luminoso=True)
+    _pegar_medallon_pro(lienzo, esc_v, 814, cy_esc, radio=186, color_aro=c_ac_d, fondo_luminoso=True)
 
     draw = ImageDraw.Draw(lienzo, "RGBA")
     rombo = [(540, cy_esc - 68), (608, cy_esc), (540, cy_esc + 68), (472, cy_esc)]
-    draw.polygon(rombo, fill=(14, 24, 38, 252), outline=_C_VERDE_PRO)
-    draw.line(rombo + [rombo[0]], fill=_C_VERDE_PRO, width=4)
+    draw.polygon(rombo, fill=(14, 24, 38, 252), outline=c_ac_l)
+    draw.line(rombo + [rombo[0]], fill=c_ac_l, width=4)
     f_vs = _fuente_pro("bold", 44)
     draw.text((_centrar_x_pro(draw, "VS", f_vs, 540), cy_esc - 26), "VS", font=f_vs, fill=_C_BLANCO_PRO)
 
@@ -2575,53 +2710,138 @@ def _crear_escena_1_portada_pro(datos, esc_l, esc_v, titular_gancho, ruta_out):
     draw.text((_centrar_x_pro(draw, datos["local"].upper(), f_loc, 270), 894), datos["local"].upper(), font=f_loc, fill=_C_BLANCO_PRO)
     draw.text((_centrar_x_pro(draw, datos["visitante"].upper(), f_vis, 810), 894), datos["visitante"].upper(), font=f_vis, fill=_C_BLANCO_PRO)
 
-    # Tarjeta inferior centrada con fecha, horarios y teaser
     draw.rounded_rectangle([(72, 1004), (1008, 1264)], radius=28, fill=_C_PANEL_PRO, outline=_C_BORDE_PRO, width=2)
     txt_hora = f"JORNADA {datos['fecha']}   |   {datos['hora_esp']}h ESP  •  {datos['hora_col']}h COL"
     f_h = _fuente_pro_ajustada(draw, txt_hora, "mono", 27, 880, 18)
-    draw.text((_centrar_x_pro(draw, txt_hora, f_h), 1046), txt_hora, font=f_h, fill=_C_VERDE_PRO)
+    draw.text((_centrar_x_pro(draw, txt_hora, f_h), 1046), txt_hora, font=f_h, fill=c_ac_l)
 
     draw.line([(160, 1112), (920, 1112)], fill=(255, 255, 255, 28), width=1)
 
-    txt_teaser = "¿QUIÉN DOMINA SEGÚN LOS DATOS DEL PARTIDO?"
+    txt_teaser = "¿QUIÉN IMPONE EL RITMO EN LOS 90 MINUTOS?"
     f_ts = _fuente_pro_ajustada(draw, txt_teaser, "bold", 29, 880, 19)
     draw.text((_centrar_x_pro(draw, txt_teaser, f_ts), 1142), txt_teaser, font=f_ts, fill=_C_BLANCO_PRO)
 
-    txt_sub2 = "GOLES ESPERADOS  •  RITMO  •  PROBABILIDADES"
+    txt_sub2 = "GOLES ESPERADOS  •  REMATES  •  RITMO DE JUEGO"
     f_s2 = _fuente_pro_ajustada(draw, txt_sub2, "mono", 21, 880, 15)
-    draw.text((_centrar_x_pro(draw, txt_sub2, f_s2), 1204), txt_sub2, font=f_s2, fill=_C_ORO_PRO)
+    draw.text((_centrar_x_pro(draw, txt_sub2, f_s2), 1204), txt_sub2, font=f_s2, fill=c_ac_d)
 
     lienzo.convert("RGB").save(ruta_out, quality=96)
     return ruta_out
 
 
+
+def _crear_miniatura_pro(datos, esc_l, esc_v, titular_gancho, ruta_out):
+    """Miniatura Oficial Broadcast Pro v5 (1080x1920) diseñada para verse ESPECTACULAR
+    en TODOS los recortes de redes sociales (9:16 Feed, 3:4 Perfil TikTok/IG, 4:5 y 1:1 Cuadrado):
+    - Todo el bloque visual clave vive centrado en y=440..1480 alrededor del eje y=960.
+    - Escudos GIGANTES (radio=214, plato luminoso de alto contraste + sombra 3D).
+    - Cero espacios vacíos abajo, cero jerga de apuestas, 100% editorial deportivo."""
+    ac_l, ac_d = _paleta_editorial_por_liga(datos.get("liga", ""))
+    c_ac_l = (*ac_l, 255)
+    c_ac_d = (*ac_d, 255)
+    lienzo = _crear_fondo_broadcast_pro(acento_izq=ac_l, acento_der=ac_d)
+    draw = ImageDraw.Draw(lienzo, "RGBA")
+
+    # Banda sutil superior e inferior (enmarcan 9:16 sin recargar)
+    draw.rectangle([(0, 0), (1080, 14)], fill=c_ac_l)
+    draw.rectangle([(0, 1906), (1080, 1920)], fill=c_ac_d)
+
+    # Zona superior (visible en 9:16 y 3:4)
+    _dibujar_marca_sup_pro(lienzo, y=318)
+    draw = ImageDraw.Draw(lienzo, "RGBA")
+
+    # === NÚCLEO UNIVERSAL CENTRADO (y = 390 .. 1520 | Centro exacto = 960) ===
+    # 1. Píldora de Liga + Hora (y=390..458)
+    tag_sup = f"{datos['liga'].upper()}   •   {datos['hora_esp']}h ESP"
+    draw.rounded_rectangle([(92, 390), (988, 458)], radius=34, fill=(10, 26, 36, 244), outline=c_ac_l, width=3)
+    f_tag = _fuente_pro_ajustada(draw, tag_sup, "bold", 26, 840, 17)
+    draw.text((_centrar_x_pro(draw, tag_sup, f_tag), 409), tag_sup, font=f_tag, fill=c_ac_l)
+
+    # 2. Titular Editorial Impactante (y=486..576)
+    f_hook = _fuente_pro_ajustada(draw, titular_gancho.upper(), "bold", 66, 940, 34)
+    draw.text((_centrar_x_pro(draw, titular_gancho.upper(), f_hook), 492), titular_gancho.upper(), font=f_hook, fill=_C_BLANCO_PRO)
+
+    draw.line([(210, 586), (870, 586)], fill=(*ac_l, 145), width=3)
+
+    # 3. ESCUDOS GIGANTES CENTRADOS (cy = 846, radio = 214 -> máxima visibilidad en cuadrícula móvil)
+    cy_esc = 846
+    _pegar_medallon_pro(lienzo, esc_l, 262, cy_esc, radio=212, color_aro=c_ac_l, fondo_luminoso=True)
+    _pegar_medallon_pro(lienzo, esc_v, 818, cy_esc, radio=212, color_aro=c_ac_d, fondo_luminoso=True)
+
+    # Rombo VS central limpio con doble borde
+    draw = ImageDraw.Draw(lienzo, "RGBA")
+    rombo_ext = [(540, cy_esc - 74), (614, cy_esc), (540, cy_esc + 74), (466, cy_esc)]
+    draw.polygon(rombo_ext, fill=(10, 18, 30, 255), outline=c_ac_l)
+    draw.line(rombo_ext + [rombo_ext[0]], fill=c_ac_l, width=5)
+    f_vs = _fuente_pro("bold", 48)
+    draw.text((_centrar_x_pro(draw, "VS", f_vs, 540), cy_esc - 29), "VS", font=f_vs, fill=_C_BLANCO_PRO)
+
+    # 4. Nombres de Equipos grandes y nítidos (y=1088..1160)
+    f_loc = _fuente_pro_ajustada(draw, datos["local"].upper(), "bold", 46, 440, 22)
+    f_vis = _fuente_pro_ajustada(draw, datos["visitante"].upper(), "bold", 46, 440, 22)
+    draw.text((_centrar_x_pro(draw, datos["local"].upper(), f_loc, 262), 1094), datos["local"].upper(), font=f_loc, fill=_C_BLANCO_PRO)
+    draw.text((_centrar_x_pro(draw, datos["visitante"].upper(), f_vis, 818), 1094), datos["visitante"].upper(), font=f_vis, fill=_C_BLANCO_PRO)
+
+    # 5. Barra de 3 Indicadores Editoriales (y=1188..1358 -> visible incluso en recorte 1:1 y 3:4!)
+    chips = [
+        ("GOLES ESP.", f"{datos['tot_goles']:.2f}", c_ac_l),
+        ("CÓRNERS", f"{datos['tot_corn']:.1f}", _C_ORO_PRO),
+        ("REMATES", f"{datos['tot_tiros']:.1f}", c_ac_d),
+    ]
+    w_ch = 296
+    gap = 24
+    x_ini = (1080 - (3 * w_ch + 2 * gap)) // 2
+    for idx_c, (lbl_c, val_c, col_c) in enumerate(chips):
+        x0 = x_ini + idx_c * (w_ch + gap)
+        draw.rounded_rectangle([(x0, 1188), (x0 + w_ch, 1358)], radius=24, fill=_C_PANEL_PRO, outline=col_c, width=3)
+        f_l = _fuente_pro("bold", 22)
+        f_v = _fuente_pro("bold", 56)
+        draw.text((_centrar_x_pro(draw, lbl_c, f_l, x0 + w_ch // 2), 1212), lbl_c, font=f_l, fill=_C_GRIS_PRO)
+        draw.text((_centrar_x_pro(draw, val_c, f_v, x0 + w_ch // 2), 1258), val_c, font=f_v, fill=col_c)
+
+    # 6. Píldora inferior de fecha y horarios (y=1394..1466 -> dentro del núcleo seguro 3:4 y 1:1)
+    txt_f = f"JORNADA {datos['fecha']}   |   {datos['hora_esp']}h ESP  •  {datos['hora_col']}h COL"
+    draw.rounded_rectangle([(92, 1394), (988, 1466)], radius=26, fill=_C_PANEL_ALT, outline=_C_BORDE_PRO, width=2)
+    f_ft = _fuente_pro_ajustada(draw, txt_f, "mono", 25, 840, 17)
+    draw.text((_centrar_x_pro(draw, txt_f, f_ft), 1416), txt_f, font=f_ft, fill=_C_BLANCO_PRO)
+
+    # Pie sutil visible en 9:16 completo
+    pie_m = "ANÁLISIS PREVIO CON DATOS  •  GOLES, REMATES Y EQUILIBRIO TÁCTICO"
+    f_pm = _fuente_pro_ajustada(draw, pie_m, "mono", 20, 900, 14)
+    draw.text((_centrar_x_pro(draw, pie_m, f_pm), 1534), pie_m, font=f_pm, fill=_C_GRIS_PRO)
+
+    lienzo.convert("RGB").save(ruta_out, quality=96)
+    return ruta_out
+
 def _crear_historia_diaria_pro(datos, esc_l, esc_v, titular_gancho, ruta_out):
-    """Historia Diaria 100% centrada en el lienzo vertical (1080x1920) con espacio limpio
-    en y=1440..1620 pensado para el sticker de enlace de Instagram y Facebook."""
-    lienzo = _crear_fondo_broadcast_pro()
+    """Historia Diaria 100% editorial y centrada en 1080x1920."""
+    ac_l, ac_d = _paleta_editorial_por_liga(datos.get("liga", ""))
+    lienzo = _crear_fondo_broadcast_pro(acento_izq=ac_l, acento_der=ac_d)
     _dibujar_marca_sup_pro(lienzo, y=132)
     draw = ImageDraw.Draw(lienzo, "RGBA")
 
-    tag_sup = f"PARTIDAZO DEL DÍA   •   {datos['liga'].upper()}"
-    draw.rounded_rectangle([(72, 184), (1008, 252)], radius=34, fill=(12, 34, 26, 240), outline=_C_VERDE_PRO, width=2)
+    c_ac_l = (*ac_l, 255)
+    c_ac_d = (*ac_d, 255)
+    tag_sup = f"PARTIDAZO DE LA JORNADA   •   {datos['liga'].upper()}"
+    draw.rounded_rectangle([(72, 184), (1008, 252)], radius=34, fill=(12, 28, 34, 240), outline=c_ac_l, width=2)
     f_tag = _fuente_pro_ajustada(draw, tag_sup, "bold", 24, 880, 16)
-    draw.text((_centrar_x_pro(draw, tag_sup, f_tag), 203), tag_sup, font=f_tag, fill=_C_VERDE_PRO)
+    draw.text((_centrar_x_pro(draw, tag_sup, f_tag), 203), tag_sup, font=f_tag, fill=c_ac_l)
 
-    f_hook = _fuente_pro_ajustada(draw, titular_gancho.upper(), "bold", 62, 940, 32)
-    draw.text((_centrar_x_pro(draw, titular_gancho.upper(), f_hook), 312), titular_gancho.upper(), font=f_hook, fill=_C_ORO_PRO)
+    f_hook = _fuente_pro_ajustada(draw, titular_gancho.upper(), "bold", 60, 940, 32)
+    draw.text((_centrar_x_pro(draw, titular_gancho.upper(), f_hook), 312), titular_gancho.upper(), font=f_hook, fill=_C_BLANCO_PRO)
 
     sub_h = f"JORNADA {datos['fecha']}   |   {datos['hora_esp']}h ESP  •  {datos['hora_col']}h COL"
     f_sh = _fuente_pro_ajustada(draw, sub_h, "mono", 26, 920, 17)
     draw.text((_centrar_x_pro(draw, sub_h, f_sh), 406), sub_h, font=f_sh, fill=_C_GRIS_PRO)
 
     cy_esc = 696
-    _pegar_medallon_pro(lienzo, esc_l, 270, cy_esc, radio=174, color_aro=_C_VERDE_PRO)
-    _pegar_medallon_pro(lienzo, esc_v, 810, cy_esc, radio=174, color_aro=_C_ORO_PRO)
+    _pegar_medallon_pro(lienzo, esc_l, 270, cy_esc, radio=174, color_aro=c_ac_l)
+    _pegar_medallon_pro(lienzo, esc_v, 810, cy_esc, radio=174, color_aro=c_ac_d)
 
     draw = ImageDraw.Draw(lienzo, "RGBA")
     rombo = [(540, cy_esc - 68), (608, cy_esc), (540, cy_esc + 68), (472, cy_esc)]
-    draw.polygon(rombo, fill=(14, 24, 38, 252), outline=_C_VERDE_PRO)
-    draw.line(rombo + [rombo[0]], fill=_C_VERDE_PRO, width=4)
+    draw.polygon(rombo, fill=(14, 24, 38, 252), outline=c_ac_l)
+    draw.line(rombo + [rombo[0]], fill=c_ac_l, width=4)
     f_vs = _fuente_pro("bold", 44)
     draw.text((_centrar_x_pro(draw, "VS", f_vs, 540), cy_esc - 26), "VS", font=f_vs, fill=_C_BLANCO_PRO)
 
@@ -2630,11 +2850,10 @@ def _crear_historia_diaria_pro(datos, esc_l, esc_v, titular_gancho, ruta_out):
     draw.text((_centrar_x_pro(draw, datos["local"].upper(), f_loc, 270), 902), datos["local"].upper(), font=f_loc, fill=_C_BLANCO_PRO)
     draw.text((_centrar_x_pro(draw, datos["visitante"].upper(), f_vis, 810), 902), datos["visitante"].upper(), font=f_vis, fill=_C_BLANCO_PRO)
 
-    # 3 chips métricos simétricos en el centro
     chips = [
-        ("GOLES ESP.", f"{datos['tot_goles']:.2f}", _C_VERDE_PRO),
+        ("GOLES ESP.", f"{datos['tot_goles']:.2f}", c_ac_l),
         ("CÓRNERS", f"{datos['tot_corn']:.1f}", _C_ORO_PRO),
-        ("REMATES", f"{datos['tot_tiros']:.1f}", _C_AZUL_PRO),
+        ("REMATES", f"{datos['tot_tiros']:.1f}", c_ac_d),
     ]
     w_ch = 292
     gap = 26
@@ -2647,18 +2866,16 @@ def _crear_historia_diaria_pro(datos, esc_l, esc_v, titular_gancho, ruta_out):
         draw.text((_centrar_x_pro(draw, lbl_c, f_l, x0 + w_ch // 2), 1048), lbl_c, font=f_l, fill=_C_GRIS_PRO)
         draw.text((_centrar_x_pro(draw, val_c, f_v, x0 + w_ch // 2), 1094), val_c, font=f_v, fill=col_c)
 
-    # Tarjeta CTA elegante centrada (deja zona limpia abajo para sticker clicable)
-    draw.rounded_rectangle([(72, 1236), (1008, 1418)], radius=28, fill=(10, 34, 24, 244), outline=_C_VERDE_PRO, width=3)
+    draw.rounded_rectangle([(72, 1236), (1008, 1418)], radius=28, fill=(10, 34, 24, 244), outline=c_ac_l, width=3)
     t_cta1 = "PREVIA ESTADÍSTICA COMPLETA DEL PARTIDO"
     t_cta2 = "¿CUÁL ES TU MARCADOR EXACTO? RESPONDE A ESTA HISTORIA"
     f_c1 = _fuente_pro_ajustada(draw, t_cta1, "bold", 31, 880, 19)
     f_c2 = _fuente_pro_ajustada(draw, t_cta2, "mono", 22, 880, 16)
-    draw.text((_centrar_x_pro(draw, t_cta1, f_c1), 1276), t_cta1, font=f_c1, fill=_C_VERDE_PRO)
+    draw.text((_centrar_x_pro(draw, t_cta1, f_c1), 1276), t_cta1, font=f_c1, fill=c_ac_l)
     draw.text((_centrar_x_pro(draw, t_cta2, f_c2), 1340), t_cta2, font=f_c2, fill=_C_BLANCO_PRO)
 
-    # Pie sutil 100% analítica deportiva
     f_pie = _fuente_pro("mono", 22)
-    pie_txt = "Q22 DATA LAB  •  ANALÍTICA DE FÚTBOL EN PYTHON"
+    pie_txt = "Q22 DATA LAB  •  PERIODISMO DE DATOS EN FÚTBOL"
     draw.text((_centrar_x_pro(draw, pie_txt, f_pie), 1676), pie_txt, font=f_pie, fill=(160, 176, 196, 195))
 
     lienzo.convert("RGB").save(ruta_out, quality=96)
@@ -2666,156 +2883,169 @@ def _crear_historia_diaria_pro(datos, esc_l, esc_v, titular_gancho, ruta_out):
 
 
 def _dibujar_candado_vectorial(draw, cx, cy, escala=1.0, color=(255, 204, 0, 255)):
-    """Dibuja un candado limpio vectorial en Pillow (cero emojis rotos en fuentes TTF)."""
+    """Se mantiene solo por compatibilidad retroactiva; NO se usa en escenas de vídeo v4."""
     r = int(14 * escala)
     bw = int(34 * escala)
     bh = int(26 * escala)
     grosor = max(3, int(4 * escala))
-    # Arco superior del candado
     draw.arc([(cx - r, cy - bh // 2 - r - 2), (cx + r, cy - bh // 2 + r + 2)], start=180, end=360, fill=color, width=grosor)
-    draw.line([(cx - r, cy - bh // 2 - 2), (cx - r, cy - bh // 2 + 3)], fill=color, width=grosor)
-    draw.line([(cx + r, cy - bh // 2 - 2), (cx + r, cy - bh // 2 + 3)], fill=color, width=grosor)
-    # Cuerpo del candado
     draw.rounded_rectangle([(cx - bw // 2, cy - bh // 2), (cx + bw // 2, cy + bh // 2)], radius=max(4, int(6 * escala)), fill=color)
-    # Ojo de cerradura oscuro
-    kr = max(3, int(4 * escala))
-    draw.ellipse([(cx - kr, cy - kr - 1), (cx + kr, cy + kr - 1)], fill=(12, 18, 28, 255))
-    draw.rectangle([(cx - max(2, kr // 2), cy), (cx + max(2, kr // 2), cy + int(7 * escala))], fill=(12, 18, 28, 255))
 
 
 def _crear_escena_2_metricas_pro(datos, esc_l, esc_v, ruta_out):
-    """Escena 2 (Intriga + Autoridad): muestra SOLO el abrebocas de Goles Esperados (xG) y bloquea Córners, Remates y Disciplina."""
-    lienzo = _crear_fondo_broadcast_pro()
-    y_bot = _dibujar_cabecera_pro(lienzo, esc_l, esc_v, datos["local"], datos["visitante"], datos["liga"], "AVANCE DEL MODELO ESTADÍSTICO", y_base=112)
+    """Escena 2 Broadcast Pro v4: 100% datos abiertos estilo TV deportiva (Opta/DAZN). CERO candados, CERO paywall."""
+    ac_l, ac_d = _paleta_editorial_por_liga(datos.get("liga", ""))
+    c_ac_l = (*ac_l, 255)
+    c_ac_d = (*ac_d, 255)
+    lienzo = _crear_fondo_broadcast_pro(acento_izq=ac_l, acento_der=ac_d)
+    y_bot = _dibujar_cabecera_pro(lienzo, esc_l, esc_v, datos["local"], datos["visitante"], datos["liga"], "RADIOGRAFÍA ESTADÍSTICA DEL DUELO", y_base=112)
     draw = ImageDraw.Draw(lienzo, "RGBA")
 
-    # Fila 1 (ABIERTA): Goles Esperados (xG) -> demuestra rigor matemático sin regalar toda la matriz
-    y1 = y_bot + 32
-    draw.rounded_rectangle([(64, y1), (1016, y1 + 252)], radius=28, fill=(9, 34, 24, 244), outline=_C_VERDE_PRO, width=3)
-    lbl_g = "GOLES ESPERADOS (SIMULACIÓN POISSON)"
-    f_lg = _fuente_pro("bold", 25)
-    draw.text((_centrar_x_pro(draw, lbl_g, f_lg), y1 + 26), lbl_g, font=f_lg, fill=_C_GRIS_PRO)
+    # Tarjeta principal: Goles Esperados (xG)
+    y1 = y_bot + 30
+    draw.rounded_rectangle([(64, y1), (1016, y1 + 236)], radius=28, fill=(10, 30, 32, 244), outline=c_ac_l, width=3)
+    lbl_g = "GOLES ESPERADOS PROYECTADOS (xG)"
+    f_lg = _fuente_pro("bold", 24)
+    draw.text((_centrar_x_pro(draw, lbl_g, f_lg), y1 + 24), lbl_g, font=f_lg, fill=_C_GRIS_PRO)
 
     val_g = f"{datos['tot_goles']:.2f} GOLES"
-    f_vg = _fuente_pro("bold", 68)
-    draw.text((_centrar_x_pro(draw, val_g, f_vg), y1 + 72), val_g, font=f_vg, fill=_C_VERDE_PRO)
+    f_vg = _fuente_pro("bold", 64)
+    draw.text((_centrar_x_pro(draw, val_g, f_vg), y1 + 66), val_g, font=f_vg, fill=c_ac_l)
 
-    bx0, by0, bx1, by1 = 112, y1 + 178, 968, y1 + 212
+    bx0, by0, bx1, by1 = 112, y1 + 168, 968, y1 + 200
     draw.rounded_rectangle([(bx0, by0), (bx1, by1)], radius=16, fill=(24, 35, 50, 255))
     pct_g = max(0.18, min(1.0, datos["tot_goles"] / 4.2))
-    draw.rounded_rectangle([(bx0, by0), (int(bx0 + (bx1 - bx0) * pct_g), by1)], radius=16, fill=_C_VERDE_PRO)
+    draw.rounded_rectangle([(bx0, by0), (int(bx0 + (bx1 - bx0) * pct_g), by1)], radius=16, fill=c_ac_l)
 
-    # Fila 2 (BLOQUEADAS): Córners y Remates reservados en el Panel Diario
-    y2 = y1 + 280
-    for xc0, xc1, tit_b, sub_b in [
-        (64, 526, "CÓRNERS PROYECTADOS", "Volumen real por bandas"),
-        (554, 1016, "REMATES A PUERTA", "Presión exacta al arco"),
-    ]:
-        cx_b = (xc0 + xc1) // 2
-        draw.rounded_rectangle([(xc0, y2), (xc1, y2 + 260)], radius=28, fill=_C_PANEL_PRO, outline=(255, 204, 0, 165), width=2)
-        draw.text((_centrar_x_pro(draw, tit_b, _fuente_pro("bold", 22), cx_b), y2 + 28), tit_b, font=_fuente_pro("bold", 22), fill=_C_GRIS_PRO)
-        _dibujar_candado_vectorial(draw, cx_b, y2 + 114, escala=1.15, color=_C_ORO_PRO)
-        draw.rounded_rectangle([(xc0 + 46, y2 + 162), (xc1 - 46, y2 + 206)], radius=14, fill=(32, 28, 14, 240), outline=_C_ORO_PRO, width=2)
-        f_res = _fuente_pro("bold", 21)
-        draw.text((_centrar_x_pro(draw, "SOLO EN EL PANEL", f_res, cx_b), y2 + 172), "SOLO EN EL PANEL", font=f_res, fill=_C_ORO_PRO)
-        draw.text((_centrar_x_pro(draw, sub_b, _fuente_pro("mono", 19), cx_b), y2 + 220), sub_b, font=_fuente_pro("mono", 19), fill=_C_GRIS_PRO)
+    # Fila 2: Córners y Remates a Puerta 100% ABIERTOS (datos reales, cero candados)
+    y2 = y1 + 262
+    tarjetas_med = [
+        (64, 526, "SAQUES DE ESQUINA", f"{datos['tot_corn']:.1f}", "Volumen ofensivo por bandas", c_ac_d, min(1.0, datos["tot_corn"] / 13.0)),
+        (554, 1016, "REMATES A PUERTA", f"{datos['tot_tiros']:.1f}", "Disparos esperados entre palos", _C_ORO_PRO, min(1.0, datos["tot_tiros"] / 12.0)),
+    ]
+    for xc0, xc1, tit_m, val_m, sub_m, col_m, pct_m in tarjetas_med:
+        cx_m = (xc0 + xc1) // 2
+        draw.rounded_rectangle([(xc0, y2), (xc1, y2 + 278)], radius=28, fill=_C_PANEL_PRO, outline=col_m, width=2)
+        draw.text((_centrar_x_pro(draw, tit_m, _fuente_pro("bold", 22), cx_m), y2 + 26), tit_m, font=_fuente_pro("bold", 22), fill=_C_GRIS_PRO)
+        draw.text((_centrar_x_pro(draw, val_m, _fuente_pro("bold", 72), cx_m), y2 + 78), val_m, font=_fuente_pro("bold", 72), fill=col_m)
+        # Barra de nivel
+        draw.rounded_rectangle([(xc0 + 44, y2 + 182), (xc1 - 44, y2 + 204)], radius=10, fill=(24, 35, 50, 255))
+        w_m = int((xc1 - xc0 - 88) * max(0.15, pct_m))
+        draw.rounded_rectangle([(xc0 + 44, y2 + 182), (xc0 + 44 + w_m, y2 + 204)], radius=10, fill=col_m)
+        f_sm = _fuente_pro_ajustada(draw, sub_m, "mono", 18, xc1 - xc0 - 44, 14)
+        draw.text((_centrar_x_pro(draw, sub_m, f_sm, cx_m), y2 + 224), sub_m, font=f_sm, fill=_C_BLANCO_PRO)
 
-    # Fila 3: Perfil Táctico abierto + Faltas y Tarjetas reservadas
-    y3 = y2 + 288
-    draw.rounded_rectangle([(64, y3), (1016, y3 + 292)], radius=28, fill=_C_PANEL_PRO, outline=_C_BORDE_PRO, width=2)
-    f_t3 = _fuente_pro("bold", 24)
-    draw.text((_centrar_x_pro(draw, "MATRIZ DE FRICCIÓN Y DISCIPLINA", f_t3), y3 + 24), "MATRIZ DE FRICCIÓN Y DISCIPLINA", font=f_t3, fill=_C_GRIS_PRO)
+    # Fila 3: Ritmo Físico (Faltas) + Perfil Táctico 100% abierto
+    y3 = y2 + 304
+    draw.rounded_rectangle([(64, y3), (1016, y3 + 276)], radius=28, fill=_C_PANEL_PRO, outline=_C_BORDE_PRO, width=2)
+    f_t3 = _fuente_pro("bold", 23)
+    draw.text((_centrar_x_pro(draw, "INTENSIDAD FÍSICA Y CONTEXTO DEL PARTIDO", f_t3), y3 + 24), "INTENSIDAD FÍSICA Y CONTEXTO DEL PARTIDO", font=f_t3, fill=_C_GRIS_PRO)
 
-    draw.rounded_rectangle([(104, y3 + 74), (976, y3 + 194)], radius=20, fill=_C_PANEL_ALT, outline=(255, 204, 0, 150), width=2)
-    _dibujar_candado_vectorial(draw, 164, y3 + 136, escala=0.95, color=_C_ORO_PRO)
-    f_blq1 = _fuente_pro_ajustada(draw, "FALTAS Y TARJETAS: RESERVADAS EN LA APP WEB", "bold", 26, 730, 18)
-    f_blq2 = _fuente_pro_ajustada(draw, "Desbloquea los 5 indicadores completos en nuestra comunidad diaria", "mono", 19, 730, 14)
-    draw.text((216, y3 + 98), "FALTAS Y TARJETAS: RESERVADAS EN LA APP WEB", font=f_blq1, fill=_C_ORO_PRO)
-    draw.text((216, y3 + 142), "Desbloquea los 5 indicadores completos en nuestra comunidad diaria", font=f_blq2, fill=_C_BLANCO_PRO)
+    draw.rounded_rectangle([(104, y3 + 74), (976, y3 + 178)], radius=20, fill=_C_PANEL_ALT, outline=c_ac_l, width=2)
+    txt_f_num = f"FALTAS ESTIMADAS:  ~{datos['tot_faltas']:.0f} INFRACCIONES"
+    txt_f_sub = "Media calculada según disciplina reciente de ambos clubes y liga"
+    f_fn = _fuente_pro_ajustada(draw, txt_f_num, "bold", 30, 820, 19)
+    f_fs = _fuente_pro_ajustada(draw, txt_f_sub, "mono", 19, 820, 14)
+    draw.text((_centrar_x_pro(draw, txt_f_num, f_fn), y3 + 92), txt_f_num, font=f_fn, fill=_C_BLANCO_PRO)
+    draw.text((_centrar_x_pro(draw, txt_f_sub, f_fs), y3 + 138), txt_f_sub, font=f_fs, fill=c_ac_d)
 
-    ctx_txt = f"PERFIL TÁCTICO: {datos['contexto'].upper()}  •  POISSON + DIXON-COLES"
-    f_ctx = _fuente_pro_ajustada(draw, ctx_txt, "mono", 20, 880, 15)
-    draw.text((_centrar_x_pro(draw, ctx_txt, f_ctx), y3 + 228), ctx_txt, font=f_ctx, fill=_C_VERDE_PRO)
+    ctx_txt = f"PERFIL TÁCTICO: {datos['contexto'].upper()}"
+    f_ctx = _fuente_pro_ajustada(draw, ctx_txt, "bold", 22, 880, 15)
+    draw.text((_centrar_x_pro(draw, ctx_txt, f_ctx), y3 + 214), ctx_txt, font=f_ctx, fill=c_ac_l)
 
     lienzo.convert("RGB").save(ruta_out, quality=96)
     return ruta_out
 
 
 def _crear_escena_3_jugada_pro(datos, esc_l, esc_v, ruta_out):
-    """Escena 3 (Efecto Intriga): revela SOLO la 1ª lectura base y deja la 2ª lectura clave + modelo 1X2 reservados en el panel."""
-    lienzo = _crear_fondo_broadcast_pro()
-    y_bot = _dibujar_cabecera_pro(lienzo, esc_l, esc_v, datos["local"], datos["visitante"], datos["liga"], "LECTURAS DEL MODELO MATEMÁTICO", y_base=112)
+    """Escena 3 Broadcast Pro v4: Clave Táctica en lenguaje periodístico limpio + Gráfico de Tendencia estilo Opta.
+    CERO jerga de apuestas (cero .5, cero 1X2, cero Over/Under), CERO candados, CERO redirección externa."""
+    ac_l, ac_d = _paleta_editorial_por_liga(datos.get("liga", ""))
+    c_ac_l = (*ac_l, 255)
+    c_ac_d = (*ac_d, 255)
+    lienzo = _crear_fondo_broadcast_pro(acento_izq=ac_l, acento_der=ac_d)
+    y_bot = _dibujar_cabecera_pro(lienzo, esc_l, esc_v, datos["local"], datos["visitante"], datos["liga"], "CLAVES TÁCTICAS Y EQUILIBRIO DE FUERZAS", y_base=112)
     draw = ImageDraw.Draw(lienzo, "RGBA")
 
-    # Tarjeta 1 (ABIERTA): 1ª Tendencia Base para demostrar calidad real del algoritmo
-    y1 = y_bot + 36
-    draw.rounded_rectangle([(64, y1), (1016, y1 + 372)], radius=30, fill=(9, 34, 24, 246), outline=_C_VERDE_PRO, width=4)
+    tit_ed, sub_ed, _ = _traducir_lectura_editorial_segura(datos)
 
-    draw.rounded_rectangle([(210, y1 + 30), (870, y1 + 86)], radius=24, fill=_C_VERDE_PRO)
-    f_b1 = _fuente_pro("bold", 24)
-    draw.text((_centrar_x_pro(draw, "LECTURA #1 DEL MODELO (AVANCE)", f_b1), y1 + 44), "LECTURA #1 DEL MODELO (AVANCE)", font=f_b1, fill=(7, 18, 12, 255))
+    # Tarjeta 1: Clave Táctica Principal (100% lenguaje deportivo editorial)
+    y1 = y_bot + 34
+    draw.rounded_rectangle([(64, y1), (1016, y1 + 324)], radius=30, fill=(10, 30, 32, 246), outline=c_ac_l, width=3)
 
-    pick_txt = _limpiar_pick_visual_pro(datos["pick_abierto"], datos.get("local", ""), datos.get("visitante", "")).upper()
-    pick_txt = pick_txt.replace("OVER ", "MÁS DE ").replace("UNDER ", "MENOS DE ")
-    f_pick = _fuente_pro_ajustada(draw, pick_txt, "bold", 54, 860, 26)
-    draw.text((_centrar_x_pro(draw, pick_txt, f_pick), y1 + 126), pick_txt, font=f_pick, fill=_C_BLANCO_PRO)
+    draw.rounded_rectangle([(240, y1 + 28), (840, y1 + 80)], radius=24, fill=c_ac_l)
+    f_b1 = _fuente_pro("bold", 23)
+    draw.text((_centrar_x_pro(draw, "CLAVE TÁCTICA DESTACADA", f_b1), y1 + 41), "CLAVE TÁCTICA DESTACADA", font=f_b1, fill=(7, 14, 20, 255))
 
-    prob_est = float(datos.get("prob_abierta") or 74.5)
-    nivel_conf = "MUY ALTA" if prob_est >= 74.0 else ("ALTA" if prob_est >= 65.0 else "MODERADA")
-    prob_txt = f"CONFLUENCIA ESTADÍSTICA:  {nivel_conf}"
-    draw.rounded_rectangle([(200, y1 + 218), (880, y1 + 290)], radius=18, fill=(14, 24, 34, 230), outline=_C_VERDE_PRO, width=2)
-    f_pr = _fuente_pro_ajustada(draw, prob_txt, "mono", 31, 640, 19)
-    draw.text((_centrar_x_pro(draw, prob_txt, f_pr), y1 + 235), prob_txt, font=f_pr, fill=_C_VERDE_PRO)
+    f_tit_ed = _fuente_pro_ajustada(draw, tit_ed, "bold", 42, 870, 22)
+    draw.text((_centrar_x_pro(draw, tit_ed, f_tit_ed), y1 + 114), tit_ed, font=f_tit_ed, fill=_C_BLANCO_PRO)
 
-    nota_txt = "DATO CALCULADO CON HISTÓRICO DE LIGA + DIXON-COLES"
-    f_nt = _fuente_pro_ajustada(draw, nota_txt, "mono", 20, 880, 15)
-    draw.text((_centrar_x_pro(draw, nota_txt, f_nt), y1 + 318), nota_txt, font=f_nt, fill=_C_GRIS_PRO)
+    f_sub_ed = _fuente_pro_ajustada(draw, sub_ed, "mono", 22, 860, 15)
+    draw.text((_centrar_x_pro(draw, sub_ed, f_sub_ed), y1 + 190), sub_ed, font=f_sub_ed, fill=c_ac_d)
 
-    # Tarjeta 2 (BLOQUEADA): 2ª Lectura Clave + Probabilidades 1X2 Exactas -> Motivo real para entrar al perfil / app / comunidad
-    y2 = y1 + 404
-    draw.rounded_rectangle([(64, y2), (1016, y2 + 436)], radius=30, fill=(24, 21, 12, 246), outline=_C_ORO_PRO, width=4)
+    nota_ed = "ANÁLISIS BASADO EN RENDIMIENTO RECIENTE DE LIGA Y LOCALÍA"
+    f_nt = _fuente_pro_ajustada(draw, nota_ed, "mono", 19, 860, 14)
+    draw.text((_centrar_x_pro(draw, nota_ed, f_nt), y1 + 258), nota_ed, font=f_nt, fill=_C_GRIS_PRO)
 
-    draw.rounded_rectangle([(175, y2 + 30), (905, y2 + 86)], radius=24, fill=_C_ORO_PRO)
-    f_tit2 = _fuente_pro("bold", 24)
-    draw.text((_centrar_x_pro(draw, "LECTURA #2 + MODELO 1X2 COMPLETO", f_tit2), y2 + 44), "LECTURA #2 + MODELO 1X2 COMPLETO", font=f_tit2, fill=(10, 12, 18, 255))
+    # Tarjeta 2: Gráfico de Equilibrio Táctico estilo Opta (Local / Empate / Visitante — SIN usar '1X2')
+    y2 = y1 + 356
+    draw.rounded_rectangle([(64, y2), (1016, y2 + 480)], radius=30, fill=_C_PANEL_PRO, outline=_C_BORDE_PRO, width=2)
 
-    _dibujar_candado_vectorial(draw, 540, y2 + 152, escala=1.45, color=_C_ORO_PRO)
+    tit_bar = "BALANCE ESTADÍSTICO DE RESULTADO"
+    f_tb = _fuente_pro("bold", 25)
+    draw.text((_centrar_x_pro(draw, tit_bar, f_tb), y2 + 30), tit_bar, font=f_tb, fill=_C_BLANCO_PRO)
 
-    lineas_lock = [
-        ("2ª LECTURA DE ALTA CONFLUENCIA", "DESBLOQUEADA EN EL PANEL"),
-        ("PROBABILIDADES 1X2 EXACTAS", "DISPONIBLES EN LA COMUNIDAD"),
+    p_h = float(datos.get("p_h") or 42.0)
+    p_d = float(datos.get("p_d") or 27.0)
+    p_a = float(datos.get("p_a") or 31.0)
+    tot_p = max(1.0, p_h + p_d + p_a)
+    p_h_n = round(p_h * 100.0 / tot_p)
+    p_d_n = round(p_d * 100.0 / tot_p)
+    p_a_n = max(1, 100 - p_h_n - p_d_n)
+
+    filas_bar = [
+        (f"VICTORIA {datos['local'].upper()[:18]}", p_h_n, c_ac_l),
+        ("EMPATE", p_d_n, _C_GRIS_PRO),
+        (f"VICTORIA {datos['visitante'].upper()[:18]}", p_a_n, c_ac_d),
     ]
-    ylk = y2 + 210
-    for l_izq, l_der in lineas_lock:
-        draw.rounded_rectangle([(112, ylk), (968, ylk + 70)], radius=16, fill=(14, 22, 34, 238), outline=(255, 204, 0, 130), width=2)
-        f_li = _fuente_pro_ajustada(draw, l_izq, "bold", 21, 450, 15)
-        f_ld = _fuente_pro_ajustada(draw, l_der, "mono", 20, 360, 14)
-        draw.text((138, ylk + 21), l_izq, font=f_li, fill=_C_BLANCO_PRO)
-        bb_d = draw.textbbox((0, 0), l_der, font=f_ld)
-        draw.text((942 - (bb_d[2] - bb_d[0]), ylk + 22), l_der, font=f_ld, fill=_C_ORO_PRO)
-        ylk += 84
+    yb = y2 + 98
+    for lbl_b, pct_b, col_b in filas_bar:
+        f_lb = _fuente_pro_ajustada(draw, lbl_b, "bold", 24, 620, 16)
+        f_pb = _fuente_pro("bold", 28)
+        draw.text((112, yb), lbl_b, font=f_lb, fill=_C_BLANCO_PRO)
+        pct_s = f"{pct_b}%"
+        bb_p = draw.textbbox((0, 0), pct_s, font=f_pb)
+        draw.text((968 - (bb_p[2] - bb_p[0]), yb - 2), pct_s, font=f_pb, fill=col_b)
 
-    pie_l = "ACCEDE DESDE NUESTRO PERFIL PARA VER LA TARJETA COMPLETA"
-    f_pl = _fuente_pro_ajustada(draw, pie_l, "bold", 22, 880, 16)
-    draw.text((_centrar_x_pro(draw, pie_l, f_pl), y2 + 388), pie_l, font=f_pl, fill=_C_VERDE_PRO)
+        # Barra horizontal limpia
+        draw.rounded_rectangle([(112, yb + 40), (968, yb + 74)], radius=14, fill=(24, 35, 50, 255))
+        w_b = int(856 * max(0.08, min(1.0, pct_b / 100.0)))
+        draw.rounded_rectangle([(112, yb + 40), (112 + w_b, yb + 74)], radius=14, fill=col_b)
+        yb += 112
+
+    pie_b = "PROYECCIÓN ORIENTATIVA DE SIMULACIÓN DEPORTIVA  •  Q22 DATA LAB"
+    f_pie_b = _fuente_pro_ajustada(draw, pie_b, "mono", 18, 860, 14)
+    draw.text((_centrar_x_pro(draw, pie_b, f_pie_b), y2 + 432), pie_b, font=f_pie_b, fill=_C_GRIS_PRO)
 
     lienzo.convert("RGB").save(ruta_out, quality=96)
     return ruta_out
 
 
 def _crear_escena_4_debate_tactico_pro(datos, esc_l, esc_v, ruta_out, otros_partidos=None):
-    """Escena 4 (Cartelera del Día + Embudo Seguro): muestra los otros partidazos de hoy listos en el panel + puente al perfil."""
-    lienzo = _crear_fondo_broadcast_pro(acento_izq=(0, 232, 118), acento_der=(255, 204, 0))
-    y_bot = _dibujar_cabecera_pro(lienzo, esc_l, esc_v, datos["local"], datos["visitante"], datos["liga"], "CARTELERA DE ESTA JORNADA", y_base=112)
+    """Escena 4 Broadcast Pro v4: Cartelera de la jornada + debate futbolero puro (CERO redirección externa / perfil)."""
+    ac_l, ac_d = _paleta_editorial_por_liga(datos.get("liga", ""))
+    c_ac_l = (*ac_l, 255)
+    c_ac_d = (*ac_d, 255)
+    lienzo = _crear_fondo_broadcast_pro(acento_izq=ac_l, acento_der=ac_d)
+    y_bot = _dibujar_cabecera_pro(lienzo, esc_l, esc_v, datos["local"], datos["visitante"], datos["liga"], "OTROS DUELOS DE LA JORNADA", y_base=112)
     draw = ImageDraw.Draw(lienzo, "RGBA")
 
     lista_otros = list(otros_partidos or [])[:4]
     y1 = y_bot + 28
     if lista_otros:
-        f_sub4 = _fuente_pro("bold", 23)
-        tit_c4 = f"ADEMÁS DE ESTE DUELO, YA TIENES LISTOS {len(lista_otros)} PARTIDAZOS:"
+        tit_c4 = f"AGENDA DESTACADA DE ESTA JORNADA ({len(lista_otros)} PARTIDOS):"
         f_sub4 = _fuente_pro_ajustada(draw, tit_c4, "bold", 23, 940, 17)
-        draw.text((_centrar_x_pro(draw, tit_c4, f_sub4), y1), tit_c4, font=f_sub4, fill=_C_ORO_PRO)
+        draw.text((_centrar_x_pro(draw, tit_c4, f_sub4), y1), tit_c4, font=f_sub4, fill=c_ac_d)
         y1 += 44
 
         for p_o in lista_otros:
@@ -2825,25 +3055,22 @@ def _crear_escena_4_debate_tactico_pro(datos, esc_l, esc_v, ruta_out, otros_part
             lig_o = str(p_o.get("liga_visual", "")).split("(")[0].strip().upper()
             duelo_o = f"{loc_o} vs {vis_o}".upper()
             draw.rounded_rectangle([(64, y1), (1016, y1 + 124)], radius=22, fill=_C_PANEL_PRO, outline=_C_BORDE_PRO, width=2)
-            # Hora izquierda
-            draw.rounded_rectangle([(84, y1 + 26), (210, y1 + 98)], radius=14, fill=_C_PANEL_ALT, outline=_C_AZUL_PRO, width=2)
+            draw.rounded_rectangle([(84, y1 + 26), (210, y1 + 98)], radius=14, fill=_C_PANEL_ALT, outline=c_ac_d, width=2)
             f_ho = _fuente_pro("mono", 25)
-            draw.text((_centrar_x_pro(draw, f"{hor_o}h", f_ho, 147), y1 + 46), f"{hor_o}h", font=f_ho, fill=_C_AZUL_PRO)
-            # Partido centro
+            draw.text((_centrar_x_pro(draw, f"{hor_o}h", f_ho, 147), y1 + 46), f"{hor_o}h", font=f_ho, fill=c_ac_d)
             f_do = _fuente_pro_ajustada(draw, duelo_o, "bold", 29, 550, 18)
-            f_lo = _fuente_pro_ajustada(draw, f"{lig_o}  •  MATRIZ COMPLETA", "mono", 18, 550, 14)
+            f_lo = _fuente_pro_ajustada(draw, f"{lig_o}  •  ESTUDIO TÁCTICO", "mono", 18, 550, 14)
             draw.text((232, y1 + 28), duelo_o, font=f_do, fill=_C_BLANCO_PRO)
-            draw.text((232, y1 + 74), f"{lig_o}  •  MATRIZ COMPLETA", font=f_lo, fill=_C_GRIS_PRO)
-            # Tag LISTO derecha
-            draw.rounded_rectangle([(806, y1 + 34), (994, y1 + 90)], radius=16, fill=(10, 42, 28, 244), outline=_C_VERDE_PRO, width=2)
-            f_ok = _fuente_pro("bold", 21)
-            draw.text((_centrar_x_pro(draw, "EN EL PANEL", f_ok, 900), y1 + 49), "EN EL PANEL", font=f_ok, fill=_C_VERDE_PRO)
+            draw.text((232, y1 + 74), f"{lig_o}  •  ESTUDIO TÁCTICO", font=f_lo, fill=_C_GRIS_PRO)
+            draw.rounded_rectangle([(806, y1 + 34), (994, y1 + 90)], radius=16, fill=(10, 34, 32, 244), outline=c_ac_l, width=2)
+            f_ok = _fuente_pro("bold", 20)
+            draw.text((_centrar_x_pro(draw, "ANALIZADO", f_ok, 900), y1 + 50), "ANALIZADO", font=f_ok, fill=c_ac_l)
             y1 += 138
     else:
         claves = [
-            ("RITMO DE GOLES (xG)", f"{datos['tot_goles']:.2f} goles esperados", "Base matemática Poisson + Dixon-Coles", _C_VERDE_PRO),
-            ("PANEL INTERACTIVO DIARIO", "2 lecturas por partido + radar completo", "Córners, remates, faltas y 1X2 desbloqueados", _C_ORO_PRO),
-            ("COMUNIDAD ABIERTA DE DATOS", "Auditoría pública y seguimiento en vivo", "Actualización automática tras cada pitazo final", _C_AZUL_PRO),
+            ("RITMO DE GOLES (xG)", f"{datos['tot_goles']:.2f} goles esperados", "Proyección estadística basada en rendimiento reciente", c_ac_l),
+            ("VOLUMEN OFENSIVO", f"{datos['tot_tiros']:.1f} remates  •  {datos['tot_corn']:.1f} córners", "Estimación conjunta de llegadas al área", c_ac_d),
+            ("INTENSIDAD FÍSICA", f"~{datos['tot_faltas']:.0f} faltas estimadas", "Nivel de disputa esperado en el mediocampo", _C_ORO_PRO),
         ]
         for tit_k, val_k, desc_k, col_k in claves:
             draw.rounded_rectangle([(64, y1), (1016, y1 + 172)], radius=24, fill=_C_PANEL_PRO, outline=col_k, width=2)
@@ -2855,19 +3082,20 @@ def _crear_escena_4_debate_tactico_pro(datos, esc_l, esc_v, ruta_out, otros_part
             draw.text((_centrar_x_pro(draw, desc_k, f_dk), y1 + 120), desc_k, font=f_dk, fill=_C_GRIS_PRO)
             y1 += 192
 
-    # Tarjeta final de embudo al perfil + interacción en comentarios (100% segura anti-ban)
+    # Cierre 100% nativo de comunidad deportiva (cero 'link en perfil' / cero 'app web' / cero 'comunidad externa')
     y_cta = max(y1 + 10, 1020)
-    draw.rounded_rectangle([(64, y_cta), (1016, y_cta + 258)], radius=28, fill=(10, 34, 24, 248), outline=_C_VERDE_PRO, width=4)
-    draw.rounded_rectangle([(190, y_cta + 22), (890, y_cta + 72)], radius=22, fill=_C_ORO_PRO)
+    draw.rounded_rectangle([(64, y_cta), (1016, y_cta + 258)], radius=28, fill=(10, 30, 32, 248), outline=c_ac_l, width=4)
+    draw.rounded_rectangle([(230, y_cta + 22), (850, y_cta + 72)], radius=22, fill=c_ac_l)
     f_b4 = _fuente_pro("bold", 23)
-    draw.text((_centrar_x_pro(draw, "PANEL COMPLETO Y COMUNIDAD DIARIA", f_b4), y_cta + 34), "PANEL COMPLETO Y COMUNIDAD DIARIA", font=f_b4, fill=(10, 12, 18, 255))
+    draw.text((_centrar_x_pro(draw, "DEBATE DE LA JORNADA", f_b4), y_cta + 34), "DEBATE DE LA JORNADA", font=f_b4, fill=(8, 14, 20, 255))
 
-    f_q1 = _fuente_pro_ajustada(draw, "PANEL COMPLETO EN EL PERFIL", "bold", 42, 860, 26)
-    f_q2 = _fuente_pro_ajustada(draw, "¿CUÁL ES TU MARCADOR? DÉJALO ABAJO", "bold", 26, 860, 18)
+    preg_duelo = f"¿{datos['local'].upper()[:14]} O {datos['visitante'].upper()[:14]}?"
+    f_q1 = _fuente_pro_ajustada(draw, preg_duelo, "bold", 44, 860, 24)
+    f_q2 = _fuente_pro_ajustada(draw, "DEJA TU MARCADOR EN LOS COMENTARIOS", "bold", 27, 860, 18)
     f_q3 = _fuente_pro("mono", 20)
-    draw.text((_centrar_x_pro(draw, "PANEL COMPLETO EN EL PERFIL", f_q1), y_cta + 92), "PANEL COMPLETO EN EL PERFIL", font=f_q1, fill=_C_BLANCO_PRO)
-    draw.text((_centrar_x_pro(draw, "¿CUÁL ES TU MARCADOR? DÉJALO ABAJO", f_q2), y_cta + 154), "¿CUÁL ES TU MARCADOR? DÉJALO ABAJO", font=f_q2, fill=_C_VERDE_PRO)
-    draw.text((_centrar_x_pro(draw, "ESTADÍSTICAS EN VIVO  •  DIXON-COLES + POISSON", f_q3), y_cta + 204), "ESTADÍSTICAS EN VIVO  •  DIXON-COLES + POISSON", font=f_q3, fill=_C_GRIS_PRO)
+    draw.text((_centrar_x_pro(draw, preg_duelo, f_q1), y_cta + 92), preg_duelo, font=f_q1, fill=_C_BLANCO_PRO)
+    draw.text((_centrar_x_pro(draw, "DEJA TU MARCADOR EN LOS COMENTARIOS", f_q2), y_cta + 156), "DEJA TU MARCADOR EN LOS COMENTARIOS", font=f_q2, fill=c_ac_d)
+    draw.text((_centrar_x_pro(draw, "SÍGUENOS PARA MÁS ANÁLISIS DE FÚTBOL CON DATOS", f_q3), y_cta + 206), "SÍGUENOS PARA MÁS ANÁLISIS DE FÚTBOL CON DATOS", font=f_q3, fill=_C_GRIS_PRO)
 
     lienzo.convert("RGB").save(ruta_out, quality=96)
     return ruta_out
@@ -2981,28 +3209,31 @@ def _estampar_subtitulo_pro(ruta_slide, texto_frase, ruta_out, progreso=1.0):
     return ruta_out
 
 
-def _generar_beat_studio_pro(ruta_wav, duracion_seg=32.0, sr=44100):
+def _generar_beat_studio_pro(ruta_wav, duracion_seg=32.0, sr=44100, semilla_audio=0):
     import math as _mb
     import struct as _sb
+    # Variar ligeramente tonalidad y BPM por partido para evitar huella de audio repetitiva
+    tonos_base = [(65.41, 98.00, 155.56, 311.13), (73.42, 110.00, 174.61, 349.23), (82.41, 123.47, 196.00, 392.00), (61.74, 92.50, 146.83, 293.66)]
+    f1, f2, f3, fp = tonos_base[int(semilla_audio) % len(tonos_base)]
+    bpm = 110.0 + (int(semilla_audio) % 9)
     n_samples = int(sr * duracion_seg)
-    bpm = 115.0
     beat_sec = 60.0 / bpm
     buf = bytearray()
     for i in range(n_samples):
         t = i / sr
         pos_beat = t % beat_sec
         bar_pos = (t / beat_sec) % 4.0
-        pad = 0.22 * _mb.sin(2 * _mb.pi * 65.41 * t) + 0.14 * _mb.sin(2 * _mb.pi * 98.0 * t) + 0.08 * _mb.sin(2 * _mb.pi * 155.56 * t)
+        pad = 0.22 * _mb.sin(2 * _mb.pi * f1 * t) + 0.14 * _mb.sin(2 * _mb.pi * f2 * t) + 0.08 * _mb.sin(2 * _mb.pi * f3 * t)
         pad *= (0.75 + 0.25 * _mb.sin(2 * _mb.pi * 0.25 * t))
         kick = 0.0
         if bar_pos < 0.25 or (2.0 <= bar_pos < 2.25):
             tau = pos_beat
             if tau < 0.14:
                 freq_k = 110.0 * _mb.exp(-tau * 22.0) + 42.0
-                kick = 0.55 * _mb.exp(-tau * 18.0) * _mb.sin(2 * _mb.pi * freq_k * tau)
+                kick = 0.50 * _mb.exp(-tau * 18.0) * _mb.sin(2 * _mb.pi * freq_k * tau)
         sub_b = t % (beat_sec / 2.0)
-        pulse = 0.10 * _mb.exp(-sub_b * 28.0) * _mb.sin(2 * _mb.pi * 311.13 * t)
-        muestra = max(-0.95, min(0.95, (pad + kick + pulse) * 0.28))
+        pulse = 0.09 * _mb.exp(-sub_b * 28.0) * _mb.sin(2 * _mb.pi * fp * t)
+        muestra = max(-0.95, min(0.95, (pad + kick + pulse) * 0.26))
         val = int(muestra * 32767)
         buf.extend(_sb.pack("<hh", val, val))
     with wave.open(ruta_wav, "wb") as wf:
@@ -3013,7 +3244,7 @@ def _generar_beat_studio_pro(ruta_wav, duracion_seg=32.0, sr=44100):
     return ruta_wav
 
 
-def renderizar_video_broadcast_4_escenas(slides_4, segmentos_4, ruta_mp4_salida, carpeta_tmp):
+def renderizar_video_broadcast_4_escenas(slides_4, segmentos_4, ruta_mp4_salida, carpeta_tmp, ruta_miniatura=None):
     """Renderiza MP4 100% compatible con Reproductor de Windows (sin 0x80004005), iPhone, Android,
     TikTok, Instagram, Facebook y YouTube:
     - H.264 High@4.0, yuv420p explícito, 30 fps CFR, timebase estándar 1/15360, AAC-LC 44.1kHz stereo, +faststart."""
@@ -3026,11 +3257,13 @@ def renderizar_video_broadcast_4_escenas(slides_4, segmentos_4, ruta_mp4_salida,
     wav_port = os.path.join(carpeta_tmp, f"_{pref}_sil0.wav")
     mp4_port = os.path.join(carpeta_tmp, f"_{pref}_port0.mp4")
     temporales.extend([wav_port, mp4_port])
-    # Portada limpia inicial de 0.55s (16 frames sin subtítulos) -> garantiza miniatura perfecta en Frame 0 y t=0.5s en TikTok, IG, FB y YT Shorts
-    dur_portada_cover = 0.55
+    # Portada limpia inicial de 0.85s usando la MINIATURA DEDICADA con escudos grandes centrados (sin subtítulos)
+    # -> Garantiza miniatura 10/10 en Frame 0 y t=0.5s en YouTube Shorts, TikTok, Instagram Reels y Facebook Reels
+    img_portada_cover = ruta_miniatura if (ruta_miniatura and os.path.exists(str(ruta_miniatura))) else slides_4[0]
+    dur_portada_cover = 0.85
     subprocess.run([ffmpeg_exe, "-y", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-t", f"{dur_portada_cover:.2f}", "-acodec", "pcm_s16le", wav_port], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     subprocess.run([
-        ffmpeg_exe, "-y", "-loop", "1", "-t", f"{dur_portada_cover:.2f}", "-i", os.path.abspath(slides_4[0]),
+        ffmpeg_exe, "-y", "-loop", "1", "-t", f"{dur_portada_cover:.2f}", "-i", os.path.abspath(img_portada_cover),
         "-vf", "fps=30,scale=1080:1920,format=yuv420p", "-pix_fmt", "yuv420p",
         "-c:v", "libx264", "-profile:v", "high", "-level", "4.0", "-preset", "fast", "-crf", "19", "-an",
         os.path.abspath(mp4_port)
@@ -3074,10 +3307,18 @@ def renderizar_video_broadcast_4_escenas(slides_4, segmentos_4, ruta_mp4_salida,
         dur_clip = dur + (0.25 if idx < total_segs - 1 else 0.35)
         r_clip = os.path.join(carpeta_tmp, f"_{pref}_cl{idx}.mp4")
         temporales.append(r_clip)
+        # Movimiento suave continuo distinto en cada escena (anti-filtro de vídeo estático en TikTok/Reels)
+        movimientos_escena = [
+            "fps=30,scale=1134:2016,crop=1080:1920:27+18*sin(2*PI*t/6.0):48+24*cos(2*PI*t/6.0),format=yuv420p",
+            "fps=30,scale=1134:2016,crop=1080:1920:27-18*sin(2*PI*t/5.5):48+20*sin(2*PI*t/5.5),format=yuv420p",
+            "fps=30,scale=1134:2016,crop=1080:1920:27+16*cos(2*PI*t/5.8):48-22*sin(2*PI*t/5.8),format=yuv420p",
+            "fps=30,scale=1134:2016,crop=1080:1920:27-16*cos(2*PI*t/5.2):48+22*cos(2*PI*t/5.2),format=yuv420p",
+        ]
+        vf_mov = movimientos_escena[idx % len(movimientos_escena)]
         subprocess.run([
             ffmpeg_exe, "-y", "-f", "concat", "-safe", "0", "-i", os.path.abspath(lista_sc),
             "-t", f"{dur_clip:.3f}",
-            "-vf", "fps=30,scale=1080:1920,format=yuv420p", "-pix_fmt", "yuv420p",
+            "-vf", vf_mov, "-pix_fmt", "yuv420p",
             "-c:v", "libx264", "-profile:v", "high", "-level", "4.0", "-preset", "fast", "-crf", "19", "-an",
             os.path.abspath(r_clip)
         ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -3092,9 +3333,14 @@ def renderizar_video_broadcast_4_escenas(slides_4, segmentos_4, ruta_mp4_salida,
     subprocess.run([ffmpeg_exe, "-y", "-f", "concat", "-safe", "0", "-i", os.path.abspath(lista_aud), "-c", "copy", os.path.abspath(voz_full)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     dur_total = sum(d for _, d in clips_escena)
-    ruta_musica = "musica_fondo.mp3" if os.path.exists("musica_fondo.mp3") else os.path.join(CARPETA_ESCUDOS_PRO, "beat_studio_pro.wav")
-    if not os.path.exists(ruta_musica):
-        _generar_beat_studio_pro(ruta_musica, duracion_seg=max(34.0, dur_total + 4.0))
+    if os.path.exists("musica_fondo.mp3"):
+        ruta_musica = "musica_fondo.mp3"
+    else:
+        import hashlib as _hl_bt
+        sem_bt = int(_hl_bt.md5(os.path.basename(ruta_mp4_salida).encode("utf-8")).hexdigest()[:6], 16)
+        ruta_musica = os.path.join(carpeta_tmp, f"_{pref}_beat.wav")
+        temporales.append(ruta_musica)
+        _generar_beat_studio_pro(ruta_musica, duracion_seg=max(34.0, dur_total + 4.0), semilla_audio=sem_bt)
 
     inputs_cmd = [ffmpeg_exe, "-y"]
     for r_c, _ in clips_escena:
@@ -3156,7 +3402,7 @@ def renderizar_video_broadcast_4_escenas(slides_4, segmentos_4, ruta_mp4_salida,
                 pass
 
 
-def generar_paquete_redes_sociales(fecha_jornada, partidos_vip, partidos_descartes, ruta_img_doble, token_privado=None, chat_id_privado=None):
+def generar_paquete_redes_sociales(fecha_jornada, partidos_vip, partidos_descartes, ruta_img_doble, token_privado=None, chat_id_privado=None, top_3_free_prioritarios=None):
     import random as _rnd_v
 
     directorio_dia = f"Alertas_Quant_{fecha_jornada}"
@@ -3200,10 +3446,20 @@ def generar_paquete_redes_sociales(fecha_jornada, partidos_vip, partidos_descart
     for idx_r, p_r in enumerate(todos_ordenados[:6], start=1):
         print(f"       #{idx_r} ({puntaje_cartelera_video(p_r):7.1f} pts) | {p_r.get('hora', '')}h | {p_r.get('local')} vs {p_r.get('visitante')} ({p_r.get('liga_visual')})")
 
-    # SIEMPRE los 2 mejores partidos globales de la cartelera, ordenados por hora REAL de inicio:
-    # el que juega primero va al Slot #1 (publicación más temprana), el que juega más tarde va al Slot #2
-    partido_1 = todos_ordenados[0]
-    partido_2 = todos_ordenados[1] if len(todos_ordenados) > 1 else partido_1
+    # Prioridad Élite v26.11: los 2 vídeos salen de los 2 mejores partidos dentro del Top 3 FREE oficial
+    # (así quien llega de TikTok/Reels/Shorts encuentra exactamente esos partidos en la Web y Canal FREE).
+    elegibles_top3 = [
+        p for p in (top_3_free_prioritarios or [])
+        if not p.get("ya_empezo")
+    ]
+    if len(elegibles_top3) >= 2:
+        ord_top3 = seleccionar_top2_videos_cartelera(elegibles_top3)
+        partido_1 = ord_top3[0]
+        partido_2 = ord_top3[1]
+        print(f"    🎯 [SINCRONÍA TOP 3 FREE -> 2 VÍDEOS] Elegidos desde los 3 partidos FREE oficiales.")
+    else:
+        partido_1 = todos_ordenados[0]
+        partido_2 = todos_ordenados[1] if len(todos_ordenados) > 1 else partido_1
 
     par_cronologico = sorted(
         [partido_1, partido_2],
@@ -3280,8 +3536,8 @@ def generar_paquete_redes_sociales(fecha_jornada, partidos_vip, partidos_descart
             pick_voz = _limpiar_pick_voz_pro(datos_v["pick_abierto"], loc_v, vis_v)
 
             # Descarga verificada por NOMBRE (cero cruce de IDs entre ESPN y API-Sports)
-            esc_l = obtener_escudo_real_equipo(loc_v, logo_url=p_vid.get("logo_local"), tam=230)
-            esc_v = obtener_escudo_real_equipo(vis_v, logo_url=p_vid.get("logo_vis"), tam=230)
+            esc_l = obtener_escudo_real_equipo(loc_v, logo_url=p_vid.get("logo_local"), tam=380)
+            esc_v = obtener_escudo_real_equipo(vis_v, logo_url=p_vid.get("logo_vis"), tam=380)
 
             tit_v = titulares_baraja[(num_v - 1) % len(titulares_baraja)]
             s1 = _crear_escena_1_portada_pro(datos_v, esc_l, esc_v, tit_v, os.path.join(carpeta_videos, f"_v{num_v}_01_portada.jpg"))
@@ -3304,37 +3560,43 @@ def generar_paquete_redes_sociales(fecha_jornada, partidos_vip, partidos_descart
                 ruta_historia_hoy = os.path.join(carpeta_videos, f"00_HISTORIA_DIARIA_WEB_{fecha_jornada}.jpg")
                 _crear_historia_diaria_pro(datos_v, esc_l, esc_v, tit_v, ruta_historia_hoy)
 
+            tit_ed_v, sub_ed_v, voz_ed_v = _traducir_lectura_editorial_segura(datos_v)
+            r_hab = formatear_numero_hablado(round(datos_v["tot_tiros"], 1))
+            f_hab = f"{datos_v['tot_faltas']:.0f}"
+            p_h_v = round(float(datos_v.get("p_h") or 42.0))
+            p_a_v = round(float(datos_v.get("p_a") or 30.0))
+            fav_voz = loc_v if p_h_v >= p_a_v else vis_v
+
             if num_v == 1:
-                intro_voz = f"Ojo con el dato que sacó nuestro modelo en Páiton para este {loc_v} contra {vis_v} por {liga_hab}. Quédate hasta el final porque analizamos {n_total_panel} partidos de esta jornada."
+                intro_voz = f"Así llega el duelo entre {loc_v} y {vis_v} por {liga_hab}. Repasamos las cifras clave que proyecta nuestro análisis de datos antes del partido."
             else:
-                intro_voz = f"Mira este detalle estadístico previo al {loc_v} frente a {vis_v} por {liga_hab}. Así proyecta el modelo matemático el ritmo del partido."
+                intro_voz = f"Previa estadística del cruce entre {loc_v} y {vis_v} por {liga_hab}. Esto es lo que marcan los números antes del pitazo inicial."
 
             segmentos_4 = [
                 (
-                    f"Estudio en Python: {loc_v} vs {vis_v}|Radiografía previa de esta jornada",
+                    f"Previa táctica: {loc_v} vs {vis_v}|Claves estadísticas de la jornada",
                     intro_voz,
                 ),
                 (
-                    f"Proyección Poisson: {datos_v['tot_goles']:.2f} goles esperados|Córners, remates y faltas en el panel",
-                    f"En la simulación inicial, el modelo estima {g_hab} goles esperados. Las métricas completas de córners, remates a puerta y disciplina quedan disponibles en nuestro panel diario.",
+                    f"Ritmo proyectado: {datos_v['tot_goles']:.2f} goles y {datos_v['tot_corn']:.1f} córners|Cerca de {datos_v['tot_tiros']:.1f} remates a puerta",
+                    f"El estudio proyecta {g_hab} goles esperados, alrededor de {c_hab} saques de esquina, {r_hab} remates a puerta y cerca de {f_hab} faltas en un duelo muy intenso.",
                 ),
                 (
-                    f"Lectura 1: {pick_vis}|Lectura 2 y modelo 1X2 en el panel diario",
-                    f"La primera tendencia estadística apunta a {pick_voz}. La segunda lectura clave y las probabilidades exactas de resultado están publicadas en nuestra comunidad.",
+                    f"{tit_ed_v}|Balance táctico favorable a {fav_voz}",
+                    f"En el plano táctico destaca {voz_ed_v}. En el equilibrio de fuerzas, los números dan una ligera ventaja a {fav_voz}.",
                 ),
                 (
-                    f"Panel completo disponible en el perfil|¿Cuál es tu marcador? Déjalo en comentarios",
-                    f"Además de este duelo, ya tienes listos otros {len(otros_cartelera_v) or 4} partidos de esta jornada con su matriz completa. Cuéntame en los comentarios cuál es tu marcador exacto.",
+                    f"¿Quién gana: {loc_v} o {vis_v}?|Deja tu marcador en los comentarios",
+                    f"También tenemos analizados otros {len(otros_cartelera_v) or 4} partidos destacados de esta jornada. Cuéntame en los comentarios cuál es tu marcador para este duelo.",
                 ),
             ]
 
             slug_par = f"{limpiar_hashtag(loc_v)[1:]}_{limpiar_hashtag(vis_v)[1:]}"
             ruta_mini_out = os.path.join(carpeta_videos, f"0{num_v}_MINIATURA_{slug_par}.jpg")
-            import shutil as _sh_min
-            _sh_min.copy2(s1, ruta_mini_out)
+            _crear_miniatura_pro(datos_v, esc_l, esc_v, tit_v, ruta_mini_out)
 
             mp4_out = os.path.join(carpeta_videos, f"{pref_arch}_{slug_par}.mp4")
-            renderizar_video_broadcast_4_escenas([s1, s2, s3, s4], segmentos_4, mp4_out, carpeta_videos)
+            renderizar_video_broadcast_4_escenas([s1, s2, s3, s4], segmentos_4, mp4_out, carpeta_videos, ruta_miniatura=ruta_mini_out)
 
             dict_v = generar_diccionario_copys_por_red(tipo_copy, p_vid, tasa_real)
             dict_v["horario"] = etiqueta_hor
