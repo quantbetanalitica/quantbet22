@@ -293,6 +293,13 @@ def es_visitante_protegido(nombre_visitante):
     return False
 
 
+def _es_pick_under_global(nom_p):
+    nl = str(nom_p or "").lower()
+    if any(k in nl for k in ("córner", "corner", "tarjeta", "falta", "remate")):
+        return False
+    return ("menos de" in nl) or ("under" in nl) or ("+ u" in nl)
+
+
 def _es_pick_dependiente_gol_global(nom_p):
     fm = obtener_familia(nom_p)
     if fm in {"goles", "tiempos", "btts", "goles_equipo"}:
@@ -372,11 +379,23 @@ def seleccionar_par_distinto_familia(lista_candidatos, excluidos=None, familias_
     seleccion = []
     familias_usadas = set(familias_excluidas)
 
+    def _contradice_guion_tarjeta(nom_cand, lista_ya):
+        # Prohibido mezclar Under (Menos de 2.5/3.5) con cualquier mercado que exija goles en la misma tarjeta
+        es_u_c = _es_pick_under_global(nom_cand)
+        es_g_c = _es_pick_dependiente_gol_global(nom_cand)
+        if es_u_c and any(_es_pick_dependiente_gol_global(x[0]) for x in lista_ya):
+            return True
+        if es_g_c and any(_es_pick_under_global(x[0]) for x in lista_ya):
+            return True
+        return False
+
     # Primer pase ESTRICTO:
     #  - Respeta exclusión de mercados y familias de la otra tarjeta (FREE/VIP)
     #  - PROHÍBE 2 mercados secundarios (Córners/Faltas/Tarjetas/Remates) en la misma tarjeta
     for m in candidatos_rotados:
         if m[0] in excluidos:
+            continue
+        if _contradice_guion_tarjeta(m[0], seleccion):
             continue
         fam = obtener_familia(m[0])
         if fam in familias_usadas:
@@ -404,6 +423,8 @@ def seleccionar_par_distinto_familia(lista_candidatos, excluidos=None, familias_
         for m in candidatos_rotados:
             if m[0] in excluidos or m in seleccion:
                 continue
+            if _contradice_guion_tarjeta(m[0], seleccion):
+                continue
             fam = obtener_familia(m[0])
             if fam in fams_internas or fam in familias_excluidas:
                 continue
@@ -424,6 +445,8 @@ def seleccionar_par_distinto_familia(lista_candidatos, excluidos=None, familias_
         fams_internas = {obtener_familia(x[0]) for x in seleccion}
         for m in candidatos_rotados:
             if m in seleccion or m[0] in excluidos:
+                continue
+            if _contradice_guion_tarjeta(m[0], seleccion):
                 continue
             fam = obtener_familia(m[0])
             if fam in fams_internas:
@@ -680,9 +703,13 @@ def generar_captura_automatica(res_m, tipo_filtro="DESCARTES", guardar_imagen=Tr
     es_colombia_o_argentina = is_america and ("COLOMBIA" in liga_vis or "ARGENTINA" in liga_vis)
     es_cerrojo_estricto_latam = es_colombia_o_argentina and tot_goles <= 1.88
 
-    # Solo ofrecer Córners > 9.5 si el partido proyecta >= 11.4 córners (colchón real, evita el fallo de Troyes 3-1)
+    # Bloque 2 (v26.15): Usar la sobredispersión real calibrada por liga en Córners y Tarjetas
+    phi_cor_gi = float(res_m.get("phi_cor_efectivo") or 1.92)
+    phi_tar_gi = float(res_m.get("phi_tar_efectivo") or 1.85)
+
+    # Solo ofrecer Córners > 9.5 si el partido proyecta >= 11.4 córners (Binomial Negativa real, nunca Poisson puro)
     if tot_corn >= 11.4:
-        p_c95, c_c95 = _prob_poisson_over(tot_corn * 0.96, 9.5)
+        p_c95, c_c95 = _prob_negbin_over(tot_corn * 0.96, 9.5, phi=phi_cor_gi)
         lineas_corners_dinamicas = [
             ("Córners > 8.5", res_m.get('p_c85'), res_m.get('c_min_c85')),
             ("Córners > 9.5", p_c95, c_c95),
@@ -776,7 +803,7 @@ def generar_captura_automatica(res_m, tipo_filtro="DESCARTES", guardar_imagen=Tr
         *lineas_tiros_dinamicas,
         *lineas_corners_dinamicas,
         (f"Tarjetas > {res_m.get('linea_tarj', 3.5)}", res_m.get('p_t35'), res_m.get('c_min_t35')),
-        *( [("Tarjetas > 3.5", *_prob_negbin_over(float(res_m.get('tot_tarj') or 4.5) * 0.92, 3.5, phi=1.35))] if float(res_m.get('linea_tarj', 3.5)) >= 4.5 else [] ),
+        *( [("Tarjetas > 3.5", *_prob_negbin_over(float(res_m.get('tot_tarj') or 4.5) * 0.92, 3.5, phi=phi_tar_gi))] if float(res_m.get('linea_tarj', 3.5)) >= 4.5 else [] ),
     ]
 
     if (res_m.get("p_h") or 0) >= 54.0:
@@ -802,14 +829,14 @@ def generar_captura_automatica(res_m, tipo_filtro="DESCARTES", guardar_imagen=Tr
                 continue
             if nom_k.startswith("Córners > "):
                 lin_k = float(nom_k.split(">")[1].strip())
-                pk, _ = _prob_negbin_over(tot_corn, lin_k, phi=1.52)
+                pk, _ = _prob_negbin_over(tot_corn, lin_k, phi=phi_cor_gi)
                 if pk:
                     mercados_brutos.append((nom_k, pk, odd_kf))
                     nombres_ya_mb.add(nom_k)
             elif nom_k.startswith("Córners ") and " > " in nom_k:
                 lin_k = float(nom_k.split(">")[1].strip())
                 es_loc_ck = res_m["local"][:8].lower() in nom_k.lower()
-                pk, _ = _prob_negbin_over(base_c_l_gi if es_loc_ck else base_c_v_gi, lin_k, phi=1.42)
+                pk, _ = _prob_negbin_over(base_c_l_gi if es_loc_ck else base_c_v_gi, lin_k, phi=max(1.68, phi_cor_gi - 0.12))
                 if pk:
                     mercados_brutos.append((nom_k, pk, odd_kf))
                     nombres_ya_mb.add(nom_k)
@@ -827,7 +854,7 @@ def generar_captura_automatica(res_m, tipo_filtro="DESCARTES", guardar_imagen=Tr
                     nombres_ya_mb.add(nom_k)
             elif nom_k.startswith("Tarjetas > "):
                 lin_k = float(nom_k.split(">")[1].strip())
-                pk, _ = _prob_negbin_over(tot_tarj_gi, lin_k, phi=1.35)
+                pk, _ = _prob_negbin_over(tot_tarj_gi, lin_k, phi=phi_tar_gi)
                 if pk:
                     mercados_brutos.append((nom_k, pk, odd_kf))
                     nombres_ya_mb.add(nom_k)
@@ -887,6 +914,8 @@ def generar_captura_automatica(res_m, tipo_filtro="DESCARTES", guardar_imagen=Tr
                 elif "> 7.5" in nombre and tot_corn < 7.8:
                     continue
 
+        if tot_goles <= 2.35 and _es_pick_dependiente_gol_global(nombre):
+            continue
         if es_cerrojo_estricto_latam:
             if nombre in ["Total Asiático > 2.25", "Total Asiático > 2.75", "Ambos Marcan (BTTS)", "Gol en 1T"]:
                 continue
@@ -1079,7 +1108,10 @@ def generar_captura_automatica(res_m, tipo_filtro="DESCARTES", guardar_imagen=Tr
                 if tipo_filtro == "FREE" and (cuota_orig < 1.16 or cuota_orig > 1.42):
                     continue
             elif "> 1.5" in nombre:
-                if lam_ge < 1.65 or prob < 56.0:
+                # Visitante > 1.5 exige >= 1.90 goles esperados y >= 62% (evita 0-1 como Vancouver)
+                min_lam_15 = 1.65 if es_ge_loc else 1.90
+                min_prob_15 = 58.0 if es_ge_loc else 62.0
+                if lam_ge < min_lam_15 or prob < min_prob_15:
                     continue
                 if tipo_filtro == "VIP" and (cuota_orig < 1.35 or cuota_orig > 2.05):
                     continue
@@ -1252,9 +1284,17 @@ def generar_captura_automatica(res_m, tipo_filtro="DESCARTES", guardar_imagen=Tr
     if tot_corn >= 9.6:
         lineas_bajas_irreales.add("Córners > 7.5")
 
+    riesgo_corto_free = float(res_m.get("prob_marcador_corto") or 0.0)
+    def _es_gol_fragil_free(nom_f):
+        if riesgo_corto_free < 26.0:
+            return False
+        return _es_pick_dependiente_gol_global(nom_f)
+
     candidatos_free = []
     for m in todos_ordenados:
         if m[0] in exclusivos_vip_extremos or m[0] in lineas_bajas_irreales or m[1] < 66.0:
+            continue
+        if _es_gol_fragil_free(m[0]):
             continue
         cuo_f = calcular_cuota_real_casa(m[1], m[2], "FREE", m[0], cuotas_reales_casa)
         if cuo_f > 1.42:
@@ -1266,9 +1306,9 @@ def generar_captura_automatica(res_m, tipo_filtro="DESCARTES", guardar_imagen=Tr
             for m in todos_ordenados
             if m[0] not in exclusivos_vip_extremos and m[1] >= 60.0
         ]
-    # Fase 1 (Máxima Efectividad): priorizar en FREE los mercados con mayor probabilidad real en zona dulce 1.28-1.38
+    # Fase 1 (Máxima Efectividad): en partidos con riesgo de 0-0/1-0 >= 26%, priorizar defensivos/estadísticos en FREE
     candidatos_free.sort(
-        key=lambda x: (x[1] >= 74.0, 1.28 <= x[2] <= 1.38, x[1]),
+        key=lambda x: (not _es_gol_fragil_free(x[0]), x[1] >= 74.0, 1.28 <= x[2] <= 1.38, x[1]),
         reverse=True
     )
 
@@ -1296,8 +1336,16 @@ def generar_captura_automatica(res_m, tipo_filtro="DESCARTES", guardar_imagen=Tr
         for cand_f in candidatos_free:
             if _lado_direccional_pick(cand_f[0]) in lados_dir_vip:
                 nombres_usados_vip.add(cand_f[0])
+    hay_under_en_vip = any(_es_pick_under_global(m[0]) for m in sel_vip_prev)
+    if tipo_filtro == "FREE" and (hay_under_en_vip or tot_goles <= 2.35):
+        for cand_f in candidatos_free:
+            if _es_pick_dependiente_gol_global(cand_f[0]):
+                nombres_usados_vip.add(cand_f[0])
     n_gol_en_vip = sum(1 for m in sel_vip_prev if _es_pick_dependiente_gol_global(m[0]))
-    max_gol_free_cruzado = max(0, 2 - n_gol_en_vip) if (tipo_filtro == "FREE" and sel_vip_prev and tot_goles < 3.30) else None
+    max_gol_free_cruzado = (
+        0 if (tipo_filtro == "FREE" and (hay_under_en_vip or tot_goles <= 2.35))
+        else (max(0, 2 - n_gol_en_vip) if (tipo_filtro == "FREE" and sel_vip_prev and tot_goles < 3.30) else None)
+    )
 
     top_2_free_base = seleccionar_par_distinto_familia(
         candidatos_free,
@@ -1424,11 +1472,11 @@ def generar_captura_automatica(res_m, tipo_filtro="DESCARTES", guardar_imagen=Tr
             respaldo_free.append((f"Remates Puerta > {linea_t_free:.1f}", round(float(p_tf_m), 1), calcular_cuota_real_casa(float(p_tf_m), c_tf_m, "FREE", f"Remates Puerta > {linea_t_free:.1f}", cuotas_reales_casa)))
         if p_tv_m and float(p_tv_m) >= 57.0:
             respaldo_vip.append((f"Remates Puerta > {linea_t_vip:.1f}", round(float(p_tv_m), 1), calcular_cuota_real_casa(float(p_tv_m), c_tv_m, "VIP", f"Remates Puerta > {linea_t_vip:.1f}", cuotas_reales_casa)))
-        if p_t35_real >= 58.0:
+        if p_t35_real >= 63.0:
             respaldo_vip.append((f"Tarjetas > {res_m.get('linea_tarj', 3.5)}", p_t35_real, calcular_cuota_real_casa(p_t35_real, res_m.get("c_min_t35"), "VIP", f"Tarjetas > {res_m.get('linea_tarj', 3.5)}", cuotas_reales_casa)))
         if p_c75_real >= 66.0 and (tot_corn >= 8.75 or "Córners > 7.5" in cuotas_reales_casa):
             respaldo_free.append(("Córners > 7.5", p_c75_real, calcular_cuota_real_casa(p_c75_real, res_m.get("c_min_c75"), "FREE", "Córners > 7.5", cuotas_reales_casa)))
-        if p_c85_real >= 62.0 and (tot_corn >= 9.85 or "Córners > 8.5" in cuotas_reales_casa):
+        if p_c85_real >= 64.0 and (tot_corn >= 10.10 or "Córners > 8.5" in cuotas_reales_casa):
             respaldo_vip.append(("Córners > 8.5", p_c85_real, calcular_cuota_real_casa(p_c85_real, res_m.get("c_min_c85"), "VIP", "Córners > 8.5", cuotas_reales_casa)))
 
         respaldo_fams = respaldo_vip if tipo_filtro == "VIP" else respaldo_free
@@ -1482,10 +1530,10 @@ def generar_captura_automatica(res_m, tipo_filtro="DESCARTES", guardar_imagen=Tr
                 lin_r_em = linea_t_free if tot_tiros >= 7.8 else (5.5 if tot_tiros >= 6.4 else 4.5)
                 p_r_em_v, c_r_em_v = (p_tf_m, c_tf_m) if abs(lin_r_em - linea_t_free) < 0.1 else _prob_negbin_over(tot_tiros, lin_r_em, phi=1.40)
                 lin_c_em = 7.5 if tot_corn >= 8.2 else (6.5 if tot_corn >= 7.2 else 5.5)
-                p_c_em_v, c_c_em_v = (res_m.get("p_c75"), res_m.get("c_min_c75")) if lin_c_em == 7.5 else _prob_negbin_over(tot_corn, lin_c_em, phi=1.50)
+                p_c_em_v, c_c_em_v = (res_m.get("p_c75"), res_m.get("c_min_c75")) if lin_c_em == 7.5 else _prob_negbin_over(tot_corn, lin_c_em, phi=phi_cor_gi)
                 tot_t_em = float(res_m.get("tot_tarj") or 4.0)
-                lin_t_em = 3.5 if float(res_m.get("p_t35") or 0.0) >= 56.0 else 2.5
-                p_t_em_v, c_t_em_v = (res_m.get("p_t35"), res_m.get("c_min_t35")) if lin_t_em == 3.5 else _prob_negbin_over(tot_t_em, 2.5, phi=1.35)
+                lin_t_em = 3.5 if float(res_m.get("p_t35") or 0.0) >= 58.0 else 2.5
+                p_t_em_v, c_t_em_v = (res_m.get("p_t35"), res_m.get("c_min_t35")) if lin_t_em == 3.5 else _prob_negbin_over(tot_t_em, 2.5, phi=phi_tar_gi)
                 lin_f_em = linea_f_free
                 p_f_em_v, c_f_em_v = p_f_free, c_f_free
             else:
@@ -1560,6 +1608,12 @@ def generar_captura_automatica(res_m, tipo_filtro="DESCARTES", guardar_imagen=Tr
                     continue
                 nm_g, pr_g, cu_g = m_b[0], round(float(m_b[1]), 1), float(m_b[2])
                 if (not permite_under_fb) and ("Menos de" in nm_g or "Under" in nm_g):
+                    continue
+                hay_u_gar = any(_es_pick_under_global(x[0]) for x in (list(top_2) + list(otra_sel))) or (tot_goles <= 2.35)
+                hay_g_gar = any(_es_pick_dependiente_gol_global(x[0]) for x in (list(top_2) + list(otra_sel)))
+                if hay_u_gar and _es_pick_dependiente_gol_global(nm_g):
+                    continue
+                if hay_g_gar and _es_pick_under_global(nm_g):
                     continue
                 if pr_g < 50.0 or nm_g in usados_g:
                     continue
