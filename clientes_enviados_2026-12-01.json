@@ -1,0 +1,313 @@
+{
+  "fecha": "2026-12-01",
+  "tarjetas_clientes": [
+    {
+      "tipo_tarjeta": "VIP",
+      "id_partido": "401936400",
+      "hora": "21:00",
+      "partido": "CE Europa vs Rayo Vallecano (España (Copa Del Rey))",
+      "selecciones": [
+        {
+          "mercado": "Gol en 1T",
+          "prob": 69.7,
+          "cuota": 1.45
+        },
+        {
+          "mercado": "Goles Rayo Valleca > 0.5",
+          "prob": 80.6,
+          "cuota": 1.24
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "VIP",
+      "id_partido": "401936397",
+      "hora": "21:00",
+      "partido": "Gimnástica Torrelavega vs Alavés (España (Copa Del Rey))",
+      "selecciones": [
+        {
+          "mercado": "Tarjetas > 5.5",
+          "prob": 72.7,
+          "cuota": 1.39
+        },
+        {
+          "mercado": "Gol en 2do Tiempo",
+          "prob": 69.7,
+          "cuota": 1.45
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "VIP",
+      "id_partido": "401879221",
+      "hora": "21:00",
+      "partido": "Coventry City vs Ipswich Town (Inglaterra (Premier))",
+      "selecciones": [
+        {
+          "mercado": "Ambos Marcan (BTTS)",
+          "prob": 65.2,
+          "cuota": 1.57
+        },
+        {
+          "mercado": "Gol en 1T",
+          "prob": 74.5,
+          "cuota": 1.38
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "VIP",
+      "id_partido": "401936406",
+      "hora": "21:00",
+      "partido": "CD Extremadura vs Real Betis (España (Copa Del Rey))",
+      "selecciones": [
+        {
+          "mercado": "Goles Real Betis > 1.5",
+          "prob": 62.6,
+          "cuota": 1.62
+        },
+        {
+          "mercado": "Gol en 1T",
+          "prob": 74.4,
+          "cuota": 1.38
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "FREE",
+      "id_partido": "401936046",
+      "hora": "02:30",
+      "partido": "América de Cali vs Millonarios (Colombia (Primera A))",
+      "selecciones": [
+        {
+          "mercado": "Total Menos de 3.5 (Under)",
+          "prob": 72.1,
+          "cuota": 1.37
+        },
+        {
+          "mercado": "Remates Puerta > 4.5",
+          "prob": 56.8,
+          "cuota": 1.38
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "FREE",
+      "id_partido": "401912257",
+      "hora": "21:00",
+      "partido": "Internazionale vs Genoa (Italia (Coppa Italia))",
+      "selecciones": [
+        {
+          "mercado": "Gol en 1T",
+          "prob": 78.6,
+          "cuota": 1.28
+        },
+        {
+          "mercado": "Remates Puerta > 6.5",
+          "prob": 61.0,
+          "cuota": 1.38
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "FREE",
+      "id_partido": "401932935",
+      "hora": "20:45",
+      "partido": "Bayern Munich vs Hertha Berlin (Alemania (Dfb Pokal))",
+      "selecciones": [
+        {
+          "mercado": "Remates Puerta > 6.5",
+          "prob": 67.0,
+          "cuota": 1.38
+        },
+        {
+          "mercado": "Doble Oport. 1X",
+          "prob": 85.0,
+          "cuota": 1.28
+        }
+      ]
+    }
+  ],
+  "combinada_doble": {
+    "selecciones": [
+      {
+        "partido": "Bayern Munich vs Hertha Berlin",
+        "hora": "20:45",
+        "mercado": "Doble Oport. 1X",
+        "prob": 85.02364064566112,
+        "cuota": 1.36,
+        "score_elite": 35
+      },
+      {
+        "partido": "Internazionale vs Genoa",
+        "hora": "21:00",
+        "mercado": "Doble Oport. 1X",
+        "prob": 84.70588235294117,
+        "cuota": 1.36,
+        "score_elite": 35
+      }
+    ],
+    "cuota_total": 1.85,
+    "prob_directa": 72.0,
+    "prob_protegida": 86.5
+  },
+  "combinada_sniper": {
+    "selecciones": [
+      {
+        "partido": "CD Extremadura vs Real Betis",
+        "hora": "21:00",
+        "mercado": "Doble Oport. X2",
+        "prob": 80.24722348354324,
+        "cuota": 1.44,
+        "score_elite": 20
+      },
+      {
+        "partido": "Numancia vs Athletic Club",
+        "hora": "21:00",
+        "mercado": "Doble Oport. X2",
+        "prob": 80.12260971796198,
+        "cuota": 1.44,
+        "score_elite": 20
+      },
+      {
+        "partido": "Reus FC Reddis vs Racing Santander",
+        "hora": "19:00",
+        "mercado": "Doble Oport. X2",
+        "prob": 79.61541988767632,
+        "cuota": 1.44,
+        "score_elite": 20
+      }
+    ],
+    "cuota_total": 2.99,
+    "prob_directa": 51.2,
+    "prob_protegida": 75.2
+  },
+  "combinadas_exclusivas_pro": [
+    {
+      "clave": "cuadruple_elite_pro",
+      "titulo": "CUÁDRUPLE ÉLITE PRO",
+      "subtitulo": "EXCLUSIVO PRO: 4 PARTIDOS DE ALTA CONFLUENCIA",
+      "sufijo": "CUADRUPLE_ELITE_PRO",
+      "stake": "Invertir el 1% de tu capital (Alto Retorno)",
+      "selecciones": [
+        {
+          "partido": "Bayern Munich vs Hertha Berlin",
+          "hora": "20:45",
+          "mercado": "Córners Bayern Munich > 4.5",
+          "prob": 86.28,
+          "cuota": 1.38,
+          "score_elite": 35,
+          "nuevo": true
+        },
+        {
+          "partido": "Coventry City vs Ipswich Town",
+          "hora": "21:00",
+          "mercado": "Over 1.5 Goles",
+          "prob": 76.70113557326775,
+          "cuota": 1.47,
+          "score_elite": 18,
+          "nuevo": true
+        },
+        {
+          "partido": "Atlético Bucaramanga vs Deportivo Cali",
+          "hora": "00:20",
+          "mercado": "Faltas Totales > 23.5",
+          "prob": 67.8,
+          "cuota": 1.66,
+          "score_elite": 28,
+          "nuevo": true
+        },
+        {
+          "partido": "VfB Stuttgart vs Dynamo Dresden",
+          "hora": "18:00",
+          "mercado": "Doble Oport. 1X",
+          "prob": 85.28120284782385,
+          "cuota": 1.4,
+          "score_elite": 0,
+          "nuevo": true
+        }
+      ],
+      "cuota_total": 4.71,
+      "prob_directa": 38.3,
+      "prob_protegida": 64.3
+    },
+    {
+      "clave": "especial_ritmo_pro",
+      "titulo": "ESPECIAL RITMO PRO",
+      "subtitulo": "EXCLUSIVO PRO: CÓRNERS Y REMATES (3 PARTIDOS)",
+      "sufijo": "RITMO_CORNERS_PRO",
+      "stake": "Invertir del 1% al 2% de tu capital (Ritmo Puro)",
+      "selecciones": [
+        {
+          "partido": "Bayern Munich vs Hertha Berlin",
+          "hora": "20:45",
+          "mercado": "Córners Bayern Munich > 4.5",
+          "prob": 86.28,
+          "cuota": 1.38,
+          "score_elite": 35,
+          "nuevo": true
+        },
+        {
+          "partido": "Coventry City vs Ipswich Town",
+          "hora": "21:00",
+          "mercado": "Remates Puerta > 7.5",
+          "prob": 69.31,
+          "cuota": 1.6,
+          "score_elite": 18,
+          "nuevo": true
+        },
+        {
+          "partido": "VfB Stuttgart vs Dynamo Dresden",
+          "hora": "18:00",
+          "mercado": "Córners > 7.5",
+          "prob": 76.99,
+          "cuota": 1.44,
+          "score_elite": 0,
+          "nuevo": true
+        }
+      ],
+      "cuota_total": 3.18,
+      "prob_directa": 46.0,
+      "prob_protegida": 70.0
+    },
+    {
+      "clave": "especial_valor_pro",
+      "titulo": "ESPECIAL VALOR PRO",
+      "subtitulo": "EXCLUSIVO PRO: TÁCTICA, FRICCIÓN Y EV+ (3 PARTIDOS)",
+      "sufijo": "VALOR_TACTICO_PRO",
+      "stake": "Invertir del 1% al 2% de tu capital (Valor EV+)",
+      "selecciones": [
+        {
+          "partido": "Internazionale vs Genoa",
+          "hora": "21:00",
+          "mercado": "Over 1.5 Goles",
+          "prob": 77.15163724153864,
+          "cuota": 1.46,
+          "score_elite": 35,
+          "nuevo": true
+        },
+        {
+          "partido": "Coventry City vs Ipswich Town",
+          "hora": "21:00",
+          "mercado": "Over 1.5 Goles",
+          "prob": 76.70113557326775,
+          "cuota": 1.47,
+          "score_elite": 18,
+          "nuevo": true
+        },
+        {
+          "partido": "Atlético Bucaramanga vs Deportivo Cali",
+          "hora": "00:20",
+          "mercado": "Faltas Totales > 23.5",
+          "prob": 67.8,
+          "cuota": 1.66,
+          "score_elite": 28,
+          "nuevo": true
+        }
+      ],
+      "cuota_total": 3.56,
+      "prob_directa": 40.1,
+      "prob_protegida": 64.1
+    }
+  ]
+}
