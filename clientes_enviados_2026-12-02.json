@@ -1,0 +1,313 @@
+{
+  "fecha": "2026-12-02",
+  "tarjetas_clientes": [
+    {
+      "tipo_tarjeta": "VIP",
+      "id_partido": "401912495",
+      "hora": "21:00",
+      "partido": "Como vs Cremonese (Italia (Coppa Italia))",
+      "selecciones": [
+        {
+          "mercado": "Combo 1X + U3.5",
+          "prob": 71.7,
+          "cuota": 1.46
+        },
+        {
+          "mercado": "Doble Oport. 1X",
+          "prob": 85.0,
+          "cuota": 1.24
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "VIP",
+      "id_partido": "401841344",
+      "hora": "01:30",
+      "partido": "Red Bull Bragantino vs Fluminense (Brasil (Serie A))",
+      "selecciones": [
+        {
+          "mercado": "Doble Oport. 1X",
+          "prob": 78.2,
+          "cuota": 1.38
+        },
+        {
+          "mercado": "Over 1.5 Goles",
+          "prob": 73.5,
+          "cuota": 1.38
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "VIP",
+      "id_partido": "401879219",
+      "hora": "20:30",
+      "partido": "Liverpool vs Sunderland (Inglaterra (Premier))",
+      "selecciones": [
+        {
+          "mercado": "Gol en 1T",
+          "prob": 76.5,
+          "cuota": 1.38
+        },
+        {
+          "mercado": "Victoria Liverpool",
+          "prob": 70.1,
+          "cuota": 1.44
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "VIP",
+      "id_partido": "401933736",
+      "hora": "02:00",
+      "partido": "Nashville SC vs FC Cincinnati (Usa (Mls))",
+      "selecciones": [
+        {
+          "mercado": "Victoria Nashville SC",
+          "prob": 71.8,
+          "cuota": 1.41
+        },
+        {
+          "mercado": "Goles Nashville SC > 1.5",
+          "prob": 69.7,
+          "cuota": 1.45
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "FREE",
+      "id_partido": "401882698",
+      "hora": "19:00",
+      "partido": "Real Sociedad vs Real Madrid (España (Laliga))",
+      "selecciones": [
+        {
+          "mercado": "Over 1.5 Goles",
+          "prob": 76.7,
+          "cuota": 1.29
+        },
+        {
+          "mercado": "Remates Puerta > 6.5",
+          "prob": 68.4,
+          "cuota": 1.38
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "FREE",
+      "id_partido": "401882700",
+      "hora": "21:30",
+      "partido": "Barcelona vs Atlético Madrid (España (Laliga))",
+      "selecciones": [
+        {
+          "mercado": "Sin Empate Barcelona",
+          "prob": 81.6,
+          "cuota": 1.13
+        },
+        {
+          "mercado": "Córners Barcelona > 4.5",
+          "prob": 81.6,
+          "cuota": 1.28
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "FREE",
+      "id_partido": "401879217",
+      "hora": "21:15",
+      "partido": "Newcastle United vs Manchester United (Inglaterra (Premier))",
+      "selecciones": [
+        {
+          "mercado": "Gol en 2do Tiempo",
+          "prob": 79.1,
+          "cuota": 1.28
+        },
+        {
+          "mercado": "Remates Puerta > 6.5",
+          "prob": 62.9,
+          "cuota": 1.38
+        }
+      ]
+    }
+  ],
+  "combinada_doble": {
+    "selecciones": [
+      {
+        "partido": "Liverpool vs Sunderland",
+        "hora": "20:30",
+        "mercado": "Doble Oport. 1X",
+        "prob": 85.09076185065234,
+        "cuota": 1.36,
+        "score_elite": 53
+      },
+      {
+        "partido": "Chelsea vs Crystal Palace",
+        "hora": "20:30",
+        "mercado": "Doble Oport. 1X",
+        "prob": 84.9748137541557,
+        "cuota": 1.36,
+        "score_elite": 53
+      }
+    ],
+    "cuota_total": 1.85,
+    "prob_directa": 72.3,
+    "prob_protegida": 86.8
+  },
+  "combinada_sniper": {
+    "selecciones": [
+      {
+        "partido": "Manchester City vs Leeds United",
+        "hora": "20:30",
+        "mercado": "Gol en 2do Tiempo",
+        "prob": 81.2804171717002,
+        "cuota": 1.44,
+        "score_elite": 53
+      },
+      {
+        "partido": "Barcelona vs Atlético Madrid",
+        "hora": "21:30",
+        "mercado": "Gol en 2do Tiempo",
+        "prob": 81.26543551357332,
+        "cuota": 1.44,
+        "score_elite": 98
+      },
+      {
+        "partido": "Bayer Leverkusen vs RB Leipzig",
+        "hora": "18:00",
+        "mercado": "Gol en 2do Tiempo",
+        "prob": 81.26543551357332,
+        "cuota": 1.44,
+        "score_elite": 50
+      }
+    ],
+    "cuota_total": 2.99,
+    "prob_directa": 53.7,
+    "prob_protegida": 77.7
+  },
+  "combinadas_exclusivas_pro": [
+    {
+      "clave": "cuadruple_elite_pro",
+      "titulo": "CUÁDRUPLE ÉLITE PRO",
+      "subtitulo": "EXCLUSIVO PRO: 4 PARTIDOS DE ALTA CONFLUENCIA",
+      "sufijo": "CUADRUPLE_ELITE_PRO",
+      "stake": "Invertir el 1% de tu capital (Alto Retorno)",
+      "selecciones": [
+        {
+          "partido": "Flamengo vs Chapecoense",
+          "hora": "01:30",
+          "mercado": "Córners Flamengo > 4.5",
+          "prob": 88.35,
+          "cuota": 1.38,
+          "score_elite": 28,
+          "nuevo": true
+        },
+        {
+          "partido": "Barcelona vs Atlético Madrid",
+          "hora": "21:30",
+          "mercado": "Doble Oport. 1X",
+          "prob": 84.6175048254396,
+          "cuota": 1.4,
+          "score_elite": 98,
+          "nuevo": true
+        },
+        {
+          "partido": "Athletico-PR vs São Paulo",
+          "hora": "01:30",
+          "mercado": "Doble Oport. 1X",
+          "prob": 83.99887048513379,
+          "cuota": 1.4,
+          "score_elite": 28,
+          "nuevo": true
+        },
+        {
+          "partido": "Vasco da Gama vs Vitória",
+          "hora": "01:30",
+          "mercado": "Doble Oport. 1X",
+          "prob": 82.86234517566737,
+          "cuota": 1.4,
+          "score_elite": 8,
+          "nuevo": true
+        }
+      ],
+      "cuota_total": 3.79,
+      "prob_directa": 52.0,
+      "prob_protegida": 78.0
+    },
+    {
+      "clave": "especial_ritmo_pro",
+      "titulo": "ESPECIAL RITMO PRO",
+      "subtitulo": "EXCLUSIVO PRO: CÓRNERS Y REMATES (3 PARTIDOS)",
+      "sufijo": "RITMO_CORNERS_PRO",
+      "stake": "Invertir del 1% al 2% de tu capital (Ritmo Puro)",
+      "selecciones": [
+        {
+          "partido": "Flamengo vs Chapecoense",
+          "hora": "01:30",
+          "mercado": "Córners Flamengo > 4.5",
+          "prob": 88.35,
+          "cuota": 1.38,
+          "score_elite": 28,
+          "nuevo": true
+        },
+        {
+          "partido": "Barcelona vs Atlético Madrid",
+          "hora": "21:30",
+          "mercado": "Córners Barcelona > 4.5",
+          "prob": 81.62,
+          "cuota": 1.38,
+          "score_elite": 98,
+          "nuevo": true
+        },
+        {
+          "partido": "Bayer Leverkusen vs RB Leipzig",
+          "hora": "18:00",
+          "mercado": "Córners Bayer Leverkuse > 4.5",
+          "prob": 79.33,
+          "cuota": 1.38,
+          "score_elite": 50,
+          "nuevo": true
+        }
+      ],
+      "cuota_total": 2.63,
+      "prob_directa": 57.2,
+      "prob_protegida": 81.2
+    },
+    {
+      "clave": "especial_valor_pro",
+      "titulo": "ESPECIAL VALOR PRO",
+      "subtitulo": "EXCLUSIVO PRO: TÁCTICA, FRICCIÓN Y EV+ (3 PARTIDOS)",
+      "sufijo": "VALOR_TACTICO_PRO",
+      "stake": "Invertir del 1% al 2% de tu capital (Valor EV+)",
+      "selecciones": [
+        {
+          "partido": "Flamengo vs Chapecoense",
+          "hora": "01:30",
+          "mercado": "Doble Oport. 1X",
+          "prob": 84.70588235294117,
+          "cuota": 1.4,
+          "score_elite": 28,
+          "nuevo": true
+        },
+        {
+          "partido": "Barcelona vs Atlético Madrid",
+          "hora": "21:30",
+          "mercado": "Doble Oport. 1X",
+          "prob": 84.6175048254396,
+          "cuota": 1.4,
+          "score_elite": 98,
+          "nuevo": true
+        },
+        {
+          "partido": "Athletico-PR vs São Paulo",
+          "hora": "01:30",
+          "mercado": "Doble Oport. 1X",
+          "prob": 83.99887048513379,
+          "cuota": 1.4,
+          "score_elite": 28,
+          "nuevo": true
+        }
+      ],
+      "cuota_total": 2.74,
+      "prob_directa": 60.2,
+      "prob_protegida": 82.0
+    }
+  ]
+}
