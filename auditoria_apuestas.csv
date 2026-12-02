@@ -4190,10 +4190,10 @@ Fecha_Registro,ID_Partido,Partido,Mercado,Cuota_Compra,Cuota_Cierre_CLV,Probabil
 2026-12-02 02:15:00,401936053,Atlético Bucaramanga vs Deportivo Cali (Colombia (Primera A)),[VIP] Faltas Totales > 23.5,1.49,1.49,67.8,🟢 [VALOR ALTO / OPERABLE],500.0,Perdida,0.0,AUDITADA FT 4-1
 2026-12-02 02:15:00,401936053,Atlético Bucaramanga vs Deportivo Cali (Colombia (Primera A)),[FREE] Gol en 2do Tiempo,1.28,1.28,77.4,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,640.0,AUDITADA FT 4-1
 2026-12-02 02:15:00,401936053,Atlético Bucaramanga vs Deportivo Cali (Colombia (Primera A)),[FREE] Remates Puerta > 5.5,1.38,1.38,62.3,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 4-1
-2026-12-02 04:25:00,401936046,América de Cali vs Millonarios (Colombia (Primera A)),[VIP] Combo 1X + U4.5,1.53,PENDIENTE_CLV,66.2,🟢 [VALOR ALTO / OPERABLE],600.0,Pendiente,0.0,AUDITANDO
-2026-12-02 04:25:00,401936046,América de Cali vs Millonarios (Colombia (Primera A)),[VIP] Faltas Totales > 23.5,1.62,PENDIENTE_CLV,56.6,🟡 [MODERADO / VIGILAR],500.0,Pendiente,0.0,AUDITANDO
-2026-12-02 04:25:00,401936046,América de Cali vs Millonarios (Colombia (Primera A)),[FREE] Total Menos de 3.5 (Under),1.37,PENDIENTE_CLV,72.1,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0.0,AUDITANDO
-2026-12-02 04:25:00,401936046,América de Cali vs Millonarios (Colombia (Primera A)),[FREE] Remates Puerta > 4.5,1.38,PENDIENTE_CLV,56.8,🟡 [MODERADO / VIGILAR],500.0,Pendiente,0.0,AUDITANDO
+2026-12-02 04:25:00,401936046,América de Cali vs Millonarios (Colombia (Primera A)),[VIP] Combo 1X + U4.5,1.53,1.53,66.2,🟢 [VALOR ALTO / OPERABLE],600.0,Perdida,0.0,AUDITADA FT 0-1
+2026-12-02 04:25:00,401936046,América de Cali vs Millonarios (Colombia (Primera A)),[VIP] Faltas Totales > 23.5,1.62,1.62,56.6,🟡 [MODERADO / VIGILAR],500.0,Ganada,810.0,AUDITADA FT 0-1
+2026-12-02 04:25:00,401936046,América de Cali vs Millonarios (Colombia (Primera A)),[FREE] Total Menos de 3.5 (Under),1.37,1.37,72.1,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,685.0,AUDITADA FT 0-1
+2026-12-02 04:25:00,401936046,América de Cali vs Millonarios (Colombia (Primera A)),[FREE] Remates Puerta > 4.5,1.38,1.38,56.8,🟡 [MODERADO / VIGILAR],500.0,Ganada,690.0,AUDITADA FT 0-1
 2026-12-02 19:55:00,401932936,Bayer Leverkusen vs RB Leipzig (Alemania (Dfb Pokal)),[VIP] Over 2.5 Goles,1.62,PENDIENTE_CLV,61.2,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0.0,AUDITANDO
 2026-12-02 19:55:00,401932936,Bayer Leverkusen vs RB Leipzig (Alemania (Dfb Pokal)),[VIP] Remates Puerta > 8.5,1.62,PENDIENTE_CLV,59.8,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0.0,AUDITANDO
 2026-12-02 19:55:00,401932936,Bayer Leverkusen vs RB Leipzig (Alemania (Dfb Pokal)),[FREE] Gol en 1T,1.28,PENDIENTE_CLV,81.8,🟢 [LUZ VERDE / ALTO VALOR],4200.0,Pendiente,0.0,AUDITANDO
