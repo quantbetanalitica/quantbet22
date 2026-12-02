@@ -1,0 +1,313 @@
+{
+  "fecha": "2026-12-03",
+  "tarjetas_clientes": [
+    {
+      "tipo_tarjeta": "VIP",
+      "id_partido": "401936418",
+      "hora": "21:00",
+      "partido": "Amorebieta vs Osasuna (España (Copa Del Rey))",
+      "selecciones": [
+        {
+          "mercado": "Gol en 2do Tiempo",
+          "prob": 67.6,
+          "cuota": 1.49
+        },
+        {
+          "mercado": "Doble Oport. X2",
+          "prob": 79.2,
+          "cuota": 1.25
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "VIP",
+      "id_partido": "401900867",
+      "hora": "18:30",
+      "partido": "Al Hilal vs Al Diriyah (Arabia Saudita (Saudi Pro League))",
+      "selecciones": [
+        {
+          "mercado": "Victoria Al Hilal",
+          "prob": 72.5,
+          "cuota": 1.39
+        },
+        {
+          "mercado": "Goles Al Hilal > 1.5",
+          "prob": 68.1,
+          "cuota": 1.48
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "VIP",
+      "id_partido": "401931999",
+      "hora": "04:00",
+      "partido": "Monterrey vs Guadalajara (México (Liga Mx))",
+      "selecciones": [
+        {
+          "mercado": "Gol en 1T",
+          "prob": 69.2,
+          "cuota": 1.46
+        },
+        {
+          "mercado": "Córners > 8.5",
+          "prob": 68.5,
+          "cuota": 1.47
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "VIP",
+      "id_partido": "401936420",
+      "hora": "19:00",
+      "partido": "Real Ávila vs Getafe (España (Copa Del Rey))",
+      "selecciones": [
+        {
+          "mercado": "Tarjetas > 5.5",
+          "prob": 73.6,
+          "cuota": 1.38
+        },
+        {
+          "mercado": "Gol en 2do Tiempo",
+          "prob": 63.0,
+          "cuota": 1.62
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "FREE",
+      "id_partido": "401878749",
+      "hora": "21:00",
+      "partido": "Tottenham Hotspur vs Fulham (Inglaterra (Premier))",
+      "selecciones": [
+        {
+          "mercado": "Doble Oport. 1X",
+          "prob": 82.8,
+          "cuota": 1.2
+        },
+        {
+          "mercado": "Gol en 2do Tiempo",
+          "prob": 56.2,
+          "cuota": 1.38
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "FREE",
+      "id_partido": "401912261",
+      "hora": "21:00",
+      "partido": "Juventus vs Sassuolo (Italia (Coppa Italia))",
+      "selecciones": [
+        {
+          "mercado": "Over 1.5 Goles",
+          "prob": 75.5,
+          "cuota": 1.31
+        },
+        {
+          "mercado": "Remates Puerta > 6.5",
+          "prob": 68.0,
+          "cuota": 1.38
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "FREE",
+      "id_partido": "401936409",
+      "hora": "19:00",
+      "partido": "Atlético Paso vs Sevilla (España (Copa Del Rey))",
+      "selecciones": [
+        {
+          "mercado": "Tarjetas > 3.5",
+          "prob": 71.9,
+          "cuota": 1.36
+        },
+        {
+          "mercado": "Remates Puerta > 4.5",
+          "prob": 60.4,
+          "cuota": 1.38
+        }
+      ]
+    }
+  ],
+  "combinada_doble": {
+    "selecciones": [
+      {
+        "partido": "Juventus vs Sassuolo",
+        "hora": "21:00",
+        "mercado": "Doble Oport. 1X",
+        "prob": 85.03840232837443,
+        "cuota": 1.36,
+        "score_elite": 35
+      },
+      {
+        "partido": "Monterrey vs Guadalajara",
+        "hora": "04:00",
+        "mercado": "Gol en 2do Tiempo",
+        "prob": 79.42719236701947,
+        "cuota": 1.36,
+        "score_elite": 8
+      }
+    ],
+    "cuota_total": 1.85,
+    "prob_directa": 67.5,
+    "prob_protegida": 82.0
+  },
+  "combinada_sniper": {
+    "selecciones": [
+      {
+        "partido": "Monterrey vs Guadalajara",
+        "hora": "04:00",
+        "mercado": "Gol en 2do Tiempo",
+        "prob": 79.42719236701947,
+        "cuota": 1.44,
+        "score_elite": 8
+      },
+      {
+        "partido": "Juventus vs Sassuolo",
+        "hora": "21:00",
+        "mercado": "Over 1.5 Goles",
+        "prob": 75.50379114728715,
+        "cuota": 1.51,
+        "score_elite": 35
+      },
+      {
+        "partido": "Atlético Paso vs Sevilla",
+        "hora": "19:00",
+        "mercado": "Doble Oport. X2",
+        "prob": 80.08630088543194,
+        "cuota": 1.44,
+        "score_elite": 0
+      }
+    ],
+    "cuota_total": 3.13,
+    "prob_directa": 48.0,
+    "prob_protegida": 72.0
+  },
+  "combinadas_exclusivas_pro": [
+    {
+      "clave": "cuadruple_elite_pro",
+      "titulo": "CUÁDRUPLE ÉLITE PRO",
+      "subtitulo": "EXCLUSIVO PRO: 4 PARTIDOS DE ALTA CONFLUENCIA",
+      "sufijo": "CUADRUPLE_ELITE_PRO",
+      "stake": "Invertir el 1% de tu capital (Alto Retorno)",
+      "selecciones": [
+        {
+          "partido": "Monterrey vs Guadalajara",
+          "hora": "04:00",
+          "mercado": "Córners > 7.5",
+          "prob": 77.17,
+          "cuota": 1.44,
+          "score_elite": 8,
+          "nuevo": true
+        },
+        {
+          "partido": "Al Hilal vs Al Diriyah",
+          "hora": "18:30",
+          "mercado": "Doble Oport. 1X",
+          "prob": 84.85884090224408,
+          "cuota": 1.4,
+          "score_elite": 0,
+          "nuevo": true
+        },
+        {
+          "partido": "Al Shabab vs Al Ettifaq",
+          "hora": "15:40",
+          "mercado": "Doble Oport. 1X",
+          "prob": 84.60580618107022,
+          "cuota": 1.4,
+          "score_elite": 0,
+          "nuevo": true
+        },
+        {
+          "partido": "Amorebieta vs Osasuna",
+          "hora": "21:00",
+          "mercado": "Doble Oport. X2",
+          "prob": 79.16316897674783,
+          "cuota": 1.4,
+          "score_elite": 0,
+          "nuevo": true
+        }
+      ],
+      "cuota_total": 3.95,
+      "prob_directa": 43.9,
+      "prob_protegida": 69.9
+    },
+    {
+      "clave": "especial_ritmo_pro",
+      "titulo": "ESPECIAL RITMO PRO",
+      "subtitulo": "EXCLUSIVO PRO: CÓRNERS Y REMATES (3 PARTIDOS)",
+      "sufijo": "RITMO_CORNERS_PRO",
+      "stake": "Invertir del 1% al 2% de tu capital (Ritmo Puro)",
+      "selecciones": [
+        {
+          "partido": "Monterrey vs Guadalajara",
+          "hora": "04:00",
+          "mercado": "Córners > 7.5",
+          "prob": 77.17,
+          "cuota": 1.44,
+          "score_elite": 8,
+          "nuevo": true
+        },
+        {
+          "partido": "Juventus vs Sassuolo",
+          "hora": "21:00",
+          "mercado": "Córners Juventus > 4.5",
+          "prob": 70.56,
+          "cuota": 1.57,
+          "score_elite": 35,
+          "nuevo": true
+        },
+        {
+          "partido": "Al Hilal vs Al Diriyah",
+          "hora": "18:30",
+          "mercado": "Córners Al Hilal > 4.5",
+          "prob": 68.09,
+          "cuota": 1.63,
+          "score_elite": 0,
+          "nuevo": true
+        }
+      ],
+      "cuota_total": 3.69,
+      "prob_directa": 37.1,
+      "prob_protegida": 61.1
+    },
+    {
+      "clave": "especial_valor_pro",
+      "titulo": "ESPECIAL VALOR PRO",
+      "subtitulo": "EXCLUSIVO PRO: TÁCTICA, FRICCIÓN Y EV+ (3 PARTIDOS)",
+      "sufijo": "VALOR_TACTICO_PRO",
+      "stake": "Invertir del 1% al 2% de tu capital (Valor EV+)",
+      "selecciones": [
+        {
+          "partido": "Juventus vs Sassuolo",
+          "hora": "21:00",
+          "mercado": "Goles Juventus > 1.5",
+          "prob": 70.87835813394125,
+          "cuota": 1.59,
+          "score_elite": 35,
+          "nuevo": true
+        },
+        {
+          "partido": "Al Hilal vs Al Diriyah",
+          "hora": "18:30",
+          "mercado": "Doble Oport. 1X",
+          "prob": 84.85884090224408,
+          "cuota": 1.4,
+          "score_elite": 0,
+          "nuevo": true
+        },
+        {
+          "partido": "Al Shabab vs Al Ettifaq",
+          "hora": "15:40",
+          "mercado": "Doble Oport. 1X",
+          "prob": 84.60580618107022,
+          "cuota": 1.4,
+          "score_elite": 0,
+          "nuevo": true
+        }
+      ],
+      "cuota_total": 3.12,
+      "prob_directa": 50.9,
+      "prob_protegida": 74.9
+    }
+  ]
+}
