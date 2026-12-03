@@ -1,0 +1,313 @@
+{
+  "fecha": "2026-12-04",
+  "tarjetas_clientes": [
+    {
+      "tipo_tarjeta": "VIP",
+      "id_partido": "401900869",
+      "hora": "16:15",
+      "partido": "Al Ahli vs Al Faisaly (Arabia Saudita (Saudi Pro League))",
+      "selecciones": [
+        {
+          "mercado": "Combo 1X + O1.5",
+          "prob": 72.0,
+          "cuota": 1.46
+        },
+        {
+          "mercado": "Goles Al Ahli > 0.5",
+          "prob": 89.0,
+          "cuota": 1.24
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "VIP",
+      "id_partido": "401900866",
+      "hora": "13:55",
+      "partido": "Al Khaleej vs Al Ittihad (Arabia Saudita (Saudi Pro League))",
+      "selecciones": [
+        {
+          "mercado": "Combo X2 + O1.5",
+          "prob": 68.7,
+          "cuota": 1.47
+        },
+        {
+          "mercado": "Goles Al Ittihad > 0.5",
+          "prob": 87.0,
+          "cuota": 1.24
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "VIP",
+      "id_partido": "401875522",
+      "hora": "20:00",
+      "partido": "Telstar vs FC Groningen (Países Bajos (Eredivisie))",
+      "selecciones": [
+        {
+          "mercado": "Ambos Marcan (BTTS)",
+          "prob": 75.9,
+          "cuota": 1.46
+        },
+        {
+          "mercado": "Over 2.5 Goles",
+          "prob": 67.0,
+          "cuota": 1.51
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "VIP",
+      "id_partido": "401882786",
+      "hora": "21:00",
+      "partido": "Alavés vs Espanyol (España (Laliga))",
+      "selecciones": [
+        {
+          "mercado": "Sin Empate Alavés",
+          "prob": 67.0,
+          "cuota": 1.38
+        },
+        {
+          "mercado": "Gol en 2do Tiempo",
+          "prob": 76.7,
+          "cuota": 1.38
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "FREE",
+      "id_partido": "401884718",
+      "hora": "20:30",
+      "partido": "Bayern Munich vs SC Paderborn 07 (Alemania (Bundesliga))",
+      "selecciones": [
+        {
+          "mercado": "Córners Bayern Munich > 4.5",
+          "prob": 87.4,
+          "cuota": 1.28
+        },
+        {
+          "mercado": "Gol en 1T",
+          "prob": 75.6,
+          "cuota": 1.31
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "FREE",
+      "id_partido": "401874984",
+      "hora": "20:45",
+      "partido": "Bologna vs AS Roma (Italia (Serie A))",
+      "selecciones": [
+        {
+          "mercado": "Goles AS Roma > 0.5",
+          "prob": 82.7,
+          "cuota": 1.16
+        },
+        {
+          "mercado": "Remates Puerta > 4.5",
+          "prob": 71.6,
+          "cuota": 1.37
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "FREE",
+      "id_partido": "401876378",
+      "hora": "20:45",
+      "partido": "Toulouse vs Paris Saint-Germain (Francia (Ligue 1))",
+      "selecciones": [
+        {
+          "mercado": "Goles Paris Saint- > 0.5",
+          "prob": 84.1,
+          "cuota": 1.16
+        },
+        {
+          "mercado": "Gol en 1T",
+          "prob": 82.8,
+          "cuota": 1.28
+        }
+      ]
+    }
+  ],
+  "combinada_doble": {
+    "selecciones": [
+      {
+        "partido": "Bayern Munich vs SC Paderborn 07",
+        "hora": "20:30",
+        "mercado": "Doble Oport. 1X",
+        "prob": 84.70588235294117,
+        "cuota": 1.36,
+        "score_elite": 53
+      },
+      {
+        "partido": "Sporting CP vs Maritimo",
+        "hora": "21:15",
+        "mercado": "Doble Oport. 1X",
+        "prob": 84.70588235294117,
+        "cuota": 1.36,
+        "score_elite": 28
+      }
+    ],
+    "cuota_total": 1.85,
+    "prob_directa": 71.8,
+    "prob_protegida": 86.3
+  },
+  "combinada_sniper": {
+    "selecciones": [
+      {
+        "partido": "Sporting CP vs Maritimo",
+        "hora": "21:15",
+        "mercado": "Goles Sporting CP > 1.5",
+        "prob": 76.02705204748466,
+        "cuota": 1.5,
+        "score_elite": 28
+      },
+      {
+        "partido": "Toulouse vs Paris Saint-Germain",
+        "hora": "20:45",
+        "mercado": "Doble Oport. X2",
+        "prob": 75.8107302861358,
+        "cuota": 1.5,
+        "score_elite": 18
+      },
+      {
+        "partido": "Bayern Munich vs SC Paderborn 07",
+        "hora": "20:30",
+        "mercado": "Gol en 1T",
+        "prob": 75.59887824894732,
+        "cuota": 1.51,
+        "score_elite": 53
+      }
+    ],
+    "cuota_total": 3.4,
+    "prob_directa": 43.6,
+    "prob_protegida": 67.6
+  },
+  "combinadas_exclusivas_pro": [
+    {
+      "clave": "cuadruple_elite_pro",
+      "titulo": "CUÁDRUPLE ÉLITE PRO",
+      "subtitulo": "EXCLUSIVO PRO: 4 PARTIDOS DE ALTA CONFLUENCIA",
+      "sufijo": "CUADRUPLE_ELITE_PRO",
+      "stake": "Invertir el 1% de tu capital (Alto Retorno)",
+      "selecciones": [
+        {
+          "partido": "Bayern Munich vs SC Paderborn 07",
+          "hora": "20:30",
+          "mercado": "Córners Bayern Munich > 4.5",
+          "prob": 87.36,
+          "cuota": 1.38,
+          "score_elite": 53,
+          "nuevo": true
+        },
+        {
+          "partido": "Toulouse vs Paris Saint-Germain",
+          "hora": "20:45",
+          "mercado": "Over 1.5 Goles",
+          "prob": 80.28155030538208,
+          "cuota": 1.4,
+          "score_elite": 18,
+          "nuevo": true
+        },
+        {
+          "partido": "Bologna vs AS Roma",
+          "hora": "20:45",
+          "mercado": "Doble Oport. X2",
+          "prob": 75.57436550455168,
+          "cuota": 1.49,
+          "score_elite": 38,
+          "nuevo": true
+        },
+        {
+          "partido": "Alavés vs Espanyol",
+          "hora": "21:00",
+          "mercado": "Doble Oport. 1X",
+          "prob": 74.28190963422652,
+          "cuota": 1.52,
+          "score_elite": 18,
+          "nuevo": true
+        }
+      ],
+      "cuota_total": 4.38,
+      "prob_directa": 39.4,
+      "prob_protegida": 65.4
+    },
+    {
+      "clave": "especial_ritmo_pro",
+      "titulo": "ESPECIAL RITMO PRO",
+      "subtitulo": "EXCLUSIVO PRO: CÓRNERS Y REMATES (3 PARTIDOS)",
+      "sufijo": "RITMO_CORNERS_PRO",
+      "stake": "Invertir del 1% al 2% de tu capital (Ritmo Puro)",
+      "selecciones": [
+        {
+          "partido": "Bayern Munich vs SC Paderborn 07",
+          "hora": "20:30",
+          "mercado": "Córners Bayern Munich > 4.5",
+          "prob": 87.36,
+          "cuota": 1.38,
+          "score_elite": 53,
+          "nuevo": true
+        },
+        {
+          "partido": "Toulouse vs Paris Saint-Germain",
+          "hora": "20:45",
+          "mercado": "Remates Puerta > 7.5",
+          "prob": 69.82,
+          "cuota": 1.59,
+          "score_elite": 18,
+          "nuevo": true
+        },
+        {
+          "partido": "Sporting CP vs Maritimo",
+          "hora": "21:15",
+          "mercado": "Remates Puerta > 6.5",
+          "prob": 67.54,
+          "cuota": 1.64,
+          "score_elite": 28,
+          "nuevo": true
+        }
+      ],
+      "cuota_total": 3.6,
+      "prob_directa": 41.2,
+      "prob_protegida": 65.2
+    },
+    {
+      "clave": "especial_valor_pro",
+      "titulo": "ESPECIAL VALOR PRO",
+      "subtitulo": "EXCLUSIVO PRO: TÁCTICA, FRICCIÓN Y EV+ (3 PARTIDOS)",
+      "sufijo": "VALOR_TACTICO_PRO",
+      "stake": "Invertir del 1% al 2% de tu capital (Valor EV+)",
+      "selecciones": [
+        {
+          "partido": "Bayern Munich vs SC Paderborn 07",
+          "hora": "20:30",
+          "mercado": "Over 1.5 Goles",
+          "prob": 84.51137717734967,
+          "cuota": 1.4,
+          "score_elite": 53,
+          "nuevo": true
+        },
+        {
+          "partido": "Toulouse vs Paris Saint-Germain",
+          "hora": "20:45",
+          "mercado": "Over 1.5 Goles",
+          "prob": 80.28155030538208,
+          "cuota": 1.4,
+          "score_elite": 18,
+          "nuevo": true
+        },
+        {
+          "partido": "Sporting CP vs Maritimo",
+          "hora": "21:15",
+          "mercado": "Over 1.5 Goles",
+          "prob": 78.43117970416533,
+          "cuota": 1.4,
+          "score_elite": 28,
+          "nuevo": true
+        }
+      ],
+      "cuota_total": 2.74,
+      "prob_directa": 53.2,
+      "prob_protegida": 77.2
+    }
+  ]
+}
