@@ -4149,8 +4149,8 @@ Fecha_Registro,ID_Partido,Partido,Mercado,Cuota_Compra,Cuota_Cierre_CLV,Probabil
 2026-12-01 21:25:00,401936417,Huesca vs Girona (España (Copa Del Rey)),[VIP] Gol en 2do Tiempo,1.62,SIN_CLV,61.7,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,810.0,AUDITADA FT 2-3
 2026-12-01 21:25:00,401936417,Huesca vs Girona (España (Copa Del Rey)),[VIP] Doble Oport. X2,1.21,SIN_CLV,79.6,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,605.0,AUDITADA FT 2-3
 2026-12-01 21:25:00,401936417,Huesca vs Girona (España (Copa Del Rey)),[FREE] Over 1.5 Goles,1.38,SIN_CLV,63.8,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 2-3
-2026-12-01 21:25:00,401936417,Huesca vs Girona (España (Copa Del Rey)),[FREE] Remates Puerta > 4.5,1.38,1.38,60.4,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 2-3
-2026-12-01 21:55:00,401936424,Albacete vs Las Palmas (España (Copa Del Rey)),[VIP] Faltas Totales > 22.5,1.62,1.62,60.9,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,810.0,AUDITADA FT 2-1
+2026-12-01 21:25:00,401936417,Huesca vs Girona (España (Copa Del Rey)),[FREE] Remates Puerta > 4.5,1.38,PENDIENTE_CLV,60.4,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0.0,AUDITANDO
+2026-12-01 21:55:00,401936424,Albacete vs Las Palmas (España (Copa Del Rey)),[VIP] Faltas Totales > 22.5,1.62,PENDIENTE_CLV,60.9,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0.0,AUDITANDO
 2026-12-01 21:55:00,401936424,Albacete vs Las Palmas (España (Copa Del Rey)),[VIP] Gol en 2do Tiempo,1.6,SIN_CLV,63.7,🟢 [VALOR ALTO / OPERABLE],800.0,Ganada,1280.0,AUDITADA FT 2-1
 2026-12-01 21:55:00,401936424,Albacete vs Las Palmas (España (Copa Del Rey)),[FREE] Tarjetas > 3.5,1.38,SIN_CLV,60.7,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 2-1
 2026-12-01 21:55:00,401936424,Albacete vs Las Palmas (España (Copa Del Rey)),[FREE] Over 1.5 Goles,1.38,SIN_CLV,62.3,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 2-1
@@ -4212,16 +4212,16 @@ Fecha_Registro,ID_Partido,Partido,Mercado,Cuota_Compra,Cuota_Cierre_CLV,Probabil
 2026-12-02 20:55:00,401936415,Portugalete vs Deportivo (España (Copa Del Rey)),[FREE] Remates Puerta > 4.5,1.38,SIN_CLV,60.4,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 2-3
 2026-12-02 21:55:00,401936402,CD Sabadell vs Sporting Gijón (España (Copa Del Rey)),[VIP] Gol en 1T,1.44,SIN_CLV,70.3,🟢 [LUZ VERDE / ALTO VALOR],700.0,Ganada,1008.0,AUDITADA FT 0-3
 2026-12-02 21:55:00,401936402,CD Sabadell vs Sporting Gijón (España (Copa Del Rey)),[VIP] Tarjetas > 4.5,1.62,SIN_CLV,60.5,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,810.0,AUDITADA FT 0-3
-2026-12-02 21:55:00,401936402,CD Sabadell vs Sporting Gijón (España (Copa Del Rey)),[FREE] Faltas Totales > 22.5,1.35,1.35,73.2,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,675.0,AUDITADA FT 0-3
+2026-12-02 21:55:00,401936402,CD Sabadell vs Sporting Gijón (España (Copa Del Rey)),[FREE] Faltas Totales > 22.5,1.35,PENDIENTE_CLV,73.2,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0.0,AUDITANDO
 2026-12-02 21:55:00,401936402,CD Sabadell vs Sporting Gijón (España (Copa Del Rey)),[FREE] Over 1.5 Goles,1.38,SIN_CLV,67.1,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 0-3
 2026-12-02 21:55:00,401936403,Mirandés vs Leganés (España (Copa Del Rey)),[VIP] Gol en 2do Tiempo,1.58,SIN_CLV,64.6,🟢 [VALOR ALTO / OPERABLE],900.0,Ganada,1422.0,AUDITADA FT 5-4
 2026-12-02 21:55:00,401936403,Mirandés vs Leganés (España (Copa Del Rey)),[VIP] Tarjetas > 5.5,1.62,SIN_CLV,56.9,🟡 [MODERADO / VIGILAR],500.0,Ganada,810.0,AUDITADA FT 5-4
 2026-12-02 21:55:00,401936403,Mirandés vs Leganés (España (Copa Del Rey)),[FREE] Over 1.5 Goles,1.38,SIN_CLV,63.6,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 5-4
-2026-12-02 21:55:00,401936403,Mirandés vs Leganés (España (Copa Del Rey)),[FREE] Remates Puerta > 4.5,1.38,1.38,60.4,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 5-4
+2026-12-02 21:55:00,401936403,Mirandés vs Leganés (España (Copa Del Rey)),[FREE] Remates Puerta > 4.5,1.38,PENDIENTE_CLV,60.4,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0.0,AUDITANDO
 2026-12-02 21:55:00,401936404,Zamora CF vs Real Valladolid (España (Copa Del Rey)),[VIP] Gol en 2do Tiempo,1.57,SIN_CLV,65.0,🟢 [VALOR ALTO / OPERABLE],900.0,Ganada,1413.0,AUDITADA FT 1-0
 2026-12-02 21:55:00,401936404,Zamora CF vs Real Valladolid (España (Copa Del Rey)),[VIP] Doble Oport. X2,1.25,SIN_CLV,78.0,🟢 [LUZ VERDE / ALTO VALOR],500.0,Perdida,0.0,AUDITADA FT 1-0
 2026-12-02 21:55:00,401936404,Zamora CF vs Real Valladolid (España (Copa Del Rey)),[FREE] Over 1.5 Goles,1.38,SIN_CLV,64.5,🟢 [VALOR ALTO / OPERABLE],500.0,Perdida,0.0,AUDITADA FT 1-0
-2026-12-02 21:55:00,401936404,Zamora CF vs Real Valladolid (España (Copa Del Rey)),[FREE] Remates Puerta > 4.5,1.38,1.38,60.4,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 1-0
+2026-12-02 21:55:00,401936404,Zamora CF vs Real Valladolid (España (Copa Del Rey)),[FREE] Remates Puerta > 4.5,1.38,PENDIENTE_CLV,60.4,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0.0,AUDITANDO
 2026-12-02 22:25:00,401879222,Chelsea vs Crystal Palace (Inglaterra (Premier)),[VIP] Victoria Chelsea,1.43,SIN_CLV,70.8,🟢 [LUZ VERDE / ALTO VALOR],700.0,Ganada,1001.0,AUDITADA FT 2-1
 2026-12-02 22:25:00,401879222,Chelsea vs Crystal Palace (Inglaterra (Premier)),[VIP] Goles Chelsea > 1.5,1.51,SIN_CLV,66.8,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,755.0,AUDITADA FT 2-1
 2026-12-02 22:25:00,401879222,Chelsea vs Crystal Palace (Inglaterra (Premier)),[FREE] Gol en 1T,1.28,SIN_CLV,79.5,🟢 [LUZ VERDE / ALTO VALOR],1600.0,Perdida,0.0,AUDITADA FT 2-1
@@ -4253,7 +4253,7 @@ Fecha_Registro,ID_Partido,Partido,Mercado,Cuota_Compra,Cuota_Cierre_CLV,Probabil
 2026-12-02 22:55:00,401936421,Rayo Majadahonda vs Mallorca (España (Copa Del Rey)),[VIP] Gol en 2do Tiempo,1.6,SIN_CLV,63.8,🟢 [VALOR ALTO / OPERABLE],900.0,Ganada,1440.0,AUDITADA FT 1-1
 2026-12-02 22:55:00,401936421,Rayo Majadahonda vs Mallorca (España (Copa Del Rey)),[VIP] Tarjetas > 4.5,1.62,SIN_CLV,61.1,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,810.0,AUDITADA FT 1-1
 2026-12-02 22:55:00,401936421,Rayo Majadahonda vs Mallorca (España (Copa Del Rey)),[FREE] Over 1.5 Goles,1.38,SIN_CLV,62.5,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 1-1
-2026-12-02 22:55:00,401936421,Rayo Majadahonda vs Mallorca (España (Copa Del Rey)),[FREE] Remates Puerta > 4.5,1.38,1.38,60.4,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 1-1
+2026-12-02 22:55:00,401936421,Rayo Majadahonda vs Mallorca (España (Copa Del Rey)),[FREE] Remates Puerta > 4.5,1.38,PENDIENTE_CLV,60.4,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0.0,AUDITANDO
 2026-12-02 22:55:00,401936398,Sestao vs Villarreal (España (Copa Del Rey)),[VIP] Córners > 8.5,1.62,SIN_CLV,60.9,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,810.0,AUDITADA FT 1-2
 2026-12-02 22:55:00,401936398,Sestao vs Villarreal (España (Copa Del Rey)),[VIP] Gol en 1T,1.38,SIN_CLV,74.3,🟢 [LUZ VERDE / ALTO VALOR],1700.0,Ganada,2346.0,AUDITADA FT 1-2
 2026-12-02 22:55:00,401936398,Sestao vs Villarreal (España (Copa Del Rey)),[FREE] Faltas Totales > 22.5,1.35,SIN_CLV,73.2,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,675.0,AUDITADA FT 1-2
@@ -4262,10 +4262,10 @@ Fecha_Registro,ID_Partido,Partido,Mercado,Cuota_Compra,Cuota_Cierre_CLV,Probabil
 2026-12-02 22:55:00,401912495,Como vs Cremonese (Italia (Coppa Italia)),[VIP] Doble Oport. 1X,1.24,SIN_CLV,85.0,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Perdida,0.0,AUDITADA FT 0-2
 2026-12-02 22:55:00,401912495,Como vs Cremonese (Italia (Coppa Italia)),[FREE] Total Menos de 3.5 (Under),1.38,SIN_CLV,71.0,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,690.0,AUDITADA FT 0-2
 2026-12-02 22:55:00,401912495,Como vs Cremonese (Italia (Coppa Italia)),[FREE] Córners Como > 4.5,1.38,SIN_CLV,66.2,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 0-2
-2026-12-02 22:55:00,401931999,Monterrey vs Guadalajara (México (Liga Mx)),[VIP] Gol en 1T,1.45,1.45,69.7,🟢 [LUZ VERDE / ALTO VALOR],600.0,Perdida,0.0,AUDITADA FT 0-0
-2026-12-02 22:55:00,401931999,Monterrey vs Guadalajara (México (Liga Mx)),[VIP] Córners > 8.5,1.47,1.47,68.5,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,735.0,AUDITADA FT 0-0
-2026-12-02 22:55:00,401931999,Monterrey vs Guadalajara (México (Liga Mx)),[FREE] Remates Puerta > 6.5,1.38,1.38,68.0,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,690.0,AUDITADA FT 0-0
-2026-12-02 22:55:00,401931999,Monterrey vs Guadalajara (México (Liga Mx)),[FREE] Over 1.5 Goles,1.38,1.38,69.9,🟢 [LUZ VERDE / ALTO VALOR],500.0,Perdida,0.0,AUDITADA FT 0-0
+2026-12-02 22:55:00,401931999,Monterrey vs Guadalajara (México (Liga Mx)),[VIP] Gol en 1T,1.45,SIN_CLV,69.7,🟢 [LUZ VERDE / ALTO VALOR],600.0,Perdida,0.0,AUDITADA FT 0-0
+2026-12-02 22:55:00,401931999,Monterrey vs Guadalajara (México (Liga Mx)),[VIP] Córners > 8.5,1.47,SIN_CLV,68.5,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,735.0,AUDITADA FT 0-0
+2026-12-02 22:55:00,401931999,Monterrey vs Guadalajara (México (Liga Mx)),[FREE] Remates Puerta > 6.5,1.38,SIN_CLV,68.0,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,690.0,AUDITADA FT 0-0
+2026-12-02 22:55:00,401931999,Monterrey vs Guadalajara (México (Liga Mx)),[FREE] Over 1.5 Goles,1.38,SIN_CLV,69.9,🟢 [LUZ VERDE / ALTO VALOR],500.0,Perdida,0.0,AUDITADA FT 0-0
 2026-12-02 22:55:00,401931984,Toluca vs Cruz Azul (México (Liga Mx)),[VIP] Ambos Marcan (BTTS),1.46,SIN_CLV,73.3,🟢 [LUZ VERDE / ALTO VALOR],3800.0,Ganada,5548.0,AUDITADA FT 2-1
 2026-12-02 22:55:00,401931984,Toluca vs Cruz Azul (México (Liga Mx)),[VIP] Over 2.5 Goles,1.55,SIN_CLV,65.1,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,775.0,AUDITADA FT 2-1
 2026-12-02 22:55:00,401931984,Toluca vs Cruz Azul (México (Liga Mx)),[FREE] Gol en 2do Tiempo,1.28,SIN_CLV,84.5,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Ganada,6400.0,AUDITADA FT 2-1
@@ -4345,19 +4345,19 @@ Fecha_Registro,ID_Partido,Partido,Mercado,Cuota_Compra,Cuota_Cierre_CLV,Probabil
 2026-12-03 03:25:00,401933720,Inter Miami CF vs Columbus Crew (Usa (Mls)),[VIP] Over 2.5 Goles,1.62,SIN_CLV,61.8,🟢 [VALOR ALTO / OPERABLE],500.0,Perdida,0.0,AUDITADA FT 0-0
 2026-12-03 03:25:00,401933720,Inter Miami CF vs Columbus Crew (Usa (Mls)),[VIP] Goles Inter Miami  > 1.5,1.62,SIN_CLV,60.3,🟢 [VALOR ALTO / OPERABLE],500.0,Perdida,0.0,AUDITADA FT 0-0
 2026-12-03 03:25:00,401933720,Inter Miami CF vs Columbus Crew (Usa (Mls)),[FREE] Doble Oport. 1X,1.28,SIN_CLV,80.3,🟢 [LUZ VERDE / ALTO VALOR],2500.0,Ganada,3200.0,AUDITADA FT 0-0
-2026-12-03 03:25:00,401933720,Inter Miami CF vs Columbus Crew (Usa (Mls)),[FREE] Córners Inter Miami CF > 4.5,1.38,1.38,68.3,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,690.0,AUDITADA FT 0-0
+2026-12-03 03:25:00,401933720,Inter Miami CF vs Columbus Crew (Usa (Mls)),[FREE] Córners Inter Miami CF > 4.5,1.38,PENDIENTE_CLV,68.3,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0.0,AUDITANDO
 2026-12-03 03:55:00,401933718,Chicago Fire FC vs Charlotte FC (Usa (Mls)),[VIP] Ambos Marcan (BTTS),1.46,SIN_CLV,69.6,🟢 [LUZ VERDE / ALTO VALOR],900.0,Perdida,0.0,AUDITADA FT 0-0
 2026-12-03 03:55:00,401933718,Chicago Fire FC vs Charlotte FC (Usa (Mls)),[VIP] Gol en 1T,1.38,SIN_CLV,75.0,🟢 [LUZ VERDE / ALTO VALOR],2300.0,Perdida,0.0,AUDITADA FT 0-0
-2026-12-03 03:55:00,401933718,Chicago Fire FC vs Charlotte FC (Usa (Mls)),[FREE] Remates Puerta > 7.5,1.38,1.38,69.7,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,690.0,AUDITADA FT 0-0
-2026-12-03 03:55:00,401933718,Chicago Fire FC vs Charlotte FC (Usa (Mls)),[FREE] Tarjetas > 2.5,1.38,1.38,68.6,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,690.0,AUDITADA FT 0-0
+2026-12-03 03:55:00,401933718,Chicago Fire FC vs Charlotte FC (Usa (Mls)),[FREE] Remates Puerta > 7.5,1.38,PENDIENTE_CLV,69.7,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0.0,AUDITANDO
+2026-12-03 03:55:00,401933718,Chicago Fire FC vs Charlotte FC (Usa (Mls)),[FREE] Tarjetas > 2.5,1.38,PENDIENTE_CLV,68.6,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0.0,AUDITANDO
 2026-12-03 03:55:00,401933716,FC Dallas vs Portland Timbers (Usa (Mls)),[VIP] Combo 1X + O1.5,1.59,SIN_CLV,64.0,🟢 [VALOR ALTO / OPERABLE],700.0,Perdida,0.0,AUDITADA FT 0-0
-2026-12-03 03:55:00,401933716,FC Dallas vs Portland Timbers (Usa (Mls)),[VIP] Córners FC Dallas > 4.5,1.48,1.48,68.1,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,740.0,AUDITADA FT 0-0
+2026-12-03 03:55:00,401933716,FC Dallas vs Portland Timbers (Usa (Mls)),[VIP] Córners FC Dallas > 4.5,1.48,PENDIENTE_CLV,68.1,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0.0,AUDITANDO
 2026-12-03 03:55:00,401933716,FC Dallas vs Portland Timbers (Usa (Mls)),[FREE] Gol en 1T,1.32,SIN_CLV,74.9,🟢 [LUZ VERDE / ALTO VALOR],500.0,Perdida,0.0,AUDITADA FT 0-0
-2026-12-03 03:55:00,401933716,FC Dallas vs Portland Timbers (Usa (Mls)),[FREE] Remates Puerta > 6.5,1.38,1.38,70.4,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,690.0,AUDITADA FT 0-0
+2026-12-03 03:55:00,401933716,FC Dallas vs Portland Timbers (Usa (Mls)),[FREE] Remates Puerta > 6.5,1.38,PENDIENTE_CLV,70.4,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0.0,AUDITANDO
 2026-12-03 03:55:00,401933736,Nashville SC vs FC Cincinnati (Usa (Mls)),[VIP] Victoria Nashville SC,1.41,SIN_CLV,71.8,🟢 [LUZ VERDE / ALTO VALOR],800.0,Perdida,0.0,AUDITADA FT 0-0
 2026-12-03 03:55:00,401933736,Nashville SC vs FC Cincinnati (Usa (Mls)),[VIP] Goles Nashville SC > 1.5,1.45,SIN_CLV,69.7,🟢 [LUZ VERDE / ALTO VALOR],600.0,Perdida,0.0,AUDITADA FT 0-0
 2026-12-03 03:55:00,401933736,Nashville SC vs FC Cincinnati (Usa (Mls)),[FREE] Over 1.5 Goles,1.34,SIN_CLV,74.1,🟢 [LUZ VERDE / ALTO VALOR],500.0,Perdida,0.0,AUDITADA FT 0-0
-2026-12-03 03:55:00,401933736,Nashville SC vs FC Cincinnati (Usa (Mls)),[FREE] Córners Nashville SC > 4.5,1.28,1.28,79.5,🟢 [LUZ VERDE / ALTO VALOR],1600.0,Ganada,2048.0,AUDITADA FT 0-0
+2026-12-03 03:55:00,401933736,Nashville SC vs FC Cincinnati (Usa (Mls)),[FREE] Córners Nashville SC > 4.5,1.28,PENDIENTE_CLV,79.5,🟢 [LUZ VERDE / ALTO VALOR],1600.0,Pendiente,0.0,AUDITANDO
 2026-12-03 03:55:00,401933735,St. Louis CITY SC vs LAFC (Usa (Mls)),[VIP] Gol en 1T,1.38,SIN_CLV,74.0,🟢 [LUZ VERDE / ALTO VALOR],1400.0,Perdida,0.0,AUDITADA FT 1-0
 2026-12-03 03:55:00,401933735,St. Louis CITY SC vs LAFC (Usa (Mls)),[VIP] Remates Puerta > 7.5,1.62,SIN_CLV,62.2,🟢 [VALOR ALTO / OPERABLE],500.0,Perdida,0.0,AUDITADA FT 1-0
 2026-12-03 03:55:00,401933735,St. Louis CITY SC vs LAFC (Usa (Mls)),[FREE] Gol en 2do Tiempo,1.28,SIN_CLV,83.6,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Ganada,6400.0,AUDITADA FT 1-0
@@ -4367,61 +4367,61 @@ Fecha_Registro,ID_Partido,Partido,Mercado,Cuota_Compra,Cuota_Cierre_CLV,Probabil
 2026-12-03 04:25:00,401936042,Atlético Nacional vs Independiente Santa Fe (Colombia (Primera A)),[FREE] Over 1.5 Goles,1.38,SIN_CLV,71.3,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,690.0,AUDITADA FT 1-1
 2026-12-03 04:25:00,401936042,Atlético Nacional vs Independiente Santa Fe (Colombia (Primera A)),[FREE] Gol en 2do Tiempo,1.38,SIN_CLV,68.7,🟢 [LUZ VERDE / ALTO VALOR],500.0,Perdida,0.0,AUDITADA FT 1-1
 2026-12-03 04:55:00,401933717,Vancouver Whitecaps vs Real Salt Lake (Usa (Mls)),[VIP] Combo 1X + O1.5,1.46,SIN_CLV,71.2,🟢 [LUZ VERDE / ALTO VALOR],2100.0,Perdida,0.0,AUDITADA FT 0-0
-2026-12-03 04:55:00,401933717,Vancouver Whitecaps vs Real Salt Lake (Usa (Mls)),[VIP] Remates Puerta > 7.5,1.62,1.62,56.1,🟡 [MODERADO / VIGILAR],500.0,Ganada,810.0,AUDITADA FT 0-0
-2026-12-03 04:55:00,401933717,Vancouver Whitecaps vs Real Salt Lake (Usa (Mls)),[FREE] Córners Vancouver White > 4.5,1.28,1.28,77.8,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,640.0,AUDITADA FT 0-0
-2026-12-03 04:55:00,401933717,Vancouver Whitecaps vs Real Salt Lake (Usa (Mls)),[FREE] Remates Puerta > 6.5,1.38,1.38,67.0,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 0-0
+2026-12-03 04:55:00,401933717,Vancouver Whitecaps vs Real Salt Lake (Usa (Mls)),[VIP] Remates Puerta > 7.5,1.62,PENDIENTE_CLV,56.1,🟡 [MODERADO / VIGILAR],500.0,Pendiente,0.0,AUDITANDO
+2026-12-03 04:55:00,401933717,Vancouver Whitecaps vs Real Salt Lake (Usa (Mls)),[FREE] Córners Vancouver White > 4.5,1.28,PENDIENTE_CLV,77.8,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0.0,AUDITANDO
+2026-12-03 04:55:00,401933717,Vancouver Whitecaps vs Real Salt Lake (Usa (Mls)),[FREE] Remates Puerta > 6.5,1.38,PENDIENTE_CLV,67.0,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0.0,AUDITANDO
 2026-12-03 05:55:00,401933715,San Jose Earthquakes vs Houston Dynamo FC (Usa (Mls)),[VIP] Gol en 1T,1.39,SIN_CLV,72.6,🟢 [LUZ VERDE / ALTO VALOR],600.0,Ganada,834.0,AUDITADA FT 3-1
 2026-12-03 05:55:00,401933715,San Jose Earthquakes vs Houston Dynamo FC (Usa (Mls)),[VIP] Remates Puerta > 7.5,1.62,SIN_CLV,59.9,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,810.0,AUDITADA FT 3-1
 2026-12-03 05:55:00,401933715,San Jose Earthquakes vs Houston Dynamo FC (Usa (Mls)),[FREE] Córners > 7.5,1.38,SIN_CLV,66.8,🟢 [VALOR ALTO / OPERABLE],500.0,Perdida,0.0,AUDITADA FT 3-1
 2026-12-03 05:55:00,401933715,San Jose Earthquakes vs Houston Dynamo FC (Usa (Mls)),[FREE] Remates Puerta > 6.5,1.38,SIN_CLV,70.6,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,690.0,AUDITADA FT 3-1
-2026-12-03 17:35:00,401900440,Al Shabab vs Al Ettifaq (Arabia Saudita (Saudi Pro League)),[VIP] Combo 1X + O1.5,1.59,1.59,64.2,🟢 [VALOR ALTO / OPERABLE],900.0,Perdida,0.0,AUDITADA FT 1-0
-2026-12-03 17:35:00,401900440,Al Shabab vs Al Ettifaq (Arabia Saudita (Saudi Pro League)),[VIP] Córners > 8.5,1.62,1.62,55.2,🟡 [MODERADO / VIGILAR],500.0,Ganada,810.0,AUDITADA FT 1-0
-2026-12-03 17:35:00,401900440,Al Shabab vs Al Ettifaq (Arabia Saudita (Saudi Pro League)),[FREE] Doble Oport. 1X,1.24,1.24,84.6,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Ganada,6200.0,AUDITADA FT 1-0
-2026-12-03 17:35:00,401900440,Al Shabab vs Al Ettifaq (Arabia Saudita (Saudi Pro League)),[FREE] Gol en 1T,1.34,1.34,73.7,🟢 [LUZ VERDE / ALTO VALOR],500.0,Perdida,0.0,AUDITADA FT 1-0
-2026-12-03 17:40:00,401900864,Al Taawoun vs Abha (Arabia Saudita (Saudi Pro League)),[VIP] Combo 1X + U4.5,1.46,1.46,70.4,🟢 [LUZ VERDE / ALTO VALOR],1500.0,Ganada,2190.0,AUDITADA FT 2-1
-2026-12-03 17:40:00,401900864,Al Taawoun vs Abha (Arabia Saudita (Saudi Pro League)),[VIP] Faltas Totales > 21.5,1.62,1.62,57.2,🟡 [MODERADO / VIGILAR],500.0,Ganada,810.0,AUDITADA FT 2-1
-2026-12-03 17:40:00,401900864,Al Taawoun vs Abha (Arabia Saudita (Saudi Pro League)),[FREE] Total Menos de 3.5 (Under),1.28,1.28,79.3,🟢 [LUZ VERDE / ALTO VALOR],1300.0,Ganada,1664.0,AUDITADA FT 2-1
-2026-12-03 17:40:00,401900864,Al Taawoun vs Abha (Arabia Saudita (Saudi Pro League)),[FREE] Córners Al Taawoun > 4.5,1.38,1.38,68.9,🟢 [LUZ VERDE / ALTO VALOR],500.0,Perdida,0.0,AUDITADA FT 2-1
-2026-12-03 20:25:00,401900867,Al Hilal vs Al Diriyah (Arabia Saudita (Saudi Pro League)),[VIP] Victoria Al Hilal,1.39,1.39,72.5,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,695.0,AUDITADA FT 3-0
-2026-12-03 20:25:00,401900867,Al Hilal vs Al Diriyah (Arabia Saudita (Saudi Pro League)),[VIP] Goles Al Hilal > 1.5,1.48,1.48,68.1,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,740.0,AUDITADA FT 3-0
-2026-12-03 20:25:00,401900867,Al Hilal vs Al Diriyah (Arabia Saudita (Saudi Pro League)),[FREE] Córners Al Hilal > 4.5,1.38,1.38,68.1,🟢 [LUZ VERDE / ALTO VALOR],500.0,Perdida,0.0,AUDITADA FT 3-0
-2026-12-03 20:25:00,401900867,Al Hilal vs Al Diriyah (Arabia Saudita (Saudi Pro League)),[FREE] Over 1.5 Goles,1.38,1.38,70.3,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,690.0,AUDITADA FT 3-0
-2026-12-03 20:55:00,401936409,Atlético Paso vs Sevilla (España (Copa Del Rey)),[VIP] Gol en 2do Tiempo,1.44,1.44,70.2,🟢 [LUZ VERDE / ALTO VALOR],600.0,Ganada,864.0,AUDITADA FT 1-8
-2026-12-03 20:55:00,401936409,Atlético Paso vs Sevilla (España (Copa Del Rey)),[VIP] Goles Sevilla > 0.5,1.24,1.24,85.3,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Ganada,6200.0,AUDITADA FT 1-8
-2026-12-03 20:55:00,401936409,Atlético Paso vs Sevilla (España (Copa Del Rey)),[FREE] Tarjetas > 3.5,1.36,1.36,71.9,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,680.0,AUDITADA FT 1-8
-2026-12-03 20:55:00,401936409,Atlético Paso vs Sevilla (España (Copa Del Rey)),[FREE] Remates Puerta > 4.5,1.38,1.38,60.4,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 1-8
-2026-12-03 20:55:00,401936420,Real Ávila vs Getafe (España (Copa Del Rey)),[VIP] Tarjetas > 5.5,1.38,1.38,73.6,🟢 [LUZ VERDE / ALTO VALOR],1000.0,Ganada,1380.0,AUDITADA FT 1-0
-2026-12-03 20:55:00,401936420,Real Ávila vs Getafe (España (Copa Del Rey)),[VIP] Gol en 2do Tiempo,1.62,1.62,63.0,🟢 [VALOR ALTO / OPERABLE],800.0,Ganada,1296.0,AUDITADA FT 1-0
-2026-12-03 20:55:00,401936420,Real Ávila vs Getafe (España (Copa Del Rey)),[FREE] Over 1.5 Goles,1.38,1.38,61.3,🟢 [VALOR ALTO / OPERABLE],500.0,Perdida,0.0,AUDITADA FT 1-0
-2026-12-03 20:55:00,401936420,Real Ávila vs Getafe (España (Copa Del Rey)),[FREE] Remates Puerta > 4.5,1.38,1.38,60.4,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 1-0
-2026-12-03 22:55:00,401936418,Amorebieta vs Osasuna (España (Copa Del Rey)),[VIP] Gol en 2do Tiempo,1.49,1.49,67.6,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,745.0,AUDITADA FT 0-3
-2026-12-03 22:55:00,401936418,Amorebieta vs Osasuna (España (Copa Del Rey)),[VIP] Doble Oport. X2,1.25,1.25,79.2,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,625.0,AUDITADA FT 0-3
-2026-12-03 22:55:00,401936418,Amorebieta vs Osasuna (España (Copa Del Rey)),[FREE] Over 1.5 Goles,1.38,1.38,68.0,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,690.0,AUDITADA FT 0-3
-2026-12-03 22:55:00,401936418,Amorebieta vs Osasuna (España (Copa Del Rey)),[FREE] Remates Puerta > 4.5,1.38,1.38,60.4,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 0-3
-2026-12-03 22:55:00,401936407,Coria vs Málaga (España (Copa Del Rey)),[VIP] Gol en 2do Tiempo,1.6,1.60,63.0,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,800.0,AUDITADA FT 0-2
-2026-12-03 22:55:00,401936407,Coria vs Málaga (España (Copa Del Rey)),[VIP] Tarjetas > 5.5,1.62,1.62,54.3,🟡 [MODERADO / VIGILAR],500.0,Perdida,0.0,AUDITADA FT 0-2
-2026-12-03 22:55:00,401936407,Coria vs Málaga (España (Copa Del Rey)),[FREE] Over 1.5 Goles,1.38,1.38,62.6,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 0-2
-2026-12-03 22:55:00,401936407,Coria vs Málaga (España (Copa Del Rey)),[FREE] Remates Puerta > 4.5,1.38,1.38,60.4,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 0-2
-2026-12-03 22:55:00,401936410,Real Jaen CF vs Valencia (España (Copa Del Rey)),[VIP] Tarjetas > 5.5,1.54,1.54,65.4,🟢 [VALOR ALTO / OPERABLE],500.0,Perdida,0.0,AUDITADA FT 0-2
-2026-12-03 22:55:00,401936410,Real Jaen CF vs Valencia (España (Copa Del Rey)),[VIP] Gol en 2do Tiempo,1.62,1.62,61.8,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,810.0,AUDITADA FT 0-2
-2026-12-03 22:55:00,401936410,Real Jaen CF vs Valencia (España (Copa Del Rey)),[FREE] Over 1.5 Goles,1.38,1.38,64.1,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 0-2
-2026-12-03 22:55:00,401936410,Real Jaen CF vs Valencia (España (Copa Del Rey)),[FREE] Remates Puerta > 4.5,1.38,1.38,60.4,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 0-2
-2026-12-03 22:55:00,401878749,Tottenham Hotspur vs Fulham (Inglaterra (Premier)),[VIP] Combo 1X + U3.5,1.46,1.46,71.6,🟢 [LUZ VERDE / ALTO VALOR],2500.0,Ganada,3650.0,AUDITADA FT 1-1
-2026-12-03 22:55:00,401878749,Tottenham Hotspur vs Fulham (Inglaterra (Premier)),[VIP] Córners > 8.5,1.62,1.62,59.9,🟢 [VALOR ALTO / OPERABLE],500.0,Perdida,0.0,AUDITADA FT 1-1
-2026-12-03 22:55:00,401878749,Tottenham Hotspur vs Fulham (Inglaterra (Premier)),[FREE] Doble Oport. 1X,1.2,1.20,82.8,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,600.0,AUDITADA FT 1-1
-2026-12-03 22:55:00,401878749,Tottenham Hotspur vs Fulham (Inglaterra (Premier)),[FREE] Gol en 2do Tiempo,1.38,1.38,56.2,🟡 [MODERADO / VIGILAR],500.0,Ganada,690.0,AUDITADA FT 1-1
-2026-12-03 22:55:00,401912261,Juventus vs Sassuolo (Italia (Coppa Italia)),[VIP] Victoria Juventus,1.42,1.42,71.4,🟢 [LUZ VERDE / ALTO VALOR],800.0,Ganada,1136.0,AUDITADA FT 2-1
-2026-12-03 22:55:00,401912261,Juventus vs Sassuolo (Italia (Coppa Italia)),[VIP] Córners Juventus > 4.5,1.43,1.43,70.6,🟢 [LUZ VERDE / ALTO VALOR],600.0,Perdida,0.0,AUDITADA FT 2-1
-2026-12-03 22:55:00,401912261,Juventus vs Sassuolo (Italia (Coppa Italia)),[FREE] Over 1.5 Goles,1.31,1.31,75.5,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,655.0,AUDITADA FT 2-1
-2026-12-03 22:55:00,401912261,Juventus vs Sassuolo (Italia (Coppa Italia)),[FREE] Remates Puerta > 6.5,1.38,1.38,68.0,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,690.0,AUDITADA FT 2-1
-2026-12-04 15:35:00,401900863,Neom SC vs Al Kholood (Arabia Saudita (Saudi Pro League)),[VIP] Victoria Neom SC,1.45,1.45,69.9,🟢 [LUZ VERDE / ALTO VALOR],800.0,Perdida,0.0,AUDITADA FT 1-3
-2026-12-04 15:35:00,401900863,Neom SC vs Al Kholood (Arabia Saudita (Saudi Pro League)),[VIP] Goles Neom SC > 1.5,1.52,1.52,66.3,🟢 [VALOR ALTO / OPERABLE],500.0,Perdida,0.0,AUDITADA FT 1-3
-2026-12-04 15:35:00,401900863,Neom SC vs Al Kholood (Arabia Saudita (Saudi Pro League)),[FREE] Over 1.5 Goles,1.35,1.35,73.5,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,675.0,AUDITADA FT 1-3
-2026-12-04 15:35:00,401900863,Neom SC vs Al Kholood (Arabia Saudita (Saudi Pro League)),[FREE] Faltas Totales > 19.5,1.38,1.38,63.8,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 1-3
-2026-12-04 15:50:00,401900866,Al Khaleej vs Al Ittihad (Arabia Saudita (Saudi Pro League)),[VIP] Combo X2 + O1.5,1.47,1.47,68.7,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,735.0,AUDITADA FT 2-2
-2026-12-04 15:50:00,401900866,Al Khaleej vs Al Ittihad (Arabia Saudita (Saudi Pro League)),[VIP] Goles Al Ittihad > 0.5,1.24,1.24,87.0,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Ganada,6200.0,AUDITADA FT 2-2
-2026-12-04 15:50:00,401900866,Al Khaleej vs Al Ittihad (Arabia Saudita (Saudi Pro League)),[FREE] Doble Oport. X2,1.17,1.17,80.1,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,585.0,AUDITADA FT 2-2
-2026-12-04 15:50:00,401900866,Al Khaleej vs Al Ittihad (Arabia Saudita (Saudi Pro League)),[FREE] Remates Puerta > 5.5,1.38,1.38,65.4,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 2-2
+2026-12-03 17:35:00,401900440,Al Shabab vs Al Ettifaq (Arabia Saudita (Saudi Pro League)),[VIP] Combo 1X + O1.5,1.59,SIN_CLV,64.2,🟢 [VALOR ALTO / OPERABLE],900.0,Perdida,0.0,AUDITADA FT 1-0
+2026-12-03 17:35:00,401900440,Al Shabab vs Al Ettifaq (Arabia Saudita (Saudi Pro League)),[VIP] Córners > 8.5,1.62,SIN_CLV,55.2,🟡 [MODERADO / VIGILAR],500.0,Ganada,810.0,AUDITADA FT 1-0
+2026-12-03 17:35:00,401900440,Al Shabab vs Al Ettifaq (Arabia Saudita (Saudi Pro League)),[FREE] Doble Oport. 1X,1.24,SIN_CLV,84.6,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Ganada,6200.0,AUDITADA FT 1-0
+2026-12-03 17:35:00,401900440,Al Shabab vs Al Ettifaq (Arabia Saudita (Saudi Pro League)),[FREE] Gol en 1T,1.34,SIN_CLV,73.7,🟢 [LUZ VERDE / ALTO VALOR],500.0,Perdida,0.0,AUDITADA FT 1-0
+2026-12-03 17:40:00,401900864,Al Taawoun vs Abha (Arabia Saudita (Saudi Pro League)),[VIP] Combo 1X + U4.5,1.46,SIN_CLV,70.4,🟢 [LUZ VERDE / ALTO VALOR],1500.0,Ganada,2190.0,AUDITADA FT 2-1
+2026-12-03 17:40:00,401900864,Al Taawoun vs Abha (Arabia Saudita (Saudi Pro League)),[VIP] Faltas Totales > 21.5,1.62,SIN_CLV,57.2,🟡 [MODERADO / VIGILAR],500.0,Ganada,810.0,AUDITADA FT 2-1
+2026-12-03 17:40:00,401900864,Al Taawoun vs Abha (Arabia Saudita (Saudi Pro League)),[FREE] Total Menos de 3.5 (Under),1.28,SIN_CLV,79.3,🟢 [LUZ VERDE / ALTO VALOR],1300.0,Ganada,1664.0,AUDITADA FT 2-1
+2026-12-03 17:40:00,401900864,Al Taawoun vs Abha (Arabia Saudita (Saudi Pro League)),[FREE] Córners Al Taawoun > 4.5,1.38,SIN_CLV,68.9,🟢 [LUZ VERDE / ALTO VALOR],500.0,Perdida,0.0,AUDITADA FT 2-1
+2026-12-03 20:25:00,401900867,Al Hilal vs Al Diriyah (Arabia Saudita (Saudi Pro League)),[VIP] Victoria Al Hilal,1.39,SIN_CLV,72.5,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,695.0,AUDITADA FT 3-0
+2026-12-03 20:25:00,401900867,Al Hilal vs Al Diriyah (Arabia Saudita (Saudi Pro League)),[VIP] Goles Al Hilal > 1.5,1.48,SIN_CLV,68.1,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,740.0,AUDITADA FT 3-0
+2026-12-03 20:25:00,401900867,Al Hilal vs Al Diriyah (Arabia Saudita (Saudi Pro League)),[FREE] Córners Al Hilal > 4.5,1.38,PENDIENTE_CLV,68.1,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0.0,AUDITANDO
+2026-12-03 20:25:00,401900867,Al Hilal vs Al Diriyah (Arabia Saudita (Saudi Pro League)),[FREE] Over 1.5 Goles,1.38,SIN_CLV,70.3,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,690.0,AUDITADA FT 3-0
+2026-12-03 20:55:00,401936409,Atlético Paso vs Sevilla (España (Copa Del Rey)),[VIP] Gol en 2do Tiempo,1.44,SIN_CLV,70.2,🟢 [LUZ VERDE / ALTO VALOR],600.0,Ganada,864.0,AUDITADA FT 1-8
+2026-12-03 20:55:00,401936409,Atlético Paso vs Sevilla (España (Copa Del Rey)),[VIP] Goles Sevilla > 0.5,1.24,SIN_CLV,85.3,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Ganada,6200.0,AUDITADA FT 1-8
+2026-12-03 20:55:00,401936409,Atlético Paso vs Sevilla (España (Copa Del Rey)),[FREE] Tarjetas > 3.5,1.36,SIN_CLV,71.9,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,680.0,AUDITADA FT 1-8
+2026-12-03 20:55:00,401936409,Atlético Paso vs Sevilla (España (Copa Del Rey)),[FREE] Remates Puerta > 4.5,1.38,SIN_CLV,60.4,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 1-8
+2026-12-03 20:55:00,401936420,Real Ávila vs Getafe (España (Copa Del Rey)),[VIP] Tarjetas > 5.5,1.38,SIN_CLV,73.6,🟢 [LUZ VERDE / ALTO VALOR],1000.0,Ganada,1380.0,AUDITADA FT 1-0
+2026-12-03 20:55:00,401936420,Real Ávila vs Getafe (España (Copa Del Rey)),[VIP] Gol en 2do Tiempo,1.62,SIN_CLV,63.0,🟢 [VALOR ALTO / OPERABLE],800.0,Ganada,1296.0,AUDITADA FT 1-0
+2026-12-03 20:55:00,401936420,Real Ávila vs Getafe (España (Copa Del Rey)),[FREE] Over 1.5 Goles,1.38,SIN_CLV,61.3,🟢 [VALOR ALTO / OPERABLE],500.0,Perdida,0.0,AUDITADA FT 1-0
+2026-12-03 20:55:00,401936420,Real Ávila vs Getafe (España (Copa Del Rey)),[FREE] Remates Puerta > 4.5,1.38,SIN_CLV,60.4,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 1-0
+2026-12-03 22:55:00,401936418,Amorebieta vs Osasuna (España (Copa Del Rey)),[VIP] Gol en 2do Tiempo,1.49,SIN_CLV,67.6,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,745.0,AUDITADA FT 0-3
+2026-12-03 22:55:00,401936418,Amorebieta vs Osasuna (España (Copa Del Rey)),[VIP] Doble Oport. X2,1.25,SIN_CLV,79.2,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,625.0,AUDITADA FT 0-3
+2026-12-03 22:55:00,401936418,Amorebieta vs Osasuna (España (Copa Del Rey)),[FREE] Over 1.5 Goles,1.38,SIN_CLV,68.0,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,690.0,AUDITADA FT 0-3
+2026-12-03 22:55:00,401936418,Amorebieta vs Osasuna (España (Copa Del Rey)),[FREE] Remates Puerta > 4.5,1.38,SIN_CLV,60.4,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 0-3
+2026-12-03 22:55:00,401936407,Coria vs Málaga (España (Copa Del Rey)),[VIP] Gol en 2do Tiempo,1.6,SIN_CLV,63.0,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,800.0,AUDITADA FT 0-2
+2026-12-03 22:55:00,401936407,Coria vs Málaga (España (Copa Del Rey)),[VIP] Tarjetas > 5.5,1.62,SIN_CLV,54.3,🟡 [MODERADO / VIGILAR],500.0,Perdida,0.0,AUDITADA FT 0-2
+2026-12-03 22:55:00,401936407,Coria vs Málaga (España (Copa Del Rey)),[FREE] Over 1.5 Goles,1.38,SIN_CLV,62.6,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 0-2
+2026-12-03 22:55:00,401936407,Coria vs Málaga (España (Copa Del Rey)),[FREE] Remates Puerta > 4.5,1.38,SIN_CLV,60.4,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 0-2
+2026-12-03 22:55:00,401936410,Real Jaen CF vs Valencia (España (Copa Del Rey)),[VIP] Tarjetas > 5.5,1.54,SIN_CLV,65.4,🟢 [VALOR ALTO / OPERABLE],500.0,Perdida,0.0,AUDITADA FT 0-2
+2026-12-03 22:55:00,401936410,Real Jaen CF vs Valencia (España (Copa Del Rey)),[VIP] Gol en 2do Tiempo,1.62,SIN_CLV,61.8,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,810.0,AUDITADA FT 0-2
+2026-12-03 22:55:00,401936410,Real Jaen CF vs Valencia (España (Copa Del Rey)),[FREE] Over 1.5 Goles,1.38,SIN_CLV,64.1,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 0-2
+2026-12-03 22:55:00,401936410,Real Jaen CF vs Valencia (España (Copa Del Rey)),[FREE] Remates Puerta > 4.5,1.38,SIN_CLV,60.4,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 0-2
+2026-12-03 22:55:00,401878749,Tottenham Hotspur vs Fulham (Inglaterra (Premier)),[VIP] Combo 1X + U3.5,1.46,SIN_CLV,71.6,🟢 [LUZ VERDE / ALTO VALOR],2500.0,Ganada,3650.0,AUDITADA FT 1-1
+2026-12-03 22:55:00,401878749,Tottenham Hotspur vs Fulham (Inglaterra (Premier)),[VIP] Córners > 8.5,1.62,SIN_CLV,59.9,🟢 [VALOR ALTO / OPERABLE],500.0,Perdida,0.0,AUDITADA FT 1-1
+2026-12-03 22:55:00,401878749,Tottenham Hotspur vs Fulham (Inglaterra (Premier)),[FREE] Doble Oport. 1X,1.2,SIN_CLV,82.8,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,600.0,AUDITADA FT 1-1
+2026-12-03 22:55:00,401878749,Tottenham Hotspur vs Fulham (Inglaterra (Premier)),[FREE] Gol en 2do Tiempo,1.38,SIN_CLV,56.2,🟡 [MODERADO / VIGILAR],500.0,Ganada,690.0,AUDITADA FT 1-1
+2026-12-03 22:55:00,401912261,Juventus vs Sassuolo (Italia (Coppa Italia)),[VIP] Victoria Juventus,1.42,SIN_CLV,71.4,🟢 [LUZ VERDE / ALTO VALOR],800.0,Ganada,1136.0,AUDITADA FT 2-1
+2026-12-03 22:55:00,401912261,Juventus vs Sassuolo (Italia (Coppa Italia)),[VIP] Córners Juventus > 4.5,1.43,SIN_CLV,70.6,🟢 [LUZ VERDE / ALTO VALOR],600.0,Perdida,0.0,AUDITADA FT 2-1
+2026-12-03 22:55:00,401912261,Juventus vs Sassuolo (Italia (Coppa Italia)),[FREE] Over 1.5 Goles,1.31,SIN_CLV,75.5,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,655.0,AUDITADA FT 2-1
+2026-12-03 22:55:00,401912261,Juventus vs Sassuolo (Italia (Coppa Italia)),[FREE] Remates Puerta > 6.5,1.38,SIN_CLV,68.0,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,690.0,AUDITADA FT 2-1
+2026-12-04 15:35:00,401900863,Neom SC vs Al Kholood (Arabia Saudita (Saudi Pro League)),[VIP] Victoria Neom SC,1.45,SIN_CLV,69.9,🟢 [LUZ VERDE / ALTO VALOR],800.0,Perdida,0.0,AUDITADA FT 1-3
+2026-12-04 15:35:00,401900863,Neom SC vs Al Kholood (Arabia Saudita (Saudi Pro League)),[VIP] Goles Neom SC > 1.5,1.52,SIN_CLV,66.3,🟢 [VALOR ALTO / OPERABLE],500.0,Perdida,0.0,AUDITADA FT 1-3
+2026-12-04 15:35:00,401900863,Neom SC vs Al Kholood (Arabia Saudita (Saudi Pro League)),[FREE] Over 1.5 Goles,1.35,SIN_CLV,73.5,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,675.0,AUDITADA FT 1-3
+2026-12-04 15:35:00,401900863,Neom SC vs Al Kholood (Arabia Saudita (Saudi Pro League)),[FREE] Faltas Totales > 19.5,1.38,SIN_CLV,63.8,🟢 [VALOR ALTO / OPERABLE],500.0,Ganada,690.0,AUDITADA FT 1-3
+2026-12-04 15:50:00,401900866,Al Khaleej vs Al Ittihad (Arabia Saudita (Saudi Pro League)),[VIP] Combo X2 + O1.5,1.47,SIN_CLV,68.7,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,735.0,AUDITADA FT 2-2
+2026-12-04 15:50:00,401900866,Al Khaleej vs Al Ittihad (Arabia Saudita (Saudi Pro League)),[VIP] Goles Al Ittihad > 0.5,1.24,SIN_CLV,87.0,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Ganada,6200.0,AUDITADA FT 2-2
+2026-12-04 15:50:00,401900866,Al Khaleej vs Al Ittihad (Arabia Saudita (Saudi Pro League)),[FREE] Doble Oport. X2,1.17,SIN_CLV,80.1,🟢 [LUZ VERDE / ALTO VALOR],500.0,Ganada,585.0,AUDITADA FT 2-2
+2026-12-04 15:50:00,401900866,Al Khaleej vs Al Ittihad (Arabia Saudita (Saudi Pro League)),[FREE] Remates Puerta > 5.5,1.38,PENDIENTE_CLV,65.4,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0.0,AUDITANDO
 2026-12-04 18:10:00,401900869,Al Ahli vs Al Faisaly (Arabia Saudita (Saudi Pro League)),[VIP] Combo 1X + O1.5,1.46,PENDIENTE_CLV,72.0,🟢 [LUZ VERDE / ALTO VALOR],2800.0,Pendiente,0.0,AUDITANDO
 2026-12-04 18:10:00,401900869,Al Ahli vs Al Faisaly (Arabia Saudita (Saudi Pro League)),[VIP] Goles Al Ahli > 0.5,1.24,PENDIENTE_CLV,89.0,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0.0,AUDITANDO
 2026-12-04 18:10:00,401900869,Al Ahli vs Al Faisaly (Arabia Saudita (Saudi Pro League)),[FREE] Doble Oport. 1X,1.28,PENDIENTE_CLV,85.0,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0.0,AUDITANDO
@@ -4454,3 +4454,187 @@ Fecha_Registro,ID_Partido,Partido,Mercado,Cuota_Compra,Cuota_Cierre_CLV,Probabil
 2026-12-04 23:10:00,401885376,Sporting CP vs Maritimo (Portugal (Primeira Liga)),[VIP] Gol en 2do Tiempo,1.43,PENDIENTE_CLV,70.8,🟢 [LUZ VERDE / ALTO VALOR],700.0,Pendiente,0.0,AUDITANDO
 2026-12-04 23:10:00,401885376,Sporting CP vs Maritimo (Portugal (Primeira Liga)),[FREE] Remates Puerta > 6.5,1.38,PENDIENTE_CLV,67.5,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0.0,AUDITANDO
 2026-12-04 23:10:00,401885376,Sporting CP vs Maritimo (Portugal (Primeira Liga)),[FREE] Faltas Totales > 20.5,1.33,PENDIENTE_CLV,74.2,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0.0,AUDITANDO
+2026-12-05 15:10:00,401900868,Al Fayha vs Al Fateh (Arabia Saudita (Saudi Pro League)),[VIP] Combo 1X + O1.5,1.57,PENDIENTE_CLV,64.9,🟢 [VALOR ALTO / OPERABLE],800.0,Pendiente,0,AUDITANDO
+2026-12-05 15:10:00,401900868,Al Fayha vs Al Fateh (Arabia Saudita (Saudi Pro League)),[VIP] Córners > 8.5,1.68,PENDIENTE_CLV,54.1,🟡 [MODERADO / VIGILAR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 15:10:00,401900868,Al Fayha vs Al Fateh (Arabia Saudita (Saudi Pro League)),[FREE] Doble Oport. 1X,1.45,PENDIENTE_CLV,84.5,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-05 15:10:00,401900868,Al Fayha vs Al Fateh (Arabia Saudita (Saudi Pro League)),[FREE] Over 1.5 Goles,1.37,PENDIENTE_CLV,72.2,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 15:25:00,401879213,Chelsea vs Liverpool (Inglaterra (Premier)),[VIP] Over 2.5 Goles,1.68,PENDIENTE_CLV,60.3,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 15:25:00,401879213,Chelsea vs Liverpool (Inglaterra (Premier)),[VIP] Ambos Marcan (BTTS),1.45,PENDIENTE_CLV,68.0,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 15:25:00,401879213,Chelsea vs Liverpool (Inglaterra (Premier)),[FREE] Córners > 7.5,1.41,PENDIENTE_CLV,70.2,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 15:25:00,401879213,Chelsea vs Liverpool (Inglaterra (Premier)),[FREE] Remates Puerta > 7.5,1.42,PENDIENTE_CLV,68.4,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 15:55:00,401882780,Racing Santander vs Deportivo (España (Laliga)),[VIP] Combo 1X + O1.5,1.59,PENDIENTE_CLV,64.0,🟢 [VALOR ALTO / OPERABLE],700.0,Pendiente,0,AUDITANDO
+2026-12-05 15:55:00,401882780,Racing Santander vs Deportivo (España (Laliga)),[VIP] Remates Puerta > 8.5,1.68,PENDIENTE_CLV,57.5,🟡 [MODERADO / VIGILAR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 15:55:00,401882780,Racing Santander vs Deportivo (España (Laliga)),[FREE] Over 1.5 Goles,1.3,PENDIENTE_CLV,77.0,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 15:55:00,401882780,Racing Santander vs Deportivo (España (Laliga)),[FREE] Doble Oport. 1X,1.43,PENDIENTE_CLV,79.0,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-05 15:55:00,401883096,Real Sociedad II vs Leganés (España (Segunda)),[VIP] Gol en 2do Tiempo,1.48,PENDIENTE_CLV,73.3,🟢 [LUZ VERDE / ALTO VALOR],4400.0,Pendiente,0,AUDITANDO
+2026-12-05 15:55:00,401883096,Real Sociedad II vs Leganés (España (Segunda)),[VIP] Córners > 8.5,1.68,PENDIENTE_CLV,54.4,🟡 [MODERADO / VIGILAR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 15:55:00,401883096,Real Sociedad II vs Leganés (España (Segunda)),[FREE] Faltas Totales > 22.5,1.38,PENDIENTE_CLV,72.0,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 15:55:00,401883096,Real Sociedad II vs Leganés (España (Segunda)),[FREE] Over 1.5 Goles,1.42,PENDIENTE_CLV,66.5,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 16:55:00,401874975,Monza vs Como (Italia (Serie A)),[VIP] Combo X2 + O1.5,1.54,PENDIENTE_CLV,70.5,🟢 [LUZ VERDE / ALTO VALOR],4000.0,Pendiente,0,AUDITANDO
+2026-12-05 16:55:00,401874975,Monza vs Como (Italia (Serie A)),[VIP] Gol en 1T,1.48,PENDIENTE_CLV,77.0,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-05 16:55:00,401874975,Monza vs Como (Italia (Serie A)),[FREE] Doble Oport. X2,1.3,PENDIENTE_CLV,79.9,🟢 [LUZ VERDE / ALTO VALOR],3200.0,Pendiente,0,AUDITANDO
+2026-12-05 16:55:00,401874975,Monza vs Como (Italia (Serie A)),[FREE] Remates Puerta > 6.5,1.42,PENDIENTE_CLV,62.1,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:25:00,401884712,1. FC Union Berlin vs Hamburg SV (Alemania (Bundesliga)),[VIP] Gol en 1T,1.48,PENDIENTE_CLV,73.2,🟢 [LUZ VERDE / ALTO VALOR],4300.0,Pendiente,0,AUDITANDO
+2026-12-05 17:25:00,401884712,1. FC Union Berlin vs Hamburg SV (Alemania (Bundesliga)),[VIP] Remates Puerta > 7.5,1.68,PENDIENTE_CLV,60.8,🟢 [VALOR ALTO / OPERABLE],800.0,Pendiente,0,AUDITANDO
+2026-12-05 17:25:00,401884712,1. FC Union Berlin vs Hamburg SV (Alemania (Bundesliga)),[FREE] Gol en 2do Tiempo,1.3,PENDIENTE_CLV,81.2,🟢 [LUZ VERDE / ALTO VALOR],4600.0,Pendiente,0,AUDITANDO
+2026-12-05 17:25:00,401884712,1. FC Union Berlin vs Hamburg SV (Alemania (Bundesliga)),[FREE] Remates Puerta > 6.5,1.4,PENDIENTE_CLV,70.8,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:25:00,401884716,Bayer Leverkusen vs Borussia Mönchengladbach (Alemania (Bundesliga)),[VIP] Victoria Bayer Leverk,1.48,PENDIENTE_CLV,72.5,🟢 [LUZ VERDE / ALTO VALOR],3800.0,Pendiente,0,AUDITANDO
+2026-12-05 17:25:00,401884716,Bayer Leverkusen vs Borussia Mönchengladbach (Alemania (Bundesliga)),[VIP] Goles Bayer Leverk > 1.5,1.5,PENDIENTE_CLV,68.7,🟢 [LUZ VERDE / ALTO VALOR],1500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:25:00,401884716,Bayer Leverkusen vs Borussia Mönchengladbach (Alemania (Bundesliga)),[FREE] Over 1.5 Goles,1.32,PENDIENTE_CLV,75.2,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:25:00,401884716,Bayer Leverkusen vs Borussia Mönchengladbach (Alemania (Bundesliga)),[FREE] Córners Bayer Leverkuse > 4.5,1.42,PENDIENTE_CLV,68.3,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:25:00,401884713,FC Augsburg vs FC Cologne (Alemania (Bundesliga)),[VIP] Sin Empate FC Augsburg,1.5,PENDIENTE_CLV,69.1,🟢 [LUZ VERDE / ALTO VALOR],1800.0,Pendiente,0,AUDITANDO
+2026-12-05 17:25:00,401884713,FC Augsburg vs FC Cologne (Alemania (Bundesliga)),[VIP] Over 2.5 Goles,1.68,PENDIENTE_CLV,59.4,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:25:00,401884713,FC Augsburg vs FC Cologne (Alemania (Bundesliga)),[FREE] Gol en 1T,1.3,PENDIENTE_CLV,81.0,🟢 [LUZ VERDE / ALTO VALOR],4400.0,Pendiente,0,AUDITANDO
+2026-12-05 17:25:00,401884713,FC Augsburg vs FC Cologne (Alemania (Bundesliga)),[FREE] Remates Puerta > 7.5,1.42,PENDIENTE_CLV,68.6,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:25:00,401884717,RB Leipzig vs Mainz (Alemania (Bundesliga)),[VIP] Combo 1X + O1.5,1.54,PENDIENTE_CLV,71.9,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-05 17:25:00,401884717,RB Leipzig vs Mainz (Alemania (Bundesliga)),[VIP] Remates Puerta > 7.5,1.68,PENDIENTE_CLV,55.6,🟡 [MODERADO / VIGILAR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:25:00,401884717,RB Leipzig vs Mainz (Alemania (Bundesliga)),[FREE] Over 1.5 Goles,1.3,PENDIENTE_CLV,76.0,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:25:00,401884717,RB Leipzig vs Mainz (Alemania (Bundesliga)),[FREE] Remates Puerta > 6.5,1.42,PENDIENTE_CLV,66.2,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:25:00,401884715,SC Freiburg vs TSG Hoffenheim (Alemania (Bundesliga)),[VIP] Combo 1X + O1.5,1.54,PENDIENTE_CLV,71.9,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-05 17:25:00,401884715,SC Freiburg vs TSG Hoffenheim (Alemania (Bundesliga)),[VIP] Remates Puerta > 7.5,1.68,PENDIENTE_CLV,56.7,🟡 [MODERADO / VIGILAR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:25:00,401884715,SC Freiburg vs TSG Hoffenheim (Alemania (Bundesliga)),[FREE] Gol en 1T,1.3,PENDIENTE_CLV,77.4,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:25:00,401884715,SC Freiburg vs TSG Hoffenheim (Alemania (Bundesliga)),[FREE] Córners > 7.5,1.42,PENDIENTE_CLV,65.3,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:35:00,401900865,Al Riyadh vs Al Hazem (Arabia Saudita (Saudi Pro League)),[VIP] Gol en 1T,1.49,PENDIENTE_CLV,68.4,🟢 [LUZ VERDE / ALTO VALOR],1000.0,Pendiente,0,AUDITANDO
+2026-12-05 17:35:00,401900865,Al Riyadh vs Al Hazem (Arabia Saudita (Saudi Pro League)),[VIP] Goles Al Hazem > 0.5,1.5,PENDIENTE_CLV,70.2,🟢 [LUZ VERDE / ALTO VALOR],2700.0,Pendiente,0,AUDITANDO
+2026-12-05 17:35:00,401900865,Al Riyadh vs Al Hazem (Arabia Saudita (Saudi Pro League)),[FREE] Córners > 7.5,1.42,PENDIENTE_CLV,60.0,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:35:00,401900865,Al Riyadh vs Al Hazem (Arabia Saudita (Saudi Pro League)),[FREE] Remates Puerta > 5.5,1.42,PENDIENTE_CLV,61.8,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:55:00,401879216,AFC Bournemouth vs Hull City (Inglaterra (Premier)),[VIP] Gol en 2do Tiempo,1.48,PENDIENTE_CLV,71.1,🟢 [LUZ VERDE / ALTO VALOR],2700.0,Pendiente,0,AUDITANDO
+2026-12-05 17:55:00,401879216,AFC Bournemouth vs Hull City (Inglaterra (Premier)),[VIP] Córners > 8.5,1.68,PENDIENTE_CLV,54.4,🟡 [MODERADO / VIGILAR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:55:00,401879216,AFC Bournemouth vs Hull City (Inglaterra (Premier)),[FREE] Combo 1X + U4.5,1.42,PENDIENTE_CLV,69.7,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:55:00,401879216,AFC Bournemouth vs Hull City (Inglaterra (Premier)),[FREE] Faltas Totales > 19.5,1.42,PENDIENTE_CLV,64.5,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:55:00,401879215,Aston Villa vs Crystal Palace (Inglaterra (Premier)),[VIP] Goles Aston Villa > 1.5,1.54,PENDIENTE_CLV,66.4,🟢 [VALOR ALTO / OPERABLE],1000.0,Pendiente,0,AUDITANDO
+2026-12-05 17:55:00,401879215,Aston Villa vs Crystal Palace (Inglaterra (Premier)),[VIP] Gol en 1T,1.48,PENDIENTE_CLV,77.6,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-05 17:55:00,401879215,Aston Villa vs Crystal Palace (Inglaterra (Premier)),[FREE] Victoria Aston Villa,1.4,PENDIENTE_CLV,70.7,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:55:00,401879215,Aston Villa vs Crystal Palace (Inglaterra (Premier)),[FREE] Remates Puerta > 6.5,1.42,PENDIENTE_CLV,59.7,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:55:00,401879211,Leeds United vs Ipswich Town (Inglaterra (Premier)),[VIP] Goles Leeds United > 1.5,1.54,PENDIENTE_CLV,66.1,🟢 [VALOR ALTO / OPERABLE],800.0,Pendiente,0,AUDITANDO
+2026-12-05 17:55:00,401879211,Leeds United vs Ipswich Town (Inglaterra (Premier)),[VIP] Gol en 1T,1.48,PENDIENTE_CLV,75.8,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-05 17:55:00,401879211,Leeds United vs Ipswich Town (Inglaterra (Premier)),[FREE] Victoria Leeds United,1.4,PENDIENTE_CLV,70.9,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:55:00,401879211,Leeds United vs Ipswich Town (Inglaterra (Premier)),[FREE] Remates Puerta > 6.5,1.42,PENDIENTE_CLV,66.0,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:55:00,401879210,Manchester United vs Coventry City (Inglaterra (Premier)),[VIP] Combo 1X + O1.5,1.54,PENDIENTE_CLV,72.7,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-05 17:55:00,401879210,Manchester United vs Coventry City (Inglaterra (Premier)),[VIP] Remates Puerta > 7.5,1.68,PENDIENTE_CLV,56.1,🟡 [MODERADO / VIGILAR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:55:00,401879210,Manchester United vs Coventry City (Inglaterra (Premier)),[FREE] Over 1.5 Goles,1.32,PENDIENTE_CLV,75.2,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:55:00,401879210,Manchester United vs Coventry City (Inglaterra (Premier)),[FREE] Remates Puerta > 6.5,1.42,PENDIENTE_CLV,66.9,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:55:00,401933797,Grimsby Town vs Oldham Athletic (Inglaterra (Fa Cup)),[VIP] Gol en 1T,1.48,PENDIENTE_CLV,76.3,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-05 17:55:00,401933797,Grimsby Town vs Oldham Athletic (Inglaterra (Fa Cup)),[VIP] Remates Puerta > 7.5,1.68,PENDIENTE_CLV,54.7,🟡 [MODERADO / VIGILAR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:55:00,401933797,Grimsby Town vs Oldham Athletic (Inglaterra (Fa Cup)),[FREE] Córners > 7.5,1.42,PENDIENTE_CLV,64.8,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:55:00,401933797,Grimsby Town vs Oldham Athletic (Inglaterra (Fa Cup)),[FREE] Remates Puerta > 6.5,1.42,PENDIENTE_CLV,64.9,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:55:00,401933800,Wigan Athletic vs Barnsley (Inglaterra (Fa Cup)),[VIP] Sin Empate Wigan Athlet,1.7,PENDIENTE_CLV,65.6,🟢 [VALOR ALTO / OPERABLE],4100.0,Pendiente,0,AUDITANDO
+2026-12-05 17:55:00,401933800,Wigan Athletic vs Barnsley (Inglaterra (Fa Cup)),[VIP] Gol en 2do Tiempo,1.6,PENDIENTE_CLV,63.6,🟢 [VALOR ALTO / OPERABLE],700.0,Pendiente,0,AUDITANDO
+2026-12-05 17:55:00,401933800,Wigan Athletic vs Barnsley (Inglaterra (Fa Cup)),[FREE] Faltas Totales > 19.5,1.42,PENDIENTE_CLV,65.3,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 17:55:00,401933800,Wigan Athletic vs Barnsley (Inglaterra (Fa Cup)),[FREE] Over 1.5 Goles,1.42,PENDIENTE_CLV,64.6,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 18:10:00,401882779,Rayo Vallecano vs Levante (España (Laliga)),[VIP] Combo 1X + O1.5,1.54,PENDIENTE_CLV,67.9,🟢 [VALOR ALTO / OPERABLE],2100.0,Pendiente,0,AUDITANDO
+2026-12-05 18:10:00,401882779,Rayo Vallecano vs Levante (España (Laliga)),[VIP] Córners > 8.5,1.68,PENDIENTE_CLV,54.4,🟡 [MODERADO / VIGILAR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 18:10:00,401882779,Rayo Vallecano vs Levante (España (Laliga)),[FREE] Gol en 1T,1.42,PENDIENTE_CLV,69.6,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 18:10:00,401882779,Rayo Vallecano vs Levante (España (Laliga)),[FREE] Remates Puerta > 5.5,1.34,PENDIENTE_CLV,74.1,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 18:10:00,401882291,CD Sabadell vs Eibar (España (Segunda)),[VIP] Gol en 2do Tiempo,1.65,PENDIENTE_CLV,62.0,🟢 [VALOR ALTO / OPERABLE],900.0,Pendiente,0,AUDITANDO
+2026-12-05 18:10:00,401882291,CD Sabadell vs Eibar (España (Segunda)),[VIP] Faltas Totales > 23.5,1.52,PENDIENTE_CLV,67.3,🟢 [VALOR ALTO / OPERABLE],1100.0,Pendiente,0,AUDITANDO
+2026-12-05 18:10:00,401882291,CD Sabadell vs Eibar (España (Segunda)),[FREE] Doble Oport. X2,1.43,PENDIENTE_CLV,78.4,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-05 18:10:00,401882291,CD Sabadell vs Eibar (España (Segunda)),[FREE] Over 1.5 Goles,1.42,PENDIENTE_CLV,65.0,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 18:25:00,401885379,C.D. Nacional vs Benfica (Portugal (Primeira Liga)),[VIP] Combo X2 + O1.5,1.54,PENDIENTE_CLV,73.4,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-05 18:25:00,401885379,C.D. Nacional vs Benfica (Portugal (Primeira Liga)),[VIP] Córners > 8.5,1.68,PENDIENTE_CLV,59.6,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 18:25:00,401885379,C.D. Nacional vs Benfica (Portugal (Primeira Liga)),[FREE] Over 1.5 Goles,1.3,PENDIENTE_CLV,76.2,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 18:25:00,401885379,C.D. Nacional vs Benfica (Portugal (Primeira Liga)),[FREE] Faltas Totales > 19.5,1.42,PENDIENTE_CLV,62.6,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 18:25:00,401875521,Willem II vs Feyenoord Rotterdam (Países Bajos (Eredivisie)),[VIP] Victoria Feyenoord Ro,1.48,PENDIENTE_CLV,72.1,🟢 [LUZ VERDE / ALTO VALOR],3500.0,Pendiente,0,AUDITANDO
+2026-12-05 18:25:00,401875521,Willem II vs Feyenoord Rotterdam (Países Bajos (Eredivisie)),[VIP] Goles Feyenoord Ro > 1.5,1.5,PENDIENTE_CLV,69.2,🟢 [LUZ VERDE / ALTO VALOR],1900.0,Pendiente,0,AUDITANDO
+2026-12-05 18:25:00,401875521,Willem II vs Feyenoord Rotterdam (Países Bajos (Eredivisie)),[FREE] Gol en 1T,1.3,PENDIENTE_CLV,78.8,🟢 [LUZ VERDE / ALTO VALOR],2000.0,Pendiente,0,AUDITANDO
+2026-12-05 18:25:00,401875521,Willem II vs Feyenoord Rotterdam (Países Bajos (Eredivisie)),[FREE] Remates Puerta > 6.5,1.42,PENDIENTE_CLV,66.7,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 19:10:00,401876384,Lille vs AJ Auxerre (Francia (Ligue 1)),[VIP] Goles Lille > 1.5,1.5,PENDIENTE_CLV,70.0,🟢 [LUZ VERDE / ALTO VALOR],2500.0,Pendiente,0,AUDITANDO
+2026-12-05 19:10:00,401876384,Lille vs AJ Auxerre (Francia (Ligue 1)),[VIP] Over 2.5 Goles,1.65,PENDIENTE_CLV,61.8,🟢 [VALOR ALTO / OPERABLE],800.0,Pendiente,0,AUDITANDO
+2026-12-05 19:10:00,401876384,Lille vs AJ Auxerre (Francia (Ligue 1)),[FREE] Victoria Lille,1.37,PENDIENTE_CLV,72.0,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 19:10:00,401876384,Lille vs AJ Auxerre (Francia (Ligue 1)),[FREE] Faltas Totales > 20.5,1.42,PENDIENTE_CLV,65.2,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 19:55:00,401875023,Frosinone vs Internazionale (Italia (Serie A)),[VIP] Total Asiático > 2.25,1.68,PENDIENTE_CLV,60.6,🟢 [VALOR ALTO / OPERABLE],700.0,Pendiente,0,AUDITANDO
+2026-12-05 19:55:00,401875023,Frosinone vs Internazionale (Italia (Serie A)),[VIP] Gol en 1T,1.48,PENDIENTE_CLV,76.5,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-05 19:55:00,401875023,Frosinone vs Internazionale (Italia (Serie A)),[FREE] Faltas Totales > 22.5,1.42,PENDIENTE_CLV,66.5,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 19:55:00,401875023,Frosinone vs Internazionale (Italia (Serie A)),[FREE] Remates Puerta > 7.5,1.42,PENDIENTE_CLV,67.5,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 20:10:00,401933789,Dover Athletic vs Leicester City (Inglaterra (Fa Cup)),[VIP] Ambos Marcan (BTTS),1.54,PENDIENTE_CLV,66.6,🟢 [VALOR ALTO / OPERABLE],1200.0,Pendiente,0,AUDITANDO
+2026-12-05 20:10:00,401933789,Dover Athletic vs Leicester City (Inglaterra (Fa Cup)),[VIP] Over 2.5 Goles,1.58,PENDIENTE_CLV,64.7,🟢 [VALOR ALTO / OPERABLE],1000.0,Pendiente,0,AUDITANDO
+2026-12-05 20:10:00,401933789,Dover Athletic vs Leicester City (Inglaterra (Fa Cup)),[FREE] Goles Leicester Ci > 0.5,1.16,PENDIENTE_CLV,83.5,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 20:10:00,401933789,Dover Athletic vs Leicester City (Inglaterra (Fa Cup)),[FREE] Córners > 7.5,1.42,PENDIENTE_CLV,66.6,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 20:25:00,401882777,Villarreal vs Real Sociedad (España (Laliga)),[VIP] Ambos Marcan (BTTS),1.58,PENDIENTE_CLV,65.8,🟢 [VALOR ALTO / OPERABLE],1700.0,Pendiente,0,AUDITANDO
+2026-12-05 20:25:00,401882777,Villarreal vs Real Sociedad (España (Laliga)),[VIP] Remates Puerta > 8.5,1.68,PENDIENTE_CLV,58.3,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 20:25:00,401882777,Villarreal vs Real Sociedad (España (Laliga)),[FREE] Gol en 2do Tiempo,1.3,PENDIENTE_CLV,82.0,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-05 20:25:00,401882777,Villarreal vs Real Sociedad (España (Laliga)),[FREE] Tarjetas > 2.5,1.42,PENDIENTE_CLV,59.2,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 20:25:00,401882294,FC Andorra vs Real Oviedo (España (Segunda)),[VIP] Ambos Marcan (BTTS),1.54,PENDIENTE_CLV,66.9,🟢 [VALOR ALTO / OPERABLE],1400.0,Pendiente,0,AUDITANDO
+2026-12-05 20:25:00,401882294,FC Andorra vs Real Oviedo (España (Segunda)),[VIP] Gol en 1T,1.48,PENDIENTE_CLV,74.5,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-05 20:25:00,401882294,FC Andorra vs Real Oviedo (España (Segunda)),[FREE] Remates Puerta > 6.5,1.42,PENDIENTE_CLV,68.6,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 20:25:00,401882294,FC Andorra vs Real Oviedo (España (Segunda)),[FREE] Faltas Totales > 21.5,1.42,PENDIENTE_CLV,64.9,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 20:25:00,401878747,Nottingham Forest vs Brighton & Hove Albion (Inglaterra (Premier)),[VIP] Gol en 2do Tiempo,1.48,PENDIENTE_CLV,74.9,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-05 20:25:00,401878747,Nottingham Forest vs Brighton & Hove Albion (Inglaterra (Premier)),[VIP] Córners > 8.5,1.68,PENDIENTE_CLV,55.6,🟡 [MODERADO / VIGILAR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 20:25:00,401878747,Nottingham Forest vs Brighton & Hove Albion (Inglaterra (Premier)),[FREE] Faltas Totales > 20.5,1.42,PENDIENTE_CLV,67.0,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 20:25:00,401878747,Nottingham Forest vs Brighton & Hove Albion (Inglaterra (Premier)),[FREE] Over 1.5 Goles,1.42,PENDIENTE_CLV,69.5,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 20:25:00,401884714,Eintracht Frankfurt vs Werder Bremen (Alemania (Bundesliga)),[VIP] Ambos Marcan (BTTS),1.54,PENDIENTE_CLV,77.1,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-05 20:25:00,401884714,Eintracht Frankfurt vs Werder Bremen (Alemania (Bundesliga)),[VIP] Over 2.5 Goles,1.5,PENDIENTE_CLV,67.9,🟢 [VALOR ALTO / OPERABLE],900.0,Pendiente,0,AUDITANDO
+2026-12-05 20:25:00,401884714,Eintracht Frankfurt vs Werder Bremen (Alemania (Bundesliga)),[FREE] Gol en 2do Tiempo,1.3,PENDIENTE_CLV,84.5,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-05 20:25:00,401884714,Eintracht Frankfurt vs Werder Bremen (Alemania (Bundesliga)),[FREE] Remates Puerta > 7.5,1.42,PENDIENTE_CLV,69.0,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 20:25:00,401930339,Inglaterra vs Ucrania (Amistoso Internacional),[VIP] Sin Empate Inglaterra,1.5,PENDIENTE_CLV,77.2,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-05 20:25:00,401930339,Inglaterra vs Ucrania (Amistoso Internacional),[VIP] Gol en 2do Tiempo,1.64,PENDIENTE_CLV,62.0,🟢 [VALOR ALTO / OPERABLE],700.0,Pendiente,0,AUDITANDO
+2026-12-05 20:25:00,401930339,Inglaterra vs Ucrania (Amistoso Internacional),[FREE] Over 1.5 Goles,1.42,PENDIENTE_CLV,58.9,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 20:25:00,401930339,Inglaterra vs Ucrania (Amistoso Internacional),[FREE] Remates Puerta > 4.5,1.42,PENDIENTE_CLV,60.4,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 20:40:00,401875523,Sparta Rotterdam vs NEC Nijmegen (Países Bajos (Eredivisie)),[VIP] Ambos Marcan (BTTS),1.54,PENDIENTE_CLV,71.2,🟢 [LUZ VERDE / ALTO VALOR],4500.0,Pendiente,0,AUDITANDO
+2026-12-05 20:40:00,401875523,Sparta Rotterdam vs NEC Nijmegen (Países Bajos (Eredivisie)),[VIP] Gol en 1T,1.48,PENDIENTE_CLV,75.3,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-05 20:40:00,401875523,Sparta Rotterdam vs NEC Nijmegen (Países Bajos (Eredivisie)),[FREE] Remates Puerta > 7.5,1.42,PENDIENTE_CLV,68.7,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 20:40:00,401875523,Sparta Rotterdam vs NEC Nijmegen (Países Bajos (Eredivisie)),[FREE] Córners > 7.5,1.42,PENDIENTE_CLV,67.8,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 20:55:00,401885377,Santa Clara vs FC Porto (Portugal (Primeira Liga)),[VIP] Combo X2 + U3.5,1.59,PENDIENTE_CLV,64.0,🟢 [VALOR ALTO / OPERABLE],700.0,Pendiente,0,AUDITANDO
+2026-12-05 20:55:00,401885377,Santa Clara vs FC Porto (Portugal (Primeira Liga)),[VIP] Faltas Totales > 23.5,1.5,PENDIENTE_CLV,68.0,🟢 [LUZ VERDE / ALTO VALOR],1000.0,Pendiente,0,AUDITANDO
+2026-12-05 20:55:00,401885377,Santa Clara vs FC Porto (Portugal (Primeira Liga)),[FREE] Doble Oport. X2,1.3,PENDIENTE_CLV,79.5,🟢 [LUZ VERDE / ALTO VALOR],2800.0,Pendiente,0,AUDITANDO
+2026-12-05 20:55:00,401885377,Santa Clara vs FC Porto (Portugal (Primeira Liga)),[FREE] Gol en 1T,1.42,PENDIENTE_CLV,66.3,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 21:55:00,401875527,AZ Alkmaar vs PSV Eindhoven (Países Bajos (Eredivisie)),[VIP] Goles 2do Tiempo > 1.5,1.62,PENDIENTE_CLV,62.8,🟢 [VALOR ALTO / OPERABLE],700.0,Pendiente,0,AUDITANDO
+2026-12-05 21:55:00,401875527,AZ Alkmaar vs PSV Eindhoven (Países Bajos (Eredivisie)),[VIP] Remates Puerta > 8.5,1.68,PENDIENTE_CLV,57.5,🟡 [MODERADO / VIGILAR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 21:55:00,401875527,AZ Alkmaar vs PSV Eindhoven (Países Bajos (Eredivisie)),[FREE] Gol en 1T,1.3,PENDIENTE_CLV,81.0,🟢 [LUZ VERDE / ALTO VALOR],4400.0,Pendiente,0,AUDITANDO
+2026-12-05 21:55:00,401875527,AZ Alkmaar vs PSV Eindhoven (Países Bajos (Eredivisie)),[FREE] Over 1.5 Goles,1.3,PENDIENTE_CLV,83.1,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-05 22:40:00,401874788,Napoli vs Lecce (Italia (Serie A)),[VIP] Combo 1X + O1.5,1.54,PENDIENTE_CLV,71.6,🟢 [LUZ VERDE / ALTO VALOR],4800.0,Pendiente,0,AUDITANDO
+2026-12-05 22:40:00,401874788,Napoli vs Lecce (Italia (Serie A)),[VIP] Córners > 8.5,1.68,PENDIENTE_CLV,56.3,🟡 [MODERADO / VIGILAR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 22:40:00,401874788,Napoli vs Lecce (Italia (Serie A)),[FREE] Over 1.5 Goles,1.3,PENDIENTE_CLV,76.8,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 22:40:00,401874788,Napoli vs Lecce (Italia (Serie A)),[FREE] Doble Oport. 1X,1.3,PENDIENTE_CLV,84.7,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-05 22:40:00,401876382,AS Monaco vs Angers (Francia (Ligue 1)),[VIP] Over 2.5 Goles,1.6,PENDIENTE_CLV,63.7,🟢 [VALOR ALTO / OPERABLE],800.0,Pendiente,0,AUDITANDO
+2026-12-05 22:40:00,401876382,AS Monaco vs Angers (Francia (Ligue 1)),[VIP] Gol en 2do Tiempo,1.48,PENDIENTE_CLV,71.9,🟢 [LUZ VERDE / ALTO VALOR],3300.0,Pendiente,0,AUDITANDO
+2026-12-05 22:40:00,401876382,AS Monaco vs Angers (Francia (Ligue 1)),[FREE] Victoria AS Monaco,1.27,PENDIENTE_CLV,73.3,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 22:40:00,401876382,AS Monaco vs Angers (Francia (Ligue 1)),[FREE] Remates Puerta > 5.5,1.42,PENDIENTE_CLV,68.3,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 22:40:00,401876385,Lens vs Le Havre AC (Francia (Ligue 1)),[VIP] Combo 1X + O1.5,1.54,PENDIENTE_CLV,74.1,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-05 22:40:00,401876385,Lens vs Le Havre AC (Francia (Ligue 1)),[VIP] Remates Puerta > 7.5,1.68,PENDIENTE_CLV,55.5,🟡 [MODERADO / VIGILAR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 22:40:00,401876385,Lens vs Le Havre AC (Francia (Ligue 1)),[FREE] Gol en 1T,1.33,PENDIENTE_CLV,74.3,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 22:40:00,401876385,Lens vs Le Havre AC (Francia (Ligue 1)),[FREE] Remates Puerta > 6.5,1.42,PENDIENTE_CLV,66.0,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 22:40:00,401876381,Paris FC vs Le Mans (Francia (Ligue 1)),[VIP] Goles Paris FC > 1.5,1.5,PENDIENTE_CLV,69.4,🟢 [LUZ VERDE / ALTO VALOR],2100.0,Pendiente,0,AUDITANDO
+2026-12-05 22:40:00,401876381,Paris FC vs Le Mans (Francia (Ligue 1)),[VIP] Gol en 2do Tiempo,1.48,PENDIENTE_CLV,68.8,🟢 [LUZ VERDE / ALTO VALOR],900.0,Pendiente,0,AUDITANDO
+2026-12-05 22:40:00,401876381,Paris FC vs Le Mans (Francia (Ligue 1)),[FREE] Victoria Paris FC,1.37,PENDIENTE_CLV,72.3,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 22:40:00,401876381,Paris FC vs Le Mans (Francia (Ligue 1)),[FREE] Faltas Totales > 19.5,1.42,PENDIENTE_CLV,64.5,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 22:40:00,401876379,Strasbourg vs Lorient (Francia (Ligue 1)),[VIP] Gol en 1T,1.48,PENDIENTE_CLV,70.6,🟢 [LUZ VERDE / ALTO VALOR],2300.0,Pendiente,0,AUDITANDO
+2026-12-05 22:40:00,401876379,Strasbourg vs Lorient (Francia (Ligue 1)),[VIP] Over 1.5 Goles,1.48,PENDIENTE_CLV,71.7,🟢 [LUZ VERDE / ALTO VALOR],3200.0,Pendiente,0,AUDITANDO
+2026-12-05 22:40:00,401876379,Strasbourg vs Lorient (Francia (Ligue 1)),[FREE] Remates Puerta > 5.5,1.37,PENDIENTE_CLV,72.3,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 22:40:00,401876379,Strasbourg vs Lorient (Francia (Ligue 1)),[FREE] Córners > 6.5,1.42,PENDIENTE_CLV,60.4,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 22:55:00,401882783,Barcelona vs Celta Vigo (España (Laliga)),[VIP] Over 2.5 Goles,1.48,PENDIENTE_CLV,70.8,🟢 [LUZ VERDE / ALTO VALOR],2500.0,Pendiente,0,AUDITANDO
+2026-12-05 22:55:00,401882783,Barcelona vs Celta Vigo (España (Laliga)),[VIP] Gol en 2do Tiempo,1.48,PENDIENTE_CLV,72.7,🟢 [LUZ VERDE / ALTO VALOR],4000.0,Pendiente,0,AUDITANDO
+2026-12-05 22:55:00,401882783,Barcelona vs Celta Vigo (España (Laliga)),[FREE] Gol en 1T,1.3,PENDIENTE_CLV,82.0,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-05 22:55:00,401882783,Barcelona vs Celta Vigo (España (Laliga)),[FREE] Córners Barcelona > 4.5,1.42,PENDIENTE_CLV,68.8,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 22:55:00,401883095,Tenerife vs Eldense (España (Segunda)),[VIP] Faltas Totales > 23.5,1.5,PENDIENTE_CLV,68.0,🟢 [LUZ VERDE / ALTO VALOR],1000.0,Pendiente,0,AUDITANDO
+2026-12-05 22:55:00,401883095,Tenerife vs Eldense (España (Segunda)),[VIP] Doble Oport. 1X,1.48,PENDIENTE_CLV,72.5,🟢 [LUZ VERDE / ALTO VALOR],3800.0,Pendiente,0,AUDITANDO
+2026-12-05 22:55:00,401883095,Tenerife vs Eldense (España (Segunda)),[FREE] Total Menos de 3.5 (Under),1.39,PENDIENTE_CLV,71.3,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 22:55:00,401883095,Tenerife vs Eldense (España (Segunda)),[FREE] Remates Puerta > 4.5,1.42,PENDIENTE_CLV,60.4,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 22:55:00,401879214,Brentford vs Manchester City (Inglaterra (Premier)),[VIP] Gol en 1T,1.48,PENDIENTE_CLV,74.2,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-05 22:55:00,401879214,Brentford vs Manchester City (Inglaterra (Premier)),[VIP] Ambos Marcan (BTTS),1.54,PENDIENTE_CLV,69.5,🟢 [LUZ VERDE / ALTO VALOR],3300.0,Pendiente,0,AUDITANDO
+2026-12-05 22:55:00,401879214,Brentford vs Manchester City (Inglaterra (Premier)),[FREE] Córners Manchester City > 4.5,1.37,PENDIENTE_CLV,72.2,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 22:55:00,401879214,Brentford vs Manchester City (Inglaterra (Premier)),[FREE] Remates Puerta > 7.5,1.42,PENDIENTE_CLV,69.2,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 22:55:00,401875526,Fortuna Sittard vs PEC Zwolle (Países Bajos (Eredivisie)),[VIP] Ambos Marcan (BTTS),1.54,PENDIENTE_CLV,71.6,🟢 [LUZ VERDE / ALTO VALOR],4800.0,Pendiente,0,AUDITANDO
+2026-12-05 22:55:00,401875526,Fortuna Sittard vs PEC Zwolle (Países Bajos (Eredivisie)),[VIP] Total Asiático > 2.25,1.68,PENDIENTE_CLV,60.7,🟢 [VALOR ALTO / OPERABLE],700.0,Pendiente,0,AUDITANDO
+2026-12-05 22:55:00,401875526,Fortuna Sittard vs PEC Zwolle (Países Bajos (Eredivisie)),[FREE] Gol en 2do Tiempo,1.3,PENDIENTE_CLV,83.5,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-05 22:55:00,401875526,Fortuna Sittard vs PEC Zwolle (Países Bajos (Eredivisie)),[FREE] Remates Puerta > 6.5,1.35,PENDIENTE_CLV,73.3,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 22:55:00,401937616,Atlético Bucaramanga vs Millonarios (Colombia (Primera A)),[VIP] Gol en 2do Tiempo,1.48,PENDIENTE_CLV,77.1,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-05 22:55:00,401937616,Atlético Bucaramanga vs Millonarios (Colombia (Primera A)),[VIP] Faltas Totales > 23.5,1.68,PENDIENTE_CLV,60.4,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 22:55:00,401937616,Atlético Bucaramanga vs Millonarios (Colombia (Primera A)),[FREE] Over 1.5 Goles,1.42,PENDIENTE_CLV,68.6,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 22:55:00,401937616,Atlético Bucaramanga vs Millonarios (Colombia (Primera A)),[FREE] Remates Puerta > 5.5,1.42,PENDIENTE_CLV,59.9,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-05 22:55:00,401937615,Deportivo Cali vs América de Cali (Colombia (Primera A)),[VIP] Total Menos de 2.5 (Under),1.68,PENDIENTE_CLV,57.0,🟡 [MODERADO / VIGILAR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 22:55:00,401937615,Deportivo Cali vs América de Cali (Colombia (Primera A)),[VIP] Tarjetas > 3.5,1.68,PENDIENTE_CLV,55.3,🟡 [MODERADO / VIGILAR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 22:55:00,401937615,Deportivo Cali vs América de Cali (Colombia (Primera A)),[FREE] Total Menos de 3.5 (Under),1.32,PENDIENTE_CLV,74.8,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 22:55:00,401937615,Deportivo Cali vs América de Cali (Colombia (Primera A)),[FREE] Faltas Totales > 22.5,1.38,PENDIENTE_CLV,71.7,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 23:25:00,401885382,Braga vs Arouca (Portugal (Primeira Liga)),[VIP] Combo 1X + U4.5,1.54,PENDIENTE_CLV,71.0,🟢 [LUZ VERDE / ALTO VALOR],4300.0,Pendiente,0,AUDITANDO
+2026-12-05 23:25:00,401885382,Braga vs Arouca (Portugal (Primeira Liga)),[VIP] Faltas Totales > 22.5,1.68,PENDIENTE_CLV,57.5,🟡 [MODERADO / VIGILAR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 23:25:00,401885382,Braga vs Arouca (Portugal (Primeira Liga)),[FREE] Total Menos de 3.5 (Under),1.42,PENDIENTE_CLV,69.5,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-05 23:25:00,401885382,Braga vs Arouca (Portugal (Primeira Liga)),[FREE] Doble Oport. 1X,1.3,PENDIENTE_CLV,79.3,🟢 [LUZ VERDE / ALTO VALOR],2600.0,Pendiente,0,AUDITANDO
+2026-12-06 03:25:00,401937601,New England Revolution vs Columbus Crew (Usa (Mls)),[VIP] Gol en 1T,1.48,PENDIENTE_CLV,74.3,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-06 03:25:00,401937601,New England Revolution vs Columbus Crew (Usa (Mls)),[VIP] Remates Puerta > 7.5,1.68,PENDIENTE_CLV,60.2,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
+2026-12-06 03:25:00,401937601,New England Revolution vs Columbus Crew (Usa (Mls)),[FREE] Gol en 2do Tiempo,1.3,PENDIENTE_CLV,83.8,🟢 [LUZ VERDE / ALTO VALOR],5000.0,Pendiente,0,AUDITANDO
+2026-12-06 03:25:00,401937601,New England Revolution vs Columbus Crew (Usa (Mls)),[FREE] Remates Puerta > 6.5,1.41,PENDIENTE_CLV,70.3,🟢 [LUZ VERDE / ALTO VALOR],500.0,Pendiente,0,AUDITANDO
+2026-12-06 05:55:00,401931985,Cruz Azul vs Toluca (México (Liga Mx)),[VIP] Combo 1X + O1.5,1.54,PENDIENTE_CLV,66.3,🟢 [VALOR ALTO / OPERABLE],1000.0,Pendiente,0,AUDITANDO
+2026-12-06 05:55:00,401931985,Cruz Azul vs Toluca (México (Liga Mx)),[VIP] Ambos Marcan (BTTS),1.54,PENDIENTE_CLV,68.2,🟢 [LUZ VERDE / ALTO VALOR],2300.0,Pendiente,0,AUDITANDO
+2026-12-06 05:55:00,401931985,Cruz Azul vs Toluca (México (Liga Mx)),[FREE] Gol en 1T,1.3,PENDIENTE_CLV,77.7,🟢 [LUZ VERDE / ALTO VALOR],800.0,Pendiente,0,AUDITANDO
+2026-12-06 05:55:00,401931985,Cruz Azul vs Toluca (México (Liga Mx)),[FREE] Faltas Totales > 22.5,1.42,PENDIENTE_CLV,65.4,🟢 [VALOR ALTO / OPERABLE],500.0,Pendiente,0,AUDITANDO
