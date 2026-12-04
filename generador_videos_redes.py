@@ -1748,7 +1748,7 @@ def renderizar_video_mp4_2_slides(slide_1, slide_2, ruta_mp3, ruta_mp4_salida, s
     filtro_movimiento_real = (
         "fps=30,"
         "scale=1112:1976,"
-        "crop=1080:1920:16+14*sin(2*PI*t/4.5):28+20*cos(2*PI*t/4.5),"
+        "scale=1080:1920,"
         "format=yuv420p"
     )
 
@@ -1832,25 +1832,30 @@ def generar_diccionario_copys_por_red(tipo_video, p_data, tasa_acierto="91.1%"):
         f"• Saques de esquina: ~{corn:.1f} | Remates a puerta: ~{tiros:.1f}"
     )
 
+    cta_tk = f"📲 Síguenos en {ARROBAS_REDES_QUANTBET['tiktok']} y revisa nuestro perfil para ver los análisis completos de la jornada."
+    cta_ig = f"📲 Síguenos en {ARROBAS_REDES_QUANTBET['instagram']} y revisa nuestro perfil para ver los análisis completos de la jornada."
+    cta_yt = f"📲 Suscríbete a {ARROBAS_REDES_QUANTBET['youtube']} y revisa el perfil del canal para ver los análisis completos de la jornada."
+    cta_fb = f"📲 Sigue a {ARROBAS_REDES_QUANTBET['facebook']} y revisa nuestro perfil para ver los análisis completos de la jornada."
+
     if tipo_video == "1_ESTRELLA_10AM":
         return {
             "horario": "14:00 (España) - PREVIA ESTADÍSTICA #2",
             "titulo_interno": f"VIDEO 2 (14:00) - {loc.upper()} VS {vis.upper()} ({p_data.get('hora', '')})",
-            "tiktok": f"{apertura}" + ds + f"{pregunta_final}" + ds + tags_base,
-            "instagram": f"{apertura}" + ds + resumen_datos + ds + f"{pregunta_final}" + ds + f"{tags_base} #reels",
+            "tiktok": f"{apertura}" + ds + f"{pregunta_final}" + s + cta_tk + ds + tags_base,
+            "instagram": f"{apertura}" + ds + resumen_datos + ds + f"{pregunta_final}" + s + cta_ig + ds + f"{tags_base} #reels",
             "youtube_titulo": yt_titulo,
-            "youtube_descripcion": f"{apertura}" + ds + resumen_datos + ds + f"{pregunta_final}" + ds + f"{tags_base} #shorts",
-            "facebook": f"{apertura}" + ds + f"{pregunta_final}" + ds + f"{tags_base} #reels",
+            "youtube_descripcion": f"{apertura}" + ds + resumen_datos + ds + f"{pregunta_final}" + s + cta_yt + ds + f"{tags_base} #shorts",
+            "facebook": f"{apertura}" + ds + f"{pregunta_final}" + s + cta_fb + ds + f"{tags_base} #reels",
         }
     else:
         return {
             "horario": "21:30 (España) - PREVIA ESTADÍSTICA #1",
             "titulo_interno": f"VIDEO 1 (21:30) - {loc.upper()} VS {vis.upper()} ({p_data.get('hora', '')})",
-            "tiktok": f"{apertura}" + ds + f"{pregunta_final}" + ds + tags_base,
-            "instagram": f"{apertura}" + ds + resumen_datos + ds + f"{pregunta_final}" + ds + f"{tags_base} #reels",
+            "tiktok": f"{apertura}" + ds + f"{pregunta_final}" + s + cta_tk + ds + tags_base,
+            "instagram": f"{apertura}" + ds + resumen_datos + ds + f"{pregunta_final}" + s + cta_ig + ds + f"{tags_base} #reels",
             "youtube_titulo": yt_titulo,
-            "youtube_descripcion": f"{apertura}" + ds + resumen_datos + ds + f"{pregunta_final}" + ds + f"{tags_base} #shorts",
-            "facebook": f"{apertura}" + ds + f"{pregunta_final}" + ds + f"{tags_base} #reels",
+            "youtube_descripcion": f"{apertura}" + ds + resumen_datos + ds + f"{pregunta_final}" + s + cta_yt + ds + f"{tags_base} #shorts",
+            "facebook": f"{apertura}" + ds + f"{pregunta_final}" + s + cta_fb + ds + f"{tags_base} #reels",
         }
 
 
@@ -2093,6 +2098,14 @@ _C_GRIS_PRO = (165, 180, 198, 255)
 _C_PANEL_PRO = (14, 22, 35, 236)
 _C_PANEL_ALT = (19, 29, 46, 240)
 _C_BORDE_PRO = (54, 78, 108, 175)
+
+ARROBAS_REDES_QUANTBET = {
+    "instagram": "@quantbet22",
+    "facebook": "@QuantBet22",
+    "tiktok": "@quantbet222",
+    "youtube": "@QuantBet22",
+}
+
 
 TITULARES_GANCHO_PRO = [
     "PREVIA ESTADÍSTICA",
@@ -3307,14 +3320,8 @@ def renderizar_video_broadcast_4_escenas(slides_4, segmentos_4, ruta_mp4_salida,
         dur_clip = dur + (0.25 if idx < total_segs - 1 else 0.35)
         r_clip = os.path.join(carpeta_tmp, f"_{pref}_cl{idx}.mp4")
         temporales.append(r_clip)
-        # Movimiento suave continuo distinto en cada escena (anti-filtro de vídeo estático en TikTok/Reels)
-        movimientos_escena = [
-            "fps=30,scale=1134:2016,crop=1080:1920:27+18*sin(2*PI*t/6.0):48+24*cos(2*PI*t/6.0),format=yuv420p",
-            "fps=30,scale=1134:2016,crop=1080:1920:27-18*sin(2*PI*t/5.5):48+20*sin(2*PI*t/5.5),format=yuv420p",
-            "fps=30,scale=1134:2016,crop=1080:1920:27+16*cos(2*PI*t/5.8):48-22*sin(2*PI*t/5.8),format=yuv420p",
-            "fps=30,scale=1134:2016,crop=1080:1920:27-16*cos(2*PI*t/5.2):48+22*cos(2*PI*t/5.2),format=yuv420p",
-        ]
-        vf_mov = movimientos_escena[idx % len(movimientos_escena)]
+        # Imágenes 100% quietas (sin movimiento en círculos)
+        vf_mov = "fps=30,scale=1080:1920,format=yuv420p"
         subprocess.run([
             ffmpeg_exe, "-y", "-f", "concat", "-safe", "0", "-i", os.path.abspath(lista_sc),
             "-t", f"{dur_clip:.3f}",
