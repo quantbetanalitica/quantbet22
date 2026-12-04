@@ -550,21 +550,23 @@ def calcular_cuota_real_casa(prob, cuota_modelo=None, tipo_nivel="FREE", nombre_
     cuota_justa = 100.0 / prob
     base = float(cuota_modelo) if (cuota_modelo and cuota_modelo > 1.05) else (cuota_justa * 0.96)
     if tipo_nivel == "FREE":
-        return round(max(1.28, min(1.38, max(base, cuota_justa * 0.98))), 2)
+        # Banda FREE v26.17 (1.30 - 1.42): elimina cuotas veneno <1.28 y permite Doble Segura FREE ~1.80x-1.95x
+        return round(max(1.30, min(1.42, max(base, cuota_justa * 0.99))), 2)
     elif tipo_nivel == "VIP":
+        # Banda VIP v26.17 (1.48 - 1.68): salto real y visible sobre FREE manteniendo varianza controlada
         n = str(nombre_mercado)
         if "Asiático > 2.25" in n or "BTTS" in n or "Ambos Marcan" in n or "Combo" in n or "Córners > 9.5" in n or "Remates Puerta > 8.5" in n or "Gol de " in n:
-            piso_vip = 1.46
-        elif "Remates Puerta > 7.5" in n or "Córners > 8.5" in n or "Goles " in n:
-            piso_vip = 1.42
+            piso_vip = 1.54
+        elif "Remates Puerta > 7.5" in n or "Córners > 8.5" in n or "Goles " in n or "Sin Empate" in n:
+            piso_vip = 1.50
         elif "Remates Puerta > 6.5" in n or "Menos de 2.5" in n or "Faltas" in n:
-            piso_vip = 1.40
+            piso_vip = 1.48
         else:
-            piso_vip = 1.38
-        # Si el mercado tiene probabilidad >= 79% (cuota justa <= 1.26) y NO vino de Kambi, no inflar artificialmente a 1.38 para VIP
-        if prob >= 79.0 and base < 1.30:
-            return round(max(1.24, min(1.34, cuota_justa * 0.99)), 2)
-        return round(max(piso_vip, min(1.62, max(base, cuota_justa * 1.01))), 2)
+            piso_vip = 1.48
+        # Si el mercado tiene probabilidad >= 78% (cuota justa <= 1.28) y NO vino de Kambi, no inflar artificialmente para VIP
+        if prob >= 78.0 and base < 1.34:
+            return round(max(1.28, min(1.38, cuota_justa * 0.99)), 2)
+        return round(max(piso_vip, min(1.68, max(base, cuota_justa * 1.02))), 2)
     return round(max(1.18, min(1.65, base)), 2)
 
 
@@ -703,9 +705,11 @@ def generar_captura_automatica(res_m, tipo_filtro="DESCARTES", guardar_imagen=Tr
     es_colombia_o_argentina = is_america and ("COLOMBIA" in liga_vis or "ARGENTINA" in liga_vis)
     es_cerrojo_estricto_latam = es_colombia_o_argentina and tot_goles <= 1.88
 
-    # Bloque 2 (v26.15): Usar la sobredispersión real calibrada por liga en Córners y Tarjetas
+    # Bloques 2 & 3 (v26.17): Usar la sobredispersión real calibrada por liga + volatilidad en Córners, Tarjetas, Remates y Faltas
     phi_cor_gi = float(res_m.get("phi_cor_efectivo") or 1.92)
     phi_tar_gi = float(res_m.get("phi_tar_efectivo") or 1.85)
+    phi_rem_gi = float(res_m.get("phi_rem_efectivo") or 1.58)
+    phi_fal_gi = float(res_m.get("phi_fal_efectivo") or 2.12)
 
     # Solo ofrecer Córners > 9.5 si el partido proyecta >= 11.4 córners (Binomial Negativa real, nunca Poisson puro)
     if tot_corn >= 11.4:
@@ -812,7 +816,7 @@ def generar_captura_automatica(res_m, tipo_filtro="DESCARTES", guardar_imagen=Tr
         mercados_brutos.append((f"Victoria {res_m['visitante'][:12]}", res_m.get("p_a"), res_m.get("cuota_a")))
     if res_m.get("nombre_dom_goles") and res_m["nombre_dom_goles"] not in {x[0] for x in mercados_brutos} and ((res_m.get("p_dom_goles") or 0) >= 60.0 or (res_m["nombre_dom_goles"] in cuotas_reales_casa and (res_m.get("p_dom_goles") or 0) >= 52.0)):
         mercados_brutos.append((res_m["nombre_dom_goles"], res_m.get("p_dom_goles"), res_m.get("c_min_dom_goles")))
-    if res_m.get("nombre_dom_corn") and (res_m.get("p_dom_corn") or 0) >= 64.0:
+    if res_m.get("nombre_dom_corn") and (res_m.get("p_dom_corn") or 0) >= 67.0:
         mercados_brutos.append((res_m["nombre_dom_corn"], res_m.get("p_dom_corn"), res_m.get("c_min_dom_corn")))
     # Inyectar TODAS las líneas reales abiertas en Kambi/BetPlay (Córners, Córners Equipo, Faltas, Remates, Tarjetas)
     # para que el candado estricto de mercado abierto siempre pueda operar sobre lo que la casa realmente ofrece
@@ -836,19 +840,19 @@ def generar_captura_automatica(res_m, tipo_filtro="DESCARTES", guardar_imagen=Tr
             elif nom_k.startswith("Córners ") and " > " in nom_k:
                 lin_k = float(nom_k.split(">")[1].strip())
                 es_loc_ck = res_m["local"][:8].lower() in nom_k.lower()
-                pk, _ = _prob_negbin_over(base_c_l_gi if es_loc_ck else base_c_v_gi, lin_k, phi=max(1.68, phi_cor_gi - 0.12))
+                pk, _ = _prob_negbin_over((base_c_l_gi if es_loc_ck else base_c_v_gi) * 0.94, lin_k, phi=phi_cor_gi + 0.22)
                 if pk:
                     mercados_brutos.append((nom_k, pk, odd_kf))
                     nombres_ya_mb.add(nom_k)
             elif nom_k.startswith("Faltas Totales > "):
                 lin_k = float(nom_k.split(">")[1].strip())
-                pk, _ = _prob_negbin_over(tot_faltas_val, lin_k, phi=1.85)
+                pk, _ = _prob_negbin_over(tot_faltas_val, lin_k, phi=phi_fal_gi)
                 if pk:
                     mercados_brutos.append((nom_k, pk, odd_kf))
                     nombres_ya_mb.add(nom_k)
             elif nom_k.startswith("Remates Puerta > "):
                 lin_k = float(nom_k.split(">")[1].strip())
-                pk, _ = _prob_negbin_over(tot_tiros, lin_k, phi=1.38)
+                pk, _ = _prob_negbin_over(tot_tiros, lin_k, phi=phi_rem_gi)
                 if pk:
                     mercados_brutos.append((nom_k, pk, odd_kf))
                     nombres_ya_mb.add(nom_k)
@@ -1292,23 +1296,31 @@ def generar_captura_automatica(res_m, tipo_filtro="DESCARTES", guardar_imagen=Tr
 
     candidatos_free = []
     for m in todos_ordenados:
-        if m[0] in exclusivos_vip_extremos or m[0] in lineas_bajas_irreales or m[1] < 66.0:
+        if m[0] in exclusivos_vip_extremos or m[0] in lineas_bajas_irreales or m[1] < 65.0:
             continue
         if _es_gol_fragil_free(m[0]):
             continue
         cuo_f = calcular_cuota_real_casa(m[1], m[2], "FREE", m[0], cuotas_reales_casa)
-        if cuo_f > 1.42:
+        # Banda limpia FREE v26.17: 1.30 - 1.44 (bloquea cuotas veneno 1.14-1.26)
+        if cuo_f < 1.30 or cuo_f > 1.44:
             continue
         candidatos_free.append((m[0], min(88.5, round(float(m[1]), 1)), cuo_f))
+    if len(candidatos_free) < 2:
+        for m in todos_ordenados:
+            if m[0] in exclusivos_vip_extremos or m[1] < 60.0 or any(x[0] == m[0] for x in candidatos_free):
+                continue
+            cuo_f = calcular_cuota_real_casa(m[1], m[2], "FREE", m[0], cuotas_reales_casa)
+            if cuo_f >= 1.26 and cuo_f <= 1.46:
+                candidatos_free.append((m[0], min(88.5, round(float(m[1]), 1)), cuo_f))
     if len(candidatos_free) < 2:
         candidatos_free = [
             (m[0], min(88.5, round(float(m[1]), 1)), calcular_cuota_real_casa(m[1], m[2], "FREE", m[0], cuotas_reales_casa))
             for m in todos_ordenados
             if m[0] not in exclusivos_vip_extremos and m[1] >= 60.0
         ]
-    # Fase 1 (Máxima Efectividad): en partidos con riesgo de 0-0/1-0 >= 26%, priorizar defensivos/estadísticos en FREE
+    # Banda FREE v26.17: prioriza estabilidad (sin gol frágil si riesgo 0-0 >= 26%) y cuota en 1.30 - 1.42
     candidatos_free.sort(
-        key=lambda x: (not _es_gol_fragil_free(x[0]), x[1] >= 74.0, 1.28 <= x[2] <= 1.38, x[1]),
+        key=lambda x: (not _es_gol_fragil_free(x[0]), 1.30 <= x[2] <= 1.42, x[1] >= 72.0, x[1]),
         reverse=True
     )
 
@@ -1371,11 +1383,11 @@ def generar_captura_automatica(res_m, tipo_filtro="DESCARTES", guardar_imagen=Tr
 
         candidatos_vip = []
         for m in todos_ordenados:
-            if m[1] < 60.0 or m[0] in excluidos_vip:
+            if m[1] < 59.0 or m[0] in excluidos_vip:
                 continue
             cuo_v = calcular_cuota_real_casa(m[1], m[2], "VIP", m[0], cuotas_reales_casa)
-            # Zona dulce VIP v26.6: 1.38 - 1.62 (evita cuotas > 1.65 donde el acierto cae al 58%)
-            if cuo_v < 1.38 or cuo_v > 1.68:
+            # Zona dulce VIP v26.17: 1.46 - 1.72 (claro salto de rentabilidad sobre FREE 1.30-1.42 sin disparar varianza)
+            if cuo_v < 1.46 or cuo_v > 1.72:
                 continue
             candidatos_vip.append((m[0], min(89.5, round(float(m[1]), 1)), cuo_v))
         if len(candidatos_vip) < 2:
@@ -1383,13 +1395,20 @@ def generar_captura_automatica(res_m, tipo_filtro="DESCARTES", guardar_imagen=Tr
                 if m[1] < 57.0 or m[0] in excluidos_vip or any(x[0] == m[0] for x in candidatos_vip):
                     continue
                 cuo_v = calcular_cuota_real_casa(m[1], m[2], "VIP", m[0], cuotas_reales_casa)
+                if cuo_v >= 1.42 and cuo_v <= 1.78:
+                    candidatos_vip.append((m[0], min(89.5, round(float(m[1]), 1)), cuo_v))
+        if len(candidatos_vip) < 2:
+            for m in todos_ordenados:
+                if m[1] < 57.0 or m[0] in excluidos_vip or any(x[0] == m[0] for x in candidatos_vip):
+                    continue
+                cuo_v = calcular_cuota_real_casa(m[1], m[2], "VIP", m[0], cuotas_reales_casa)
                 if cuo_v >= 1.38:
                     candidatos_vip.append((m[0], min(89.5, round(float(m[1]), 1)), cuo_v))
-        # Prioridad máxima efectividad en VIP: zona dulce 1.38-1.62 + probabilidad >= 70% + mayor probabilidad real
+        # Prioridad VIP v26.17: zona dulce 1.48-1.68 + probabilidad >= 66% + fútbol puro + mayor probabilidad real
         candidatos_vip.sort(
             key=lambda x: (
-                1.38 <= x[2] <= 1.62,
-                x[1] >= 70.0,
+                1.48 <= x[2] <= 1.68,
+                x[1] >= 66.0,
                 obtener_familia(x[0]) in FAMILIAS_FUTBOL_PURO,
                 x[1]
             ),
@@ -1466,11 +1485,11 @@ def generar_captura_automatica(res_m, tipo_filtro="DESCARTES", guardar_imagen=Tr
 
         if p_f_free and float(p_f_free) >= 62.0 and (linea_f_free <= 22.5 or nom_f_free in cuotas_reales_casa):
             respaldo_free.append((nom_f_free, round(float(p_f_free), 1), c_ff))
-        if p_f_vip and float(p_f_vip) >= 58.0 and (linea_f_vip <= 22.5 or nom_f_vip in cuotas_reales_casa):
+        if p_f_vip and float(p_f_vip) >= 62.0 and (linea_f_vip <= 22.5 or nom_f_vip in cuotas_reales_casa):
             respaldo_vip.append((nom_f_vip, round(float(p_f_vip), 1), c_fv))
         if p_tf_m and float(p_tf_m) >= 62.0:
             respaldo_free.append((f"Remates Puerta > {linea_t_free:.1f}", round(float(p_tf_m), 1), calcular_cuota_real_casa(float(p_tf_m), c_tf_m, "FREE", f"Remates Puerta > {linea_t_free:.1f}", cuotas_reales_casa)))
-        if p_tv_m and float(p_tv_m) >= 57.0:
+        if p_tv_m and float(p_tv_m) >= 60.0:
             respaldo_vip.append((f"Remates Puerta > {linea_t_vip:.1f}", round(float(p_tv_m), 1), calcular_cuota_real_casa(float(p_tv_m), c_tv_m, "VIP", f"Remates Puerta > {linea_t_vip:.1f}", cuotas_reales_casa)))
         if p_t35_real >= 63.0:
             respaldo_vip.append((f"Tarjetas > {res_m.get('linea_tarj', 3.5)}", p_t35_real, calcular_cuota_real_casa(p_t35_real, res_m.get("c_min_t35"), "VIP", f"Tarjetas > {res_m.get('linea_tarj', 3.5)}", cuotas_reales_casa)))
@@ -1500,7 +1519,7 @@ def generar_captura_automatica(res_m, tipo_filtro="DESCARTES", guardar_imagen=Tr
                 continue
             if float(r_m[1] or 0) < (56.0 if tipo_filtro == "VIP" else 60.0):
                 continue
-            if tipo_filtro == "VIP" and float(r_m[2] or 0) < 1.38:
+            if tipo_filtro == "VIP" and float(r_m[2] or 0) < 1.44:
                 continue
             if es_fem_resp and ("Faltas" in r_m[0] or "Tarjetas" in r_m[0]) and r_m[0] not in cuotas_reales_casa:
                 continue
@@ -1576,7 +1595,7 @@ def generar_captura_automatica(res_m, tipo_filtro="DESCARTES", guardar_imagen=Tr
                 ]
             for e_m in emergencia:
                 fam_em = obtener_familia(e_m[0])
-                if lvl_em == "VIP" and float(e_m[2] or 0) < 1.38:
+                if lvl_em == "VIP" and float(e_m[2] or 0) < 1.44:
                     continue
                 n_gol_comb_em = sum(1 for x in (list(top_2) + list(otra_sel)) if _es_pick_dependiente_gol_global(x[0]))
                 if (tot_goles < 3.25 or es_copa_dom_fb) and n_gol_comb_em >= 2 and _es_pick_dependiente_gol_global(e_m[0]):
@@ -1621,7 +1640,14 @@ def generar_captura_automatica(res_m, tipo_filtro="DESCARTES", guardar_imagen=Tr
                     continue
                 cuo_g = calcular_cuota_real_casa(pr_g, cu_g, lvl_g, nm_g, cuotas_reales_casa)
                 pool_garantia.append((nm_g, min(89.0, pr_g), cuo_g))
-            pool_garantia.sort(key=lambda x: (obtener_familia(x[0]) not in fams_g, x[1]), reverse=True)
+            pool_garantia.sort(
+                key=lambda x: (
+                    (1.44 <= x[2] <= 1.75) if lvl_g == "VIP" else (1.30 <= x[2] <= 1.44),
+                    obtener_familia(x[0]) not in fams_g,
+                    x[1]
+                ),
+                reverse=True
+            )
             # Pase 1: distinta familia y sin repetir el pick exacto de la otra tarjeta
             for cand_g in pool_garantia:
                 fam_cg = obtener_familia(cand_g[0])
