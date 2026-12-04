@@ -1,0 +1,334 @@
+{
+  "fecha": "2026-12-05",
+  "tarjetas_clientes": [
+    {
+      "tipo_tarjeta": "VIP",
+      "id_partido": "401874975",
+      "hora": "15:00",
+      "partido": "Monza vs Como (Italia (Serie A))",
+      "selecciones": [
+        {
+          "mercado": "Combo X2 + O1.5",
+          "prob": 70.5,
+          "cuota": 1.54
+        },
+        {
+          "mercado": "Gol en 1T",
+          "prob": 77.0,
+          "cuota": 1.48
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "VIP",
+      "id_partido": "401884716",
+      "hora": "15:30",
+      "partido": "Bayer Leverkusen vs Borussia Mönchengladbach (Alemania (Bundesliga))",
+      "selecciones": [
+        {
+          "mercado": "Victoria Bayer Leverk",
+          "prob": 72.5,
+          "cuota": 1.48
+        },
+        {
+          "mercado": "Goles Bayer Leverk > 1.5",
+          "prob": 68.7,
+          "cuota": 1.5
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "VIP",
+      "id_partido": "401875521",
+      "hora": "16:30",
+      "partido": "Willem II vs Feyenoord Rotterdam (Países Bajos (Eredivisie))",
+      "selecciones": [
+        {
+          "mercado": "Victoria Feyenoord Ro",
+          "prob": 72.1,
+          "cuota": 1.48
+        },
+        {
+          "mercado": "Goles Feyenoord Ro > 1.5",
+          "prob": 69.2,
+          "cuota": 1.5
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "VIP",
+      "id_partido": "401879215",
+      "hora": "16:00",
+      "partido": "Aston Villa vs Crystal Palace (Inglaterra (Premier))",
+      "selecciones": [
+        {
+          "mercado": "Goles Aston Villa > 1.5",
+          "prob": 66.4,
+          "cuota": 1.54
+        },
+        {
+          "mercado": "Gol en 1T",
+          "prob": 77.6,
+          "cuota": 1.48
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "FREE",
+      "id_partido": "401882783",
+      "hora": "21:00",
+      "partido": "Barcelona vs Celta Vigo (España (Laliga))",
+      "selecciones": [
+        {
+          "mercado": "Gol en 1T",
+          "prob": 82.0,
+          "cuota": 1.3
+        },
+        {
+          "mercado": "Córners Barcelona > 4.5",
+          "prob": 68.8,
+          "cuota": 1.42
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "FREE",
+      "id_partido": "401879213",
+      "hora": "13:30",
+      "partido": "Chelsea vs Liverpool (Inglaterra (Premier))",
+      "selecciones": [
+        {
+          "mercado": "Córners > 7.5",
+          "prob": 70.2,
+          "cuota": 1.41
+        },
+        {
+          "mercado": "Remates Puerta > 7.5",
+          "prob": 68.4,
+          "cuota": 1.42
+        }
+      ]
+    },
+    {
+      "tipo_tarjeta": "FREE",
+      "id_partido": "401879214",
+      "hora": "21:00",
+      "partido": "Brentford vs Manchester City (Inglaterra (Premier))",
+      "selecciones": [
+        {
+          "mercado": "Córners Manchester City > 4.5",
+          "prob": 72.2,
+          "cuota": 1.37
+        },
+        {
+          "mercado": "Remates Puerta > 7.5",
+          "prob": 69.2,
+          "cuota": 1.42
+        }
+      ]
+    }
+  ],
+  "combinada_doble_free": {
+    "selecciones": [
+      {
+        "partido": "Barcelona vs Celta Vigo",
+        "hora": "21:00",
+        "mercado": "Gol en 1T",
+        "prob": 82.0,
+        "cuota": 1.3
+      },
+      {
+        "partido": "Brentford vs Manchester City",
+        "hora": "21:00",
+        "mercado": "Córners Manchester City > 4.5",
+        "prob": 72.2,
+        "cuota": 1.37
+      }
+    ],
+    "cuota_total": 1.78,
+    "prob_directa": 59.2,
+    "prob_protegida": 59.2
+  },
+  "combinada_doble": {
+    "selecciones": [
+      {
+        "partido": "1. FC Union Berlin vs Hamburg SV",
+        "hora": "15:30",
+        "mercado": "Gol en 2do Tiempo",
+        "prob": 81.16592852960932,
+        "cuota": 1.46,
+        "score_elite": 18
+      },
+      {
+        "partido": "Barcelona vs Celta Vigo",
+        "hora": "21:00",
+        "mercado": "Goles Barcelona > 1.5",
+        "prob": 81.10658997302546,
+        "cuota": 1.46,
+        "score_elite": 53
+      }
+    ],
+    "cuota_total": 2.13,
+    "prob_directa": 65.8,
+    "prob_protegida": 80.3
+  },
+  "combinada_sniper": {
+    "selecciones": [
+      {
+        "partido": "1. FC Union Berlin vs Hamburg SV",
+        "hora": "15:30",
+        "mercado": "Gol en 2do Tiempo",
+        "prob": 81.16592852960932,
+        "cuota": 1.44,
+        "score_elite": 18
+      },
+      {
+        "partido": "Barcelona vs Celta Vigo",
+        "hora": "21:00",
+        "mercado": "Goles Barcelona > 1.5",
+        "prob": 81.10658997302546,
+        "cuota": 1.44,
+        "score_elite": 53
+      },
+      {
+        "partido": "FC Augsburg vs FC Cologne",
+        "hora": "15:30",
+        "mercado": "Gol en 1T",
+        "prob": 81.04684921608084,
+        "cuota": 1.44,
+        "score_elite": 18
+      }
+    ],
+    "cuota_total": 2.99,
+    "prob_directa": 53.4,
+    "prob_protegida": 77.4
+  },
+  "combinadas_exclusivas_pro": [
+    {
+      "clave": "cuadruple_elite_pro",
+      "titulo": "CUÁDRUPLE ÉLITE PRO",
+      "subtitulo": "EXCLUSIVO PRO: 4 PARTIDOS DE ALTA CONFLUENCIA",
+      "sufijo": "CUADRUPLE_ELITE_PRO",
+      "stake": "Invertir el 1% de tu capital (Alto Retorno)",
+      "selecciones": [
+        {
+          "partido": "RB Leipzig vs Mainz",
+          "hora": "15:30",
+          "mercado": "Doble Oport. 1X",
+          "prob": 85.03980393392824,
+          "cuota": 1.4,
+          "score_elite": 38,
+          "nuevo": true
+        },
+        {
+          "partido": "SC Freiburg vs TSG Hoffenheim",
+          "hora": "15:30",
+          "mercado": "Doble Oport. 1X",
+          "prob": 85.02859771110712,
+          "cuota": 1.4,
+          "score_elite": 18,
+          "nuevo": true
+        },
+        {
+          "partido": "Leeds United vs Ipswich Town",
+          "hora": "16:00",
+          "mercado": "Doble Oport. 1X",
+          "prob": 85.02043119334755,
+          "cuota": 1.4,
+          "score_elite": 18,
+          "nuevo": true
+        },
+        {
+          "partido": "Aston Villa vs Crystal Palace",
+          "hora": "16:00",
+          "mercado": "Doble Oport. 1X",
+          "prob": 84.9838405553712,
+          "cuota": 1.4,
+          "score_elite": 38,
+          "nuevo": true
+        }
+      ],
+      "cuota_total": 3.84,
+      "prob_directa": 52.2,
+      "prob_protegida": 78.2
+    },
+    {
+      "clave": "especial_ritmo_pro",
+      "titulo": "ESPECIAL RITMO PRO",
+      "subtitulo": "EXCLUSIVO PRO: CÓRNERS Y REMATES (3 PARTIDOS)",
+      "sufijo": "RITMO_CORNERS_PRO",
+      "stake": "Invertir del 1% al 2% de tu capital (Ritmo Puro)",
+      "selecciones": [
+        {
+          "partido": "Brentford vs Manchester City",
+          "hora": "21:00",
+          "mercado": "Córners > 7.5",
+          "prob": 73.07,
+          "cuota": 1.52,
+          "score_elite": 53,
+          "nuevo": true
+        },
+        {
+          "partido": "1. FC Union Berlin vs Hamburg SV",
+          "hora": "15:30",
+          "mercado": "Remates Puerta > 6.5",
+          "prob": 70.8,
+          "cuota": 1.57,
+          "score_elite": 18,
+          "nuevo": true
+        },
+        {
+          "partido": "New England Revolution vs Columbus Crew",
+          "hora": "01:30",
+          "mercado": "Remates Puerta > 6.5",
+          "prob": 70.29,
+          "cuota": 1.58,
+          "score_elite": 35,
+          "nuevo": true
+        }
+      ],
+      "cuota_total": 3.77,
+      "prob_directa": 36.4,
+      "prob_protegida": 60.4
+    },
+    {
+      "clave": "especial_valor_pro",
+      "titulo": "ESPECIAL VALOR PRO",
+      "subtitulo": "EXCLUSIVO PRO: TÁCTICA, FRICCIÓN Y EV+ (3 PARTIDOS)",
+      "sufijo": "VALOR_TACTICO_PRO",
+      "stake": "Invertir del 1% al 2% de tu capital (Valor EV+)",
+      "selecciones": [
+        {
+          "partido": "RB Leipzig vs Mainz",
+          "hora": "15:30",
+          "mercado": "Doble Oport. 1X",
+          "prob": 85.03980393392824,
+          "cuota": 1.4,
+          "score_elite": 38,
+          "nuevo": true
+        },
+        {
+          "partido": "SC Freiburg vs TSG Hoffenheim",
+          "hora": "15:30",
+          "mercado": "Doble Oport. 1X",
+          "prob": 85.02859771110712,
+          "cuota": 1.4,
+          "score_elite": 18,
+          "nuevo": true
+        },
+        {
+          "partido": "Leeds United vs Ipswich Town",
+          "hora": "16:00",
+          "mercado": "Doble Oport. 1X",
+          "prob": 85.02043119334755,
+          "cuota": 1.4,
+          "score_elite": 18,
+          "nuevo": true
+        }
+      ],
+      "cuota_total": 2.74,
+      "prob_directa": 61.5,
+      "prob_protegida": 82.0
+    }
+  ]
+}
